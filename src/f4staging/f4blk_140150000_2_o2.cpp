@@ -758,6 +758,7 @@ public:
 	uint32_t flags;  // 10
 };
 
+// Loads the form if needed, then lets it finish its own setup.
 void Form::FUN_140152bc0()
 {
 	AllocContext context(0x62);
