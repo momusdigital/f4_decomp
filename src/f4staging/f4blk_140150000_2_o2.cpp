@@ -769,7 +769,7 @@ void Form::FUN_140152bc0()
 		loader.FUN_1401474b0();
 	}
 	InitItemImpl();
-	flags |= 8;
+	flags |= 16;
 	context.Restore();
 }
 }   // namespace f4m_140152bc0
