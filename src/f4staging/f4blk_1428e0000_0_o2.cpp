@@ -595,11 +595,12 @@ void FUN_1428e0b70(Visitor_1428e0b70* visitor, Node_1428e0b70* node, void* arg)
 
 // @f4 0x1428e0c40
 namespace f4m_1428e0c40 {
-extern void FUN_1427c4470(void* value);
+// src: Forwards the root to ApplyMaterialFilesToScene.
+extern void ApplyMaterialFilesToScene(void* value);
 
-void FUN_1428e0c40(void*, void* value)
+void ApplyMaterialFilesToRoot(void*, void* value)
 {
-    FUN_1427c4470(value);
+    ApplyMaterialFilesToScene(value);
 }
 }   // namespace f4m_1428e0c40
 

@@ -5,6 +5,7 @@
 
 // @f4 0x1427be6f0
 namespace f4m_1427be6f0 {
+// src: BSShaderData::ApplyMaterialData calls this method by name in f4m_1427c4550.
 // Applies a material description to a lighting shader property: builds the matching
 // lighting material type on the stack, hands it to the property, then copies the
 // shared material settings (alpha, colours, texture offsets and scales).
@@ -156,7 +157,7 @@ struct MaterialDescription
     uint8_t pad1bc[0x04];
     NiColor tintColor;          // 1c0
 
-    void FUN_1427be6f0(BSLightingShaderPropertyM* property);
+    void SetupDataLightingShader(BSLightingShaderPropertyM* property);
 };
 
 extern float DAT_145c0a048;
@@ -180,7 +181,7 @@ void FUN_142829830(MaterialStorage* material);
 void FUN_14282ab20(MaterialStorage* material);
 void FUN_14282abf0(MaterialStorage* material);
 
-void MaterialDescription::FUN_1427be6f0(BSLightingShaderPropertyM* property)
+void MaterialDescription::SetupDataLightingShader(BSLightingShaderPropertyM* property)
 {
     FUN_141b41ed0(property->namec0, name);
     float fadeValue = 0.0f;
