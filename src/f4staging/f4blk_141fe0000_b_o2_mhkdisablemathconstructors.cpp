@@ -27,11 +27,11 @@ namespace f4m_141feb8c0 {
 //   vtable:   hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell,hkHandle<unsigned int,0,hkcdConvexCellsCollection::CellIdDiscriminant>,hkcdConvexCellsCollection>: no vftable symbol for hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell,hkHandle<unsigned int,0,hkcdConvexCellsCollection::CellIdDiscriminant>,hkcdConvexCellsCollection> in the symbol map
 //   vtable:   hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon,hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkcdPlanarGeometry>: no vftable symbol for hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon,hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkcdPlanarGeometry> in the symbol map
 //   vtable:   hkcdPlanarCsgOperand: virtuals declared in vftable order (1 entries)
-//   vtable:   hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
-//   vtable:   hkcdPlanarGeometry: base hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+//   vtable:   hkcdPlanarEntity: virtuals not declared: hkcdPlanarEntity adds slot 4 (+0x20), extractGeometry
+//   vtable:   hkcdPlanarGeometry: virtuals not declared: base hkcdPlanarEntity has none here either
 //   vtable:   hkcdPlanarGeometryPolygonCollection: base hkcdPlanarGeometryPrimitives::Collection<28> has no readable vftable
 //   vtable:   hkcdPlanarGeometryPrimitives::Collection<28>: no vftable symbol for hkcdPlanarGeometryPrimitives::Collection<28> in the symbol map
-//   vtable:   hkcdPlanarSolid: base hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+//   vtable:   hkcdPlanarSolid: virtuals not declared: base hkcdPlanarEntity has none here either
 // lines:      15 statement groups from the dev PDB line table (1.10.155 rva 0x1feb8b0, relocations only)
 //   +0x00..+0x10 hkcdplanargeometrybooleanutil.cpp:923  6 ins
 //   +0x11..+0x15 hkcdplanargeometrybooleanutil.cpp:927  1 ins
@@ -135,7 +135,7 @@ public:
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+    // virtual list not emitted: hkcdPlanarEntity adds slot 4 (+0x20), extractGeometry
     hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
 };
 // Havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h:18  (size 0x30)
@@ -147,7 +147,7 @@ public:
     struct VertexStorage : public hkReferencedObject, public hkArray<hkVector4d,hkContainerHeapAllocator>
     {
     };
-    // virtual list not emitted: base hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+    // virtual list not emitted: base hkcdPlanarEntity has none here either
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;   // 0x18
     hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;   // 0x20
     hkRefPtr<hkcdPlanarGeometry::VertexStorage> m_vertices;   // 0x28
@@ -201,7 +201,7 @@ public:
     struct NodeIdDiscriminant
     {
     };
-    // virtual list not emitted: base hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+    // virtual list not emitted: base hkcdPlanarEntity has none here either
     hkRefPtr<hkcdPlanarSolid::NodeStorage> m_nodes;   // 0x18
     hkRefPtr<hkcdPlanarGeometryPlanesCollection const > m_planes;   // 0x20
     hkHandle<unsigned int,4294967295,hkcdPlanarSolid::NodeIdDiscriminant> m_rootNodeId;   // 0x28

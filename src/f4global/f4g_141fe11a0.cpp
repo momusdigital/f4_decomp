@@ -31,11 +31,11 @@
 //   note:     hkArrayUtil::_reserve is a member of the shared hkArrayUtil: public: static struct hkResult __cdecl hkArrayUtil::_reserve(class hkMemoryAllocator &,void *,int,int)
 //   note:     hkArrayUtil::_reserveMore is a member of the shared hkArrayUtil: public: static void __cdecl hkArrayUtil::_reserveMore(class hkMemoryAllocator &,void *,int)
 // vcalls:     through vtable slots +0x20 (slot 4)
-//   vtable:   hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+//   vtable:   hkcdPlanarEntity: virtuals not declared: hkcdPlanarEntity adds slot 4 (+0x20), extractGeometry
 //   vtable:   hkcdPlanarEntityDebugger: no vftable symbol for hkcdPlanarEntityDebugger in the symbol map
 //   vtable:   hkcdPlanarGeometryPlanesCollection: virtuals declared in vftable order (1 entries)
 //   vtable:   hkcdPlanarGeometryPrimitives::Collection<28>: no vftable symbol for hkcdPlanarGeometryPrimitives::Collection<28> in the symbol map
-//   vtable:   hkcdVertexGeometry: base hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+//   vtable:   hkcdVertexGeometry: virtuals not declared: base hkcdPlanarEntity has none here either
 //   vtable:   hkcdVertexGeometry::VPolygonCollection: base hkcdVertexGeometry::VPolygonCollectionBase: base hkcdPlanarGeometryPrimitives::Collection<28> has no readable vftable
 //   vtable:   hkcdVertexGeometry::VPolygonCollectionBase: base hkcdPlanarGeometryPrimitives::Collection<28> has no readable vftable
 // lines:      109 statement groups from the dev PDB line table (1.10.155 rva 0x1fe1190, relocations only)
@@ -166,7 +166,7 @@ namespace hkcdVertexGeometryImpl {
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+    // virtual list not emitted: hkcdPlanarEntity adds slot 4 (+0x20), extractGeometry
     hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
 };
 namespace hkcdPlanarGeometryPrimitives {
@@ -305,7 +305,7 @@ public:
         __forceinline VPolygonId getFirstPolygonId() const { return getNextPolygonId(VPolygonId(INVALID_BLOCK_ADDR)); }
         __forceinline VPolygonId getNextPolygonId(VPolygonId polyId) const { return VPolygonId(getNextAllocatedAddress(polyId.valueUnchecked())); }
     };
-    // virtual list not emitted: base hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+    // virtual list not emitted: base hkcdPlanarEntity has none here either
     void repairTJunctions();   // the target
     __forceinline const Edge& getEdge(EdgeId edgeId) const { return m_edges[edgeId.value() & (~FLIPPED_EDGE_FLAG)]; }
     template <int I> __forceinline int getEdgeVertex(EdgeId edgeId) const

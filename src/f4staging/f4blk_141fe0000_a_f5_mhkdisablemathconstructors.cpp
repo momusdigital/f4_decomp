@@ -26,8 +26,8 @@ namespace f4m_141fea3e0 {
 //   note:     hkArrayBase<hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> >::_append is a member of the shared hkArrayBase<hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> >: public: void __cdecl hkArrayBase<struct hkHandle<unsigned int,0,struct hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> >::_append(class hkMemoryAllocator &,struct hkHandle<unsigned int,0,struct hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> const *,int)
 //   note:     hkArrayUtil::_reserveMore is a member of the shared hkArrayUtil: public: static void __cdecl hkArrayUtil::_reserveMore(class hkMemoryAllocator &,void *,int)
 // vcalls:     through vtable slots +0x20 (slot 4)
-//   vtable:   hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
-//   vtable:   hkcdPlanarGeometry: base hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+//   vtable:   hkcdPlanarEntity: virtuals not declared: hkcdPlanarEntity adds slot 4 (+0x20), extractGeometry
+//   vtable:   hkcdPlanarGeometry: virtuals not declared: base hkcdPlanarEntity has none here either
 // lines:      53 statement groups from the dev PDB line table (1.10.155 rva 0x1fea3d0, relocations only)
 //   +0x00..+0x20 hkcdplanargeometrybooleanutil.cpp:1115  12 ins
 //   +0x21..+0x32 hkcdplanargeometrybooleanutil.cpp:1119  6 ins
@@ -175,7 +175,7 @@ public:
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+    // virtual list not emitted: hkcdPlanarEntity adds slot 4 (+0x20), extractGeometry
     hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
 };
 // Havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h:18  (size 0x30)
@@ -187,7 +187,7 @@ public:
     struct VertexStorage : public hkReferencedObject, public hkArray<hkVector4d,hkContainerHeapAllocator>
     {
     };
-    // virtual list not emitted: base hkcdPlanarEntity: slot 4 (+0x20) holds finishLoadedObjecthkbKeyFrameControlData, not a hkcdPlanarEntity member (folded code or pure virtual)
+    // virtual list not emitted: base hkcdPlanarEntity has none here either
     bool check2dIntersection(hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> const & polygonId1, hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> const & polygonId2) const;   // callee 0x141f09430
     hkcdPlanarGeometryPredicates::Orientation classify(hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> polygonId, hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> planeId) const;   // callee 0x141f06eb0
     void split(hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> polygonId, hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> h, hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> & insidePolyId, hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> & outsidePolyId);   // callee 0x141f07a60
