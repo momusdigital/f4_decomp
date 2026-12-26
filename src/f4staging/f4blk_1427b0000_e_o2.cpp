@@ -197,6 +197,7 @@ void FUN_1427be450(FlagSource_1427be450* source, FlagTarget_1427be450* target)
 
 // @f4 0x1427be690
 namespace f4m_1427be690 {
+// src: BSShaderData::ApplyMaterialData calls this method by name in f4m_1427c4550.
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -207,7 +208,7 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
 };
 
-uint32_t FUN_1427be690(uint64_t arg1, uint64_t arg2)
+uint32_t SetupTexturesLightingShader(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1d0);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
