@@ -171,7 +171,8 @@ def digest(x): return hashlib.sha256(repr(x).encode()).hexdigest()
 
 def describe(unit, obj):
     """address -> (code, exception data, names): digests of what the function is at its original address, every reference as the address it leads
-    to, and the names only the exception data uses, in the order met (they are bound to no address, so only their pattern can be compared)."""
+    to, and the names only the exception data uses, in the order met (they are bound to no address, so only their pattern can be compared).
+    The code is taken as build_and_match.py's compare() takes it, so a change that keeps the game's code passes here too: keep the two alike."""
     own = {f['symbol']: f['address'] for f in unit['functions']}; text_ = lambda n: obj.names[n].startswith('.text'); out = {}
     def bound(name):
         v = own.get(name, unit['symbols'].get(name)); return None if v is None else sorted(int(x, 16) for x in ([v] if isinstance(v, str) else v))
@@ -196,13 +197,22 @@ def describe(unit, obj):
         here = [x for x in obj.by_name.get(f['symbol'], ()) if x[1] > 0]
         if len(here) != 1: raise ValueError('%s: %s' % (f['symbol'][:200], 'defined more than once' if here else 'not in the object'))
         start, sec = here[0]; data, rels = obj.sections[sec]; end = min([v for v in starts[sec] if v > start] + [len(data)]); refs = []
+        cap = start + f['size']   # the function ends here; int3 bytes the compiler adds after it are padding, anything else there counts
+        if end > cap and not data[cap:end].strip(b'\xcc') and not any(start <= off < end and off + (8 if kind == 1 else 4) > cap for off, _, kind in rels):
+            end = cap
+        body = bytearray(data[start:end])
         for off, sym, kind in rels:
             if not start <= off < end: continue
-            name, value, section, storage = obj.symbols[sym]
+            o = off - start; name, value, section, storage = obj.symbols[sym]
             if storage == 3 or name.startswith('$'): to = ('here', value - start) if section == sec else ('data', value, content(section) if section > 0 and not text_(section) else None)
-            else: to = (bound(name) or name, content(section) if section > 0 and not text_(section) and not name.startswith(('??_7', '??_8', '??_R', '_TI', '_CT')) else None)
-            refs.append((off - start, kind, to))
-        code = digest((f['size'], data[start:end], refs)); names = []; seen = {}; pieces = []
+            else:
+                b = bound(name); w = 8 if kind == 1 else 4 if kind == 3 or 4 <= kind <= 9 else 0
+                if b and w and o + w <= len(body):   # name + offset is one address, however it is written; the other kinds keep their bytes, which is stricter
+                    add = struct.unpack_from('<q' if w == 8 else '<i', data, off)[0]
+                    b = [a + add for a in b]; body[o:o + w] = bytes(w)
+                to = (b or name, content(section) if section > 0 and not text_(section) and not name.startswith(('??_7', '??_8', '??_R', '_TI', '_CT')) else None)
+            refs.append((o, kind, to))
+        code = digest((f['size'], bytes(body), refs)); names = []; seen = {}; pieces = []
         todo = [(sec, start, 'function')] + [(e[1], e[2], v - start) for (s, v), e in sorted(entry.items()) if s == sec and start < v < start + f['size']]
         while todo:
             sec2, lo, what = todo.pop()
