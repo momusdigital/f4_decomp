@@ -277,6 +277,9 @@ template <class C, int N, class Policy> class BSStringT {
     ~BSStringT() { pString = 0; }
     BSStringT &operator+=(const C *);
 };
+// In 0x141d2c430 (as in sibling UndoCombinations 0x141d2c2d0 and CombineIntoCombinedTriShapes 0x141d2c9c0),
+// the N=128 string has an unwind entry while the N=10 suffix does not; dropping this empty specialization
+// adds an extra cleanup-table state for suffix.
 template <> inline BSStringT<char, 10, FixedLengthMemoryManagementPol>::~BSStringT() {}
 extern const float DAT_142c48d60;
 extern const char DAT_142c4bb83[];

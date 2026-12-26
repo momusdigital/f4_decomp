@@ -98,6 +98,7 @@ Position PagedBuffer::FUN_141d21160() const
 
 // @f4 0x141d21220
 namespace f4m_141d21220 {
+// Matches include/BSTArray.h under BSTARRAY_SPECIAL_MEMBERS (const functor methods + virtual ~IAllocatorFunctor); swap when converting this unit to that macro.
 struct BSTArrayBase_141d21220 {
  struct IAllocatorFunctor {
   virtual bool Allocate(unsigned int count,unsigned int itemSize) const = 0;

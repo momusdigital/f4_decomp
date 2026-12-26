@@ -104,6 +104,7 @@ public:
     uint64_t limit;
 
     class ObjectValues { public: ObjectValues(); ~ObjectValues(); };
+    // src: JsonCpp 1.6.2 json_value.cpp
     Value(ValueType type = nullValue) : type(type), allocated(0), comments(0), start(0), limit(0) {
         if (type == objectValue)
             value = reinterpret_cast<uint64_t>(new ObjectValues());

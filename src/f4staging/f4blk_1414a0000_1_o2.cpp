@@ -80,6 +80,7 @@ public:
     ObjectValues();
     ~ObjectValues();
   };
+  // src: JsonCpp 1.6.2 json_value.cpp
   Value(ValueType type = nullValue) {
     initBasic(type);
     switch (type) {
@@ -189,6 +190,7 @@ public:
     ObjectValues();
     ~ObjectValues();
   };
+  // src: JsonCpp 1.6.2 json_value.cpp
   Value(ValueType type = nullValue) {
     initBasic(type);
     switch (type) {

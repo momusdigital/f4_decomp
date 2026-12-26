@@ -384,6 +384,7 @@ private:
     void* context;
     void* onConnect;
     void* onDisconnect;
+    // LoopState and StopFlag names/grouping are inferred from the constructor cleanup; bnet::NetworkLoop layout is not in the PDB.
     struct LoopState {
         long pending;
         void* activeConnection;

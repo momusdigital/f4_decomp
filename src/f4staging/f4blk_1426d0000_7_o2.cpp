@@ -482,6 +482,7 @@ struct ContainerStorage {
 };
 struct ElementContainer : ContainerStorage {
     void FUN_1426aae80(ElementContainer& source);
+    // Zero count after ContainerStorage finishes constructing so it sits inside the base-constructed EH state.
     ElementContainer(ElementContainer&& source) { count = 0; FUN_1426aae80(source); }
 };
 struct Record {

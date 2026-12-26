@@ -69,6 +69,9 @@ struct Value
     unsigned long reserved;
     Extra Bonus;
     ValueUnion value;
+
+    Value() : Flags(0) { Bonus.pWeakProxy = nullptr; }
+    inline ~Value();
 };
 
 namespace ClassTraits {
@@ -135,6 +138,19 @@ Scaleform::GFx::AS3::CheckResult* FUN_1422c07e0(Scaleform::GFx::AS3::ArrayBase* 
 Scaleform::GFx::AS3::CheckResult* FUN_1422c05e0(Scaleform::GFx::AS3::ArrayBase* array, Scaleform::GFx::AS3::CheckResult* result, const Scaleform::GFx::AS3::ClassTraits::Traits* traits, const Scaleform::GFx::AS3::Value* value, Scaleform::GFx::AS3::Value* converted);
 }
 
+inline Scaleform::GFx::AS3::Value::~Value()
+{
+    // Q14: Preserve the signed value-kind and shifted weak-reference tests.
+    if (static_cast<int>(Flags & 0x1F) > 9)
+    {
+        unsigned char weakFlags = static_cast<unsigned char>(Flags >> 9);
+        if (weakFlags & 1)
+            FUN_1420c6b30(this);
+        else
+            FUN_1420c6890(this);
+    }
+}
+
 // src: PC_PDB_2019 0x142255060
 Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>::Set(
     unsigned long ind,
@@ -144,9 +160,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
     using namespace Scaleform::GFx::AS3;
 
     unsigned long elementIndex = ind;
-    CheckResult result;
     VM::Error error;
-    Value converted;
     if (Fixed && elementIndex >= static_cast<unsigned long>(ValueA.Data.Size))
     {
         VM* vm = VMRef;
@@ -155,8 +169,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
         ASStringNode* messageNode = error.Message.pNode;
         if (--messageNode->RefCount == 0)
             FUN_1421aca00(messageNode);
-        result.Result = false;
-        return result;
+        return false;
     }
 
     {
@@ -169,8 +182,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
             ASStringNode* messageNode = error.Message.pNode;
             if (--messageNode->RefCount == 0)
                 FUN_1421aca00(messageNode);
-            result.Result = false;
-            return result;
+            return false;
         }
 
         CheckResultBuffer checkResult;
@@ -186,26 +198,11 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
             }
             else
             {
-                result.Result = false;
-                return result;
+                return false;
             }
         }
 
-        struct ValueGuard {
-            Value& v;
-            ~ValueGuard() {
-                if (static_cast<int>(v.Flags & 0x1F) > 9) {
-                    unsigned char weakFlags = static_cast<unsigned char>(v.Flags >> 9);
-                    if (weakFlags & 1)
-                        FUN_1420c6b30(&v);
-                    else
-                        FUN_1420c6890(&v);
-                }
-            }
-        };
-        converted.Flags = 0;
-        converted.Bonus.pWeakProxy = nullptr;
-        ValueGuard guard = { converted };
+        Value converted;
         if (!FUN_1422c05e0(this, &checkResult.result, &tr, &v, &converted)->Result)
         {
             return false;
@@ -213,7 +210,6 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
         ValueA.Data.Data[elementIndex] = converted.value.VS._1.VInt;
         return true;
     }
-    return result;
 }
 }   // namespace f4m_142255060
 

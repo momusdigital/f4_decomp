@@ -73,7 +73,6 @@ struct DepthBufferAccess {
                     FUN_1428fea10);
     entries[0].buffer = 0;
   }
-  void reset() {}
   void bind(const __m128 *data) {
     buffer = data;
     writable = false;
@@ -150,7 +149,6 @@ bool ImpOcclusionBuffer::isPixelAARectVisible(const Vector2i &minimumPixel,
       _mm_set1_epi32((All ? DAT_1430a0e38 : DAT_1430a0df8)[bottomIndex]);
 
   DepthBufferAccess reader;
-  reader.reset();
   reader.bind(m_depth);
   DepthIterator it(reader, bx, by, ex, ey);
   const ptrdiff_t firstTile = it.offset;
