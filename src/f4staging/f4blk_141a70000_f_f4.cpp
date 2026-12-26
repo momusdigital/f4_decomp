@@ -30,10 +30,10 @@ namespace f4m_141a7fb80 {
 //   note:     hkArrayUtil::_reserveMore is a member of the shared hkArrayUtil: public: static void __cdecl hkArrayUtil::_reserveMore(class hkMemoryAllocator &,void *,int)
 //   note:     hkStringPtr::hkStringPtr is a member of the shared hkStringPtr: public: __cdecl hkStringPtr::hkStringPtr(class hkStringPtr const &)
 // vcalls:     through vtable slots +0x20 (slot 4)
-//   vtable:   hkbBehaviorGraph: base hkbGenerator: base hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+//   vtable:   hkbBehaviorGraph: virtuals not declared: bases hkbGenerator and hkbNode have none here either
 //   vtable:   hkbBindable: virtuals declared in vftable order (4 entries)
-//   vtable:   hkbGenerator: base hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
-//   vtable:   hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+//   vtable:   hkbGenerator: virtuals not declared: base hkbNode has none here either
+//   vtable:   hkbNode: virtuals not declared: hkbNode adds slots 7 to 22, with handleEvent in slot 9 (+0x48)
 // lines:      34 statement groups from the dev PDB line table (1.10.155 rva 0x1a7fb70, relocations only)
 //   +0x00..+0x1e hkbbehaviorqueryutils.cpp:174  10 ins
 //   +0x1f..+0x28 hkbbehaviorqueryutils.cpp:175  3 ins
@@ -162,7 +162,7 @@ class hkbNode : public hkbBindable
 {
 public:
     enum CloneState {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+    // virtual list not emitted: hkbNode adds slots 7 to 22, with handleEvent in slot 9 (+0x48)
     unsigned __int64 m_userData;   // 0x30
     hkStringPtr m_name;   // 0x38
     unsigned short m_id;   // 0x40
@@ -174,7 +174,7 @@ public:
 class hkbGenerator : public hkbNode
 {
 public:
-    // virtual list not emitted: base hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+    // virtual list not emitted: base hkbNode has none here either
     hkbGeneratorPartitionInfo m_partitionInfo;   // 0x50
     hkbGeneratorSyncInfo* m_syncInfo;   // 0x78
     char m_pad[4];   // 0x80
@@ -197,7 +197,7 @@ public:
         hkPointerMap<int,hkArray<int,hkContainerHeapAllocator> *,hkContainerHeapAllocator> m_eventToStateMachineInfoIndices;   // 0x40
         hkPointerMap<unsigned short,hkbStateMachine *,hkContainerHeapAllocator> m_idToStateMachineTemplateMap;   // 0x50
     };
-    // virtual list not emitted: base hkbGenerator: base hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+    // virtual list not emitted: bases hkbGenerator and hkbNode have none here either
     hkEnum<hkbBehaviorGraph::VariableMode,signed char> m_variableMode;   // 0x88
     hkArray<unsigned short,hkContainerHeapAllocator> m_uniqueIdPool;   // 0x90
     hkPointerMap<unsigned short,hkbStateMachine *,hkContainerHeapAllocator>* m_idToStateMachineTemplateMap;   // 0xa0

@@ -22,7 +22,7 @@ The project was run on [f4decomp.com](https://f4decomp.com), after the same work
 The 43 functions still missing are pieces nobody has been able to write as normal source, mostly linker stubs and code from Microsoft's runtime library.
 
 "Matched" means the code bytes are the game's and every call and data reference leads to the same address. The comparison also checks the
-exception-handling data and counts it apart: about 1,200 functions have the game's code but describe their cleanup slightly differently.
+exception-handling data and counts it apart: 112 functions (`tools/exception_data.json`) have the game's code but describe their cleanup slightly differently.
 
 **It runs.** [f4_decomp_exe](https://github.com/momusdigital/f4_decomp_exe) links all of this source into one image, checks each function again, and builds an
 executable from your own copy of the game that runs these functions in place of the game's code. The game's data stays your own copy's.

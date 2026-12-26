@@ -386,25 +386,17 @@ hkbGeneratorSyncInfo& hkbGenerator::accessSyncInfo()
 
 // @f4 0x14171d470
 namespace f4m_14171d470 {
-struct hkbContext;
-struct hkbEvent { void* m_payload; int m_id; void* m_sender; };
-class hkReferencedObject;
-struct hkContainerHeapAllocator;
-template <class K, class V, class A> class hkPointerMap;
+class hkbContext;
 
+// src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
 {
 public:
-    struct ChildrenInfo;
-    virtual void deactivate(const hkbContext& context);
-    virtual void getChildren(int flags, ChildrenInfo& childrenInfo);
-    virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const;
-    virtual void getInternalState(hkReferencedObject& internalState) const;
-    virtual void handleEvent(const hkbContext& context, hkbEvent e);
+    virtual void activate(const hkbContext& context);
 };
 
 // src: PC_PDB_2019 0x14171d470
-void hkbNode::deactivate(const hkbContext& context)
+void hkbNode::activate(const hkbContext& context)
 {
 }
 }   // namespace f4m_14171d470
@@ -497,25 +489,18 @@ void FUN_14171d490(Object* apArg1)
 
 // @f4 0x14171d530
 namespace f4m_14171d530 {
-struct hkbContext;
-struct hkbEvent { void* m_payload; int m_id; void* m_sender; };
-class hkReferencedObject;
 struct hkContainerHeapAllocator;
 template <class K, class V, class A> class hkPointerMap;
 
+// src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
 {
 public:
-    struct ChildrenInfo;
-    virtual void deactivate(const hkbContext& context);
-    virtual void getChildren(int flags, ChildrenInfo& childrenInfo);
-    virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const;
-    virtual void getInternalState(hkReferencedObject& internalState) const;
-    virtual void handleEvent(const hkbContext& context, hkbEvent e);
+    virtual void getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeEvents) const;
 };
 
 // src: PC_PDB_2019 0x14171d530
-void hkbNode::getChildren(int flags, ChildrenInfo& childrenInfo)
+void hkbNode::getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeEvents) const
 {
 }
 }   // namespace f4m_14171d530
@@ -547,17 +532,16 @@ void hkbNode::getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapA
 
 // @f4 0x14171d550
 namespace f4m_14171d550 {
-class hkbBehaviorGraph;
-class hkReferencedObject;
-
+// src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
 {
 public:
-    virtual void getInternalStateUser(hkbBehaviorGraph const& rootBehavior, hkReferencedObject& internalState) const;
+    struct ChildrenInfo;
+    virtual void getChildren(int flags, ChildrenInfo& childrenInfo);
 };
 
 // src: PC_PDB_2019 0x14171d550
-void hkbNode::getInternalStateUser(hkbBehaviorGraph const& rootBehavior, hkReferencedObject& internalState) const
+void hkbNode::getChildren(int flags, ChildrenInfo& childrenInfo)
 {
 }
 }   // namespace f4m_14171d550
@@ -589,37 +573,33 @@ void hkbNode::getInternalState(hkReferencedObject& internalState) const
 
 // @f4 0x14171d570
 namespace f4m_14171d570 {
-struct hkbContext;
-struct hkbEvent { void* m_payload; int m_id; void* m_sender; };
+class hkbBehaviorGraph;
 class hkReferencedObject;
-struct hkContainerHeapAllocator;
-template <class K, class V, class A> class hkPointerMap;
 
+// src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
 {
 public:
-    struct ChildrenInfo;
-    virtual void deactivate(const hkbContext& context);
-    virtual void getChildren(int flags, ChildrenInfo& childrenInfo);
-    virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const;
-    virtual void getInternalState(hkReferencedObject& internalState) const;
-    virtual void handleEvent(const hkbContext& context, hkbEvent e);
+    virtual void getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkReferencedObject& internalState) const;
 };
 
 // src: PC_PDB_2019 0x14171d570
-void hkbNode::handleEvent(const hkbContext& context, hkbEvent e)
+void hkbNode::getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkReferencedObject& internalState) const
 {
 }
 }   // namespace f4m_14171d570
 
 // @f4 0x14171d580
 namespace f4m_14171d580 {
-struct Obj_14171d580
+// src: PC_PDB_2019 (hkbNode), 80 bytes
+class hkbNode
 {
-    int FUN_14171d580();
+public:
+    virtual int getMaxNumChildren(int flags);
 };
 
-int Obj_14171d580::FUN_14171d580()
+// src: PC_PDB_2019 0x14171d580
+int hkbNode::getMaxNumChildren(int flags)
 {
     return 2;
 }
@@ -628,16 +608,33 @@ int Obj_14171d580::FUN_14171d580()
 // @f4 0x14171d590
 namespace f4m_14171d590 {
 class hkbContext;
-class hkbStateMachine;
+class hkbEventPayload;
+class hkbNode;
 
-class hkbStateListener
+// src: PC_PDB_2019 (hkbEventBase), 16 bytes
+class hkbEventBase
 {
 public:
-    virtual void onEnterImplementation(hkbContext const& context, hkbStateMachine& sm);
+    int m_id;
+    hkbEventPayload* m_payload;
+};
+
+// src: PC_PDB_2019 (hkbEvent), 24 bytes
+class hkbEvent : public hkbEventBase
+{
+public:
+    hkbNode* m_sender;
+};
+
+// src: PC_PDB_2019 (hkbNode), 80 bytes
+class hkbNode
+{
+public:
+    virtual void handleEvent(const hkbContext& context, const hkbEvent e);
 };
 
 // src: PC_PDB_2019 0x14171d590
-void hkbStateListener::onEnterImplementation(hkbContext const& context, hkbStateMachine& sm)
+void hkbNode::handleEvent(const hkbContext& context, const hkbEvent e)
 {
 }
 }   // namespace f4m_14171d590
@@ -661,17 +658,18 @@ bool FUN_14171d5a0(Object* apArg1)
 
 // @f4 0x14171d5b0
 namespace f4m_14171d5b0 {
-struct hkbContext;
+class hkbContext;
 class hkbStateMachine;
 
+// src: PC_PDB_2019 (hkbStateListener), 16 bytes
 class hkbStateListener
 {
 public:
-    virtual void onUpdateImplementation(const hkbContext& context, float timestep, hkbStateMachine& sm);
+    virtual void onEnterImplementation(const hkbContext& context, hkbStateMachine& sm);
 };
 
 // src: PC_PDB_2019 0x14171d5b0
-void hkbStateListener::onUpdateImplementation(const hkbContext& context, float timestep, hkbStateMachine& sm)
+void hkbStateListener::onEnterImplementation(const hkbContext& context, hkbStateMachine& sm)
 {
 }
 }   // namespace f4m_14171d5b0
@@ -696,15 +694,17 @@ void hkbStateListener::onExitImplementation(hkbContext const& context, hkbStateM
 // @f4 0x14171d5d0
 namespace f4m_14171d5d0 {
 class hkbContext;
+class hkbStateMachine;
 
-class hkbNode
+// src: PC_PDB_2019 (hkbStateListener), 16 bytes
+class hkbStateListener
 {
 public:
-    virtual void precompute(hkbContext const& context);
+    virtual void onUpdateImplementation(const hkbContext& context, float timestep, hkbStateMachine& sm);
 };
 
 // src: PC_PDB_2019 0x14171d5d0
-void hkbNode::precompute(hkbContext const& context)
+void hkbStateListener::onUpdateImplementation(const hkbContext& context, float timestep, hkbStateMachine& sm)
 {
 }
 }   // namespace f4m_14171d5d0
@@ -728,23 +728,16 @@ void hkbGenerator::preUpdate(hkbContext const& context, float timestep)
 // @f4 0x14171d5f0
 namespace f4m_14171d5f0 {
 class hkbContext;
-class hkReferencedObject;
-class hkbNodeInternalStateInfo;
-struct hkContainerHeapAllocator;
-template <class K, class V, class A> class hkPointerMap;
 
+// src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
 {
 public:
-    virtual void setInternalStateUser(hkbContext const& context,
-                                      hkReferencedObject const& internalState,
-                                      hkPointerMap<short, hkbNodeInternalStateInfo const*, hkContainerHeapAllocator>& nodeIdToInternalStateMap);
+    virtual void precompute(const hkbContext& context);
 };
 
 // src: PC_PDB_2019 0x14171d5f0
-void hkbNode::setInternalStateUser(hkbContext const& context,
-                                   hkReferencedObject const& internalState,
-                                   hkPointerMap<short, hkbNodeInternalStateInfo const*, hkContainerHeapAllocator>& nodeIdToInternalStateMap)
+void hkbNode::precompute(const hkbContext& context)
 {
 }
 }   // namespace f4m_14171d5f0
@@ -768,29 +761,23 @@ void hkbNode::setInternalState(hkReferencedObject const& internalState)
 // @f4 0x14171d610
 namespace f4m_14171d610 {
 class hkbContext;
-class hkbNodeInternalStateInfo;
 class hkReferencedObject;
-
-// src: reasoned (the Havok container allocator tag)
-struct hkContainerHeapAllocator {
-};
-
-// src: PC_PDB_2019 (hkPointerMap<Key,Value,Allocator>)
-template <class Key, class Value, class Allocator>
-class hkPointerMap {
-};
+class hkbNodeInternalStateInfo;
+struct hkContainerHeapAllocator;
+template <class K, class V, class A> class hkPointerMap;
 
 // src: PC_PDB_2019 (hkbNode), 80 bytes
-class hkbNode {
+class hkbNode
+{
 public:
-    virtual void FUN_14171d610(const hkbContext& context, const hkReferencedObject& internalState,
-                                      hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>& nodeIdToInternalStateMap);
+    virtual void setInternalStateUser(const hkbContext& context, const hkReferencedObject& internalState,
+        hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>& nodeIdToInternalStateMap);
 };
 
 // The base node stores no user state.
 // src: PC_PDB_2019 0x14171d610
-void hkbNode::FUN_14171d610(const hkbContext& context, const hkReferencedObject& internalState,
-                                   hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>& nodeIdToInternalStateMap)
+void hkbNode::setInternalStateUser(const hkbContext& context, const hkReferencedObject& internalState,
+    hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>& nodeIdToInternalStateMap)
 {
 }
 }   // namespace f4m_14171d610
@@ -879,17 +866,15 @@ void hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::setSize(int size)
 
 // @f4 0x14171d6b0
 namespace f4m_14171d6b0 {
-class hkbContext;
-
-// src: PC_PDB_2019 (hkbNode), 80 bytes
-class hkbNode {
+// src: PC_PDB_2019 (hkbGenerator), 136 bytes
+class hkbGenerator
+{
 public:
-    virtual void update(const hkbContext& context, float timestep);
+    virtual void startEcho(float echoDuration);
 };
 
-// The base node has no update of its own.
 // src: PC_PDB_2019 0x14171d6b0
-void hkbNode::update(const hkbContext& context, float timestep)
+void hkbGenerator::startEcho(float echoDuration)
 {
 }
 }   // namespace f4m_14171d6b0
@@ -899,14 +884,14 @@ namespace f4m_14171d6c0 {
 class hkbContext;
 
 // src: PC_PDB_2019 (hkbNode), 80 bytes
-class hkbNode {
+class hkbNode
+{
 public:
-    virtual void FUN_14171d6c0(const hkbContext& context, float timestep);
+    virtual void update(const hkbContext& context, float timestep);
 };
 
-// The base node has no FUN_14171d6c0 of its own.
 // src: PC_PDB_2019 0x14171d6c0
-void hkbNode::FUN_14171d6c0(const hkbContext& context, float timestep)
+void hkbNode::update(const hkbContext& context, float timestep)
 {
 }
 }   // namespace f4m_14171d6c0

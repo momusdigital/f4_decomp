@@ -18,9 +18,9 @@ namespace f4m_1418b2bf0 {
 // callee:     0x1418ac6f0 hkbClipGenerator::addTrigger
 // vcalls:     through vtable slots +0x18 (slot 3), +0x28 (slot 5)
 //   vtable:   hkbBindable: virtuals declared in vftable order (4 entries)
-//   vtable:   hkbClipGenerator: base hkbGenerator: base hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
-//   vtable:   hkbGenerator: base hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
-//   vtable:   hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+//   vtable:   hkbClipGenerator: virtuals not declared: bases hkbGenerator and hkbNode have none here either
+//   vtable:   hkbGenerator: virtuals not declared: base hkbNode has none here either
+//   vtable:   hkbNode: virtuals not declared: hkbNode adds slots 7 to 22, with handleEvent in slot 9 (+0x48)
 //   vtable:   hkbSymbolIdMap: virtuals declared in vftable order (3 entries)
 // lines:      26 statement groups from the dev PDB line table (1.10.155 rva 0x18b2be0, identical)
 //   +0x00..+0x1b hkbbehaviorlinkingutils.cpp:674  6 ins
@@ -204,7 +204,7 @@ class hkbNode : public hkbBindable
 {
 public:
     enum CloneState {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+    // virtual list not emitted: hkbNode adds slots 7 to 22, with handleEvent in slot 9 (+0x48)
     unsigned __int64 m_userData;   // 0x30
     hkStringPtr m_name;   // 0x38
     unsigned short m_id;   // 0x40
@@ -216,7 +216,7 @@ public:
 class hkbGenerator : public hkbNode
 {
 public:
-    // virtual list not emitted: base hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+    // virtual list not emitted: base hkbNode has none here either
     hkbGeneratorPartitionInfo m_partitionInfo;   // 0x50
     hkbGeneratorSyncInfo* m_syncInfo;   // 0x78
     char m_pad[4];   // 0x80
@@ -235,7 +235,7 @@ public:
         float m_dwdt;   // 0x8
         unsigned char pad_000c[0x4];
     };
-    // virtual list not emitted: base hkbGenerator: base hkbNode: slot 9 (+0x48) holds hkbStateListener::onEnterImplementation, not a hkbNode member (folded code or pure virtual)
+    // virtual list not emitted: bases hkbGenerator and hkbNode have none here either
     float getDurationLocalTime() const throw();   // callee 0x1418ac690
     void addTrigger(float localTime, hkbEventBase const & event, bool relativeToEndOfClip, bool acyclic, bool isAnnotation) throw();   // callee 0x1418ac6f0
     hkStringPtr m_animationBundleName;   // 0x88
