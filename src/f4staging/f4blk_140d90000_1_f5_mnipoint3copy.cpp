@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -56,13 +57,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;   // 0x0
-    const char* QString() const;
-};
 
 class BSFixedStringCS
 {

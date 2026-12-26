@@ -390,14 +390,6 @@ bool BarterMenuTentativeInventoryUIInterface::RemoveEntry(const BGSInventoryItem
 
 // @f4 0x140af9b70
 namespace f4m_140af9b70 {
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    const char* data;
-};
-
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)

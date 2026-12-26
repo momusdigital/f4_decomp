@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
@@ -60,15 +61,6 @@ uint32_t FUN_141bbc290(int64_t argument1,int64_t *argument2)
 namespace f4m_141bbc2f0 {
 // src: PC_PDB_2019 0x141bbc2f0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pString;
-};
 
 class NiBinaryStream
 {

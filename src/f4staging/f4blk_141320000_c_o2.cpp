@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -26,11 +27,6 @@ extern "C" void FUN_14270a8f0(void* apLogger, void const* apMessage, bool abErro
 class TESForm {
 public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
-
-class BSFixedString {
-public:
-    void* m_data;
 };
 
 struct InventoryTableEntry {

@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
@@ -19,13 +20,6 @@ class Projectile;
 class SpellItem;
 class BGSKeyword;
 class Actor;
-
-// src: modding community
-class BSFixedString
-{
-    const char* data;
-};
-
 
 // src: PC_PDB_2019 0x140db8e40
 class ActorStance

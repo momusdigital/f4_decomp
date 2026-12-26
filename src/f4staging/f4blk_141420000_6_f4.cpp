@@ -9,11 +9,6 @@
 namespace f4m_141426110 {
 extern __declspec(thread) int32_t DAT_146a8c9c0;
 
-class BSFixedString {
-public:
-    const char* m_data;
-};
-
 class TESObjectREFR;
 class BGSKeyword;
 

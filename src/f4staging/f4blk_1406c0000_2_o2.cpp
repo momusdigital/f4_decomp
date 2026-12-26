@@ -521,16 +521,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {

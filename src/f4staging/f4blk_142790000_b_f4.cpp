@@ -334,12 +334,6 @@ bool BSScript::LinkerProcessor::TypeCheckParents(const ObjectTypeInfo& aObjectTy
 
 // @f4 0x14279bdb0
 namespace f4m_14279bdb0 {
-class BSFixedString
-{
-public:
-    const char* m_pData;
-};
-
 extern "C" const BSFixedString DAT_14671eb98;
 
 struct BSIntrusiveRefCounted

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
+#include "BSFixedString.h"
 #include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -347,15 +348,6 @@ private:
 };
 
 // src: PC_PDB_2019 (scene graph accessor declarations), reasoned partial layout for Parents
-class BSFixedString {
-public:
-    BSFixedString(char const* text);
-    ~BSFixedString();
-
-private:
-    char const* data;
-};
-
 namespace BSConnectPoint {
 class Parent;
 class Parents : public NiExtraData {

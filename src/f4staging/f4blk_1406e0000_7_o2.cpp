@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 
 // @f4 0x1406e7040
@@ -660,16 +661,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 
 class BGSLoadFormBuffer;
 class CustomActorPackageData;
-
-// src: PDB 1.10.155 (QString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (the virtual destructor, slots 1 to 22, QType and SaveGame in slots 23 and 24)
 class IAIWorldLocation

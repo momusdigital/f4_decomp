@@ -573,12 +573,6 @@ template NativeFunction2<BGSEncounterZone, ArrayWrapper<Actor*>, BGSKeyword*, BG
 namespace f4m_1413a7c00 {
 // src: PC_PDB_2019 0x1413a7c00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -1039,12 +1033,6 @@ template bool NativeFunction2<BGSEncounterZone, int, BGSKeyword *, BGSKeyword *>
 // @f4 0x1413a7cd0
 namespace f4m_1413a7cd0 {
 // src: PC_PDB_2019 0x1413a7cd0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

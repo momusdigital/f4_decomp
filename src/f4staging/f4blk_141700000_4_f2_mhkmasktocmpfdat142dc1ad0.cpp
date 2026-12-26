@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142dc1ad0
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <emmintrin.h>
@@ -103,11 +104,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t GetSize() const { return size; }
     const T& operator[](uint32_t i) const { return ((const T*)this->data)[i]; }
-};
-
-class BSFixedString {
-public:
-    void* pData;
 };
 
 extern bool DAT_14382e0a0;

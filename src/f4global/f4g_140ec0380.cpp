@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -26,7 +27,6 @@ class BGSScene;
 class BGSSoundDescriptorForm;
 class BSAnimationGraphManager;
 class BSFaceGenNiNode;
-class BSFixedString;
 class NiAVObject;
 class TESTopicInfo;
 class TESBoundObject;
@@ -199,13 +199,6 @@ public:
 
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
-
-// src: PDB 1.10.155 (class, member, the object pointer)
-class BSFixedString
-{
-public:
-    void* pData;
 };
 
 // src: PDB 1.10.155 (base, members, Find and the bone accessors; the size, 0x180)

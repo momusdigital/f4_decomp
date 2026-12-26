@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140010000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
@@ -102,7 +103,6 @@ namespace f4m_140012080 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IProcedure;
-class BSFixedString { const char* m_data; };
 
 // src: PC_PDB_2019 (IBSTCreator<T>)
 template <class T>
@@ -433,12 +433,6 @@ bool FUN_1400123e0(uint64_t* object, uint64_t source, uint64_t count)
 namespace f4m_140012400 {
 // src: PC_PDB_2019 0x140012400
 
-class BSFixedString
-{
-public:
-    const char* data;  // +0x00
-};
-
 class IProcedure;
 
 template <class T>
@@ -551,7 +545,7 @@ void BSTScatterTableBase<Traits>::Rehash()
             if (pOldTable->next != nullptr)
             {
                 unsigned int hash;
-                BSCRC32::GenerateCRC(hash, (unsigned __int64)pOldTable->key.data, 0);
+                BSCRC32::GenerateCRC(hash, (unsigned __int64)pOldTable->key.pData, 0);
                 this->SetAt(m_pTable, hash, pOldTable);
             }
             ++pOldTable;

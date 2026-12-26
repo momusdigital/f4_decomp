@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 
 // @f4 0x140803230
@@ -355,15 +356,6 @@ public:
 template <int N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol>
 {
-};
-
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
 };
 
 namespace FilePathUtilities

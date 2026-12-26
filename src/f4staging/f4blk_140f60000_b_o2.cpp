@@ -1263,15 +1263,6 @@ bool CameraOverrideStopHandler::FUN_140f6b8e0(void* event, void* source)
 
 // @f4 0x140f6b920
 namespace f4m_140f6b920 {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    const char* pString;
-};
-
 class TBO_InstanceData
 {
 public:

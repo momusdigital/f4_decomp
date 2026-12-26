@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #ifndef NDEBUG
@@ -165,13 +166,6 @@ extern CombatThreatMap* DAT_1458d3478;
 
 float FloatCeil(float afValue); // FloatCeil (src: PC_PDB_2019 0x14013e930)
 namespace BSRandom { float Float(float afMin, float afMax); }
-
-class BSFixedString
-{
-public:
-    void* pData;
-    unsigned int QLength() const;
-};
 
 class BGSObjectInstance
 {

@@ -193,12 +193,6 @@ void* FUN_141734140(BSTObjectArenaScrapAlloc* self)
 
 // @f4 0x1417341d0
 namespace f4m_1417341d0 {
-class BSFixedString
-{
-public:
-    const char* data;
-};
-
 namespace BShkbUtils
 {
     struct SavedManualSelectorGeneratorData

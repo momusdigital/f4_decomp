@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <pshpack1.h>
@@ -53,15 +54,6 @@ public:
     unsigned int QLength() const;
     const char* QString() const;
     BSFixedStringCS& operator<<(const char* apString);
-
-    BSStringPool::Entry* pData;
-};
-
-// src: PDB 1.10.155 (class, member, QString and its parameter)
-class BSFixedString
-{
-public:
-    const char* QString() const;
 
     BSStringPool::Entry* pData;
 };

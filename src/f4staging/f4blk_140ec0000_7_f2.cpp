@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "BSFixedString.h"
 #include "Setting.h"
 
 // @f4 0x140ec70e0
@@ -96,9 +97,6 @@ struct NiNode;
 struct NiAVObject;
 struct BSGeometry;
 struct BSShaderMaterial;
-struct BSFixedString {
-  const void *entry;
-};
 extern const char *FUN_141b41fe0(const BSFixedString *);
 
 struct NiObjectMethods {

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -363,23 +364,6 @@ enum DEFAULT_OBJECT
 {
     DO_ACTION_ACTIVATE = 0x2b,
     DO_ACTION_SUMMONED_START = 0x52
-};
-
-// src: PDB 1.10.155 (class, members, QString, the constructors, the destructor and the assignment; the size, 0x8)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    // src: PC_PDB_2019 0x141b41ed0
-    BSFixedString& operator=(const BSFixedString& aRhs);
-
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
 };
 
 // src: PDB 1.10.155 (base, the size, 0x68)

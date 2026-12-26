@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142820000_6_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSNonReentrantSpinLock.h"
@@ -16,16 +17,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (class, member, methods)
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class and members)
 class NiColor

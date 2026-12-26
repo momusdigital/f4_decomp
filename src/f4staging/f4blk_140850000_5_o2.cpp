@@ -5,6 +5,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 
@@ -80,15 +81,6 @@ void* FUN_141b0efd0(void* manager, size_t size, uint32_t alignment, bool aligned
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 extern const char DAT_142d0bf80[];     // "ValueNode - %s"
-
-// src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-
-    const char* data;
-};
 
 // A temporary BSFixedString; the destructor is FUN_141b41e60.
 class BSFixedString_FUN_141b41e60;

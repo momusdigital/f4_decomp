@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -806,13 +807,6 @@ public:
 
 private:
     T* pointer;
-};
-
-// src: PC_PDB_2019 0x141b41d40
-class BSFixedString {
-public:
-private:
-    const void* data;
 };
 
 // src: PC_PDB_2019 0x140ae59b0

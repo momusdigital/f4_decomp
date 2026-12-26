@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141710000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
@@ -259,13 +260,6 @@ inline MemoryManager& MemoryManager::GetSingleton() {
         UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
 
 enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_CRITICAL,

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406e0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
@@ -1104,13 +1105,6 @@ extern "C" void FUN_1406e89c0(Obj_1406e5ff0* self)
 
 // @f4 0x1406e8c80
 namespace f4m_1406e8c80 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
-
 class BGSSaveGameBuffer
 {
 public:

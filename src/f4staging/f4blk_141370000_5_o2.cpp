@@ -187,8 +187,6 @@ public:
     void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
 };
 
-class BSFixedString;
-
 template <class T>
 class BSTThreadScrapSTLAllocator
 {
@@ -238,15 +236,6 @@ public:
 
 template <class T>
 class BSScrapArray;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

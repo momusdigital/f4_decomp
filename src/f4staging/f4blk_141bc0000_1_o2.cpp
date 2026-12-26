@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "NiRefObject.h"
 
 // @f4 0x141bc1050
@@ -565,12 +566,6 @@ void FUN_141bc1c10(void*, void* block)
 namespace f4m_141bc1d30 {
 class NiAVObject;
 namespace BSStringPool { struct Entry; }
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-    const char* QString() const;
-};
 namespace BSCRC32 { void GenerateCRC(uint32_t&, uint64_t, uint32_t); }
 
 struct PaletteEntry

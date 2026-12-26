@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409e0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -255,13 +256,6 @@ extern "C" unsigned char DAT_1438cc980[];
 extern "C" unsigned int DAT_1438cce00;
 
 extern "C" void FUN_141b0f450(char* pInitState, unsigned int* pInitFence);
-
-// src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 struct NiMatrix3
 {

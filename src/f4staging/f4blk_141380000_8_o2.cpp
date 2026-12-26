@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141380000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include <new>
 #include <intrin.h>
@@ -383,11 +384,6 @@ int32_t FUN_141388c10(VirtualMachine* vm, uint32_t stackId, Actor* self, int32_t
 
 // @f4 0x141388db0
 namespace f4m_141388db0 {
-struct BSFixedString
-{
-    void* entry;
-};
-
 struct ICachedErrorMessage
 {
     void* vftable;

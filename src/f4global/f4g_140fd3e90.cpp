@@ -5,6 +5,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "BSFixedString.h"
 #include "NiObject.h"
 #include "TESFileContainer.h"
 #include "ENUM_FORM_ID.h"
@@ -33,18 +34,6 @@ inline void operator delete(void* apPtr)
 
 // src: PC_PDB_2019 0x140fd3e90 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    void* pData;
-};
 
 // src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QRefCount, IsHandleValid, QHandleEntryIndex, ClearHandleEntryIndex and
 // SetHandleEntryIndex; a private stand-in because the shared header declares no QRefCount)
@@ -149,7 +138,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 class BSReadWriteLock;
 class BaseFormComponent;
 enum CHUNK_ID;

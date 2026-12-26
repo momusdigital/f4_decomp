@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 
@@ -595,20 +596,12 @@ uint64_t FUN_141c6a8f0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141c6ab60
 namespace f4m_141c6ab60 {
-class BSFixedString;
 class NiAVObject;
 class NiPSysModifier;
 
 BSFixedString* FUN_141b41d40(BSFixedString* str, const char* text);
 void FUN_141b41e60(BSFixedString* str) throw();
 void FUN_141c651d0(NiPSysModifier* modifier, const BSFixedString& name, uint32_t order) throw();
-
-// The engine's interned string handle.
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 struct NiPoint3 {
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141400000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "TESForm.h"
 #include <functional>
 
@@ -9,17 +10,6 @@ namespace f4m_14140fdb0 {
 class Actor;
 class ActorValueInfo;
 class TESFile;
-
-// src: PC_PDB_2019 (fixed string constructor and destructor)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 // src: modding community (localized string storage)
 class BGSLocalizedString

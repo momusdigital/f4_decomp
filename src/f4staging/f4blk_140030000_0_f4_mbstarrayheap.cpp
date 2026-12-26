@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -12,11 +13,6 @@ namespace f4m_1400301e0 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;
-};
 
 class BGSKeyword;
 struct BSTObjectArenaScrapAlloc;

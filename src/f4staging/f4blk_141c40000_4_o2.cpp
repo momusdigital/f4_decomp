@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <DirectXMath.h>
@@ -289,11 +290,6 @@ void* FUN_141c441a0()
 
 // @f4 0x141c44260
 namespace f4m_141c44260 {
-class BSFixedString {
-public:
-    void* pData;
-};
-
 template <class T>
 class NiPointer {
 public:

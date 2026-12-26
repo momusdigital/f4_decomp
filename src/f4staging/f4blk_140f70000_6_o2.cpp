@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f70000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140f76000
@@ -319,10 +320,6 @@ char DAT_142d50f10[];
 void* FUN_140f66d10();
 void FUN_140f8c1d0(void* manager, const void* name, void** factory);
 }
-
-struct BSFixedString {
-    const char* text;
-};
 
 struct AutoRegisterFactoryDoNotInterrupt {
     void* vftable;

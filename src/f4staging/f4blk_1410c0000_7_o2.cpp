@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410c0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -680,17 +681,6 @@ CombatBehaviorThread::~CombatBehaviorThread()
 
 // @f4 0x1410c7930
 namespace f4m_1410c7930 {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void FUN_141b41ca0();       // constructor (empty string)
-    void FUN_141b41e60();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -1389,17 +1379,6 @@ bool AreBehaviorNodesRelated(const void *first, const void *second) {
 
 // @f4 0x1410c7de0
 namespace f4m_1410c7de0 {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void FUN_141b41ca0();       // constructor (empty string)
-    void FUN_141b41e60();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -1620,17 +1599,6 @@ void Node::FUN_1410c7ec0() {
 
 // @f4 0x1410c7f30
 namespace f4m_1410c7f30 {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void FUN_141b41ca0();       // constructor (empty string)
-    void FUN_141b41e60();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {

@@ -1013,11 +1013,6 @@ namespace f4m_140dc4f30 {
 #define hkSse_floatThree DAT_142db9ea0
 #define hkSse_floatHalf DAT_142db9eb0
 
-class BSFixedString {
-public:
-  const char *pString;
-};
-
 class NiPoint3 {
 public:
   float x, y, z;

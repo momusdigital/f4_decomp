@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140610000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <string.h>
 
@@ -408,12 +409,6 @@ void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& stream)
 
 // @f4 0x140611d80
 namespace f4m_140611d80 {
-class BSFixedString
-{
-public:
-    const void* entry;
-};
-
 class BSFixedStringCS
 {
 public:

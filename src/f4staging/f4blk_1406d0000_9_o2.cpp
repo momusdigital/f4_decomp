@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 
 // @f4 0x1406d9550
@@ -166,16 +167,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     FUN_14000ab60(handle, ref.m_pointer);
     return ref;
 }
-
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

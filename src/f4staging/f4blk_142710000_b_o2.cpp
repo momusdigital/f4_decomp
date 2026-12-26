@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
@@ -97,10 +98,6 @@ namespace f4m_14271b220 {
 struct Variable {
     void* unk0;
     void* unk8;
-};
-
-struct BSFixedString {
-    void* ptr;
 };
 
 struct StructVar {

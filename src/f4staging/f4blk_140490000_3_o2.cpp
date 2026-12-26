@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140490000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSimpleList.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -707,14 +708,6 @@ namespace f4m_140493690 {
 // Returns the world-map texture name, using the parent when map data is inherited.
 
 // Q5: private types the shared headers lack.
-class BSFixedString {
-public:
-	const char* QString() const;
-
-private:
-	void* _data;
-};
-
 class TESWorldSpace {
 public:
 	enum PARENT_USE_FLAG {

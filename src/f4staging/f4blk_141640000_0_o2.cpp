@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -46,12 +47,6 @@ void FUN_141640070(ChainTarget* target, void* payload, void* key, void** link)
 // @f4 0x1416400d0
 namespace f4m_1416400d0 {
 // src: PC_PDB_2019 0x1416400d0
-class BSFixedString
-{
-public:
-	void* pData;
-};
-
 namespace BShkbUtils
 {
 	// src: PC_PDB_2019 0x1416400d0

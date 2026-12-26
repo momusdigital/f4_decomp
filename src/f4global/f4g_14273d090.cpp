@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 
@@ -27,12 +28,6 @@ inline void operator delete(void* p)
 }
 
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32
 {

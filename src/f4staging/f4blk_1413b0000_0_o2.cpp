@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413b0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -878,10 +879,6 @@ template bool NativeFunction0<BGSMessage, void>::MarshallAndDispatch(
 
 // @f4 0x1413b0b50
 namespace f4m_1413b0b50 {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;

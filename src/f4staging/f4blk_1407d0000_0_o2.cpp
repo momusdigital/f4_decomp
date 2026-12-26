@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -96,11 +97,6 @@ void FUN_1407d0390(Object* object, void* source, void* context, bool flag, uint3
 
 // @f4 0x1407d0400
 namespace f4m_1407d0400 {
-// Handle string (one 64-bit handle word).
-struct BSFixedString {
-    uint64_t handle;
-};
-
 // Provider with a virtual query in slot 3.
 struct Provider {
     virtual void slot_0();

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141430000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x14143e090
@@ -76,10 +77,6 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, TESForm*>::MarshallAn
 
 // @f4 0x14143e130
 namespace f4m_14143e130 {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;
@@ -1054,10 +1051,6 @@ template bool NativeFunction1<TESObjectREFR, void, bool>::MarshallAndDispatch(
 
 // @f4 0x14143ea40
 namespace f4m_14143ea40 {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;

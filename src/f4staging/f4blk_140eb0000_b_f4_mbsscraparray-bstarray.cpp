@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
 
@@ -12,13 +13,6 @@
 namespace f4m_140ebb890 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apStr);  // 0x141b41d40
-    ~BSFixedString();
-    void* pData;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

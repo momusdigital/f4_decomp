@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
@@ -319,22 +320,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PC_PDB_2019 0x141b41ca0, 0x141b41d40, 0x141b41e60, 0x141b41ed0, 0x141b41fe0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-    BSFixedString& operator=(const char* apString);
-
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x141b427e0 (the destructor); src: PDB 1.10.155 (member, the assignment from a C string)
 class BSFixedStringCS

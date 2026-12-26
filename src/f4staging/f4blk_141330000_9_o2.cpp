@@ -662,11 +662,6 @@ enum ForEachResult {
 };
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-};
-
 class BSStorage {
 public:
     BSStorageDefs::ErrorCode WriteString(const char* apString, bool abTerminate);

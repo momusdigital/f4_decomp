@@ -1,13 +1,9 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 typedef uint64_t vfunc_t(...);
 
-class BSFixedString;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 void FUN_141452320(int64_t *a1,uint32_t a2,uint64_t a3,uint8_t *a4, uint8_t *a5);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 extern uint8_t DAT_142d8dfc8;
 extern uint8_t * DAT_145b5be58;

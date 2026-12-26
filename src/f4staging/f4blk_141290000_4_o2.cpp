@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141290000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -305,11 +306,6 @@ uint32_t Unknown1412945a0Array::FUN_1412945a0(Unknown1412945a0Tuple&& amValue)
 namespace f4m_141294630 {
 extern const unsigned char DAT_142c496c8[];  // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
 extern const unsigned char DAT_142c6ca70[];  // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24>> vftable  // src: PDB 1.10.155
-
-// An interned string: one pointer to the shared pool entry.  // src: PDB 1.10.155
-struct BSFixedString {
-    const void* pData;
-};
 
 // BSFixedString's copy constructor holds a reference to the pool entry.  // src: PDB 1.10.155
 void FUN_141b41e40(BSFixedString* aDestination, const BSFixedString* aSource);

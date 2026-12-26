@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
@@ -1523,13 +1524,6 @@ void FUN_1404ace70(void* param_rcx, int32_t param_edx) {
 // @f4 0x1404acea0
 namespace f4m_1404acea0 {
 // src: PC_PDB_2019 0x1404acea0
-
-class BSFixedString
-{
-public:
-	unsigned int QLength() const;
-	const char* pData;
-};
 
 class TESModel
 {

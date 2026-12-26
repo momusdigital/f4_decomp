@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140160000_d_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <math.h>
 
@@ -12,12 +13,6 @@ namespace f4m_14016d240 {
 
 class NiAVObject;
 class BSISoundDescriptor { public: struct ExtraResolutionData; };
-
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const char* pData;
-};
 
 class BSUtilities {
 public:

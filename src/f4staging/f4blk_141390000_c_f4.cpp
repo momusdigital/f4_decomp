@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141390000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <utility>
 
 // @f4 0x14139c070
@@ -142,12 +143,6 @@ bool FUN_14139c110(Variable_14139c110& arSelf,
 // @f4 0x14139c1b0
 namespace f4m_14139c1b0 {
 // src: PC_PDB_2019 0x141434450
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

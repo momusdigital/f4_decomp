@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
@@ -654,7 +655,6 @@ unsigned int FUN_1404dd700(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1404dd760
 namespace f4m_1404dd760 {
-class BSFixedString;
 class MemoryManager;
 namespace BSScript {
 class Object;
@@ -666,11 +666,6 @@ public:
     unsigned int DecRef();
 };
 }
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
-};
 class MemoryManager {
     friend int FUN_1404dd760(int64_t a1,int64_t a2);
 public:

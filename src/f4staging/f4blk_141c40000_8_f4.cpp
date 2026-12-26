@@ -9,11 +9,6 @@
 
 // @f4 0x141c485a0
 namespace f4m_141c485a0 {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    const char* data;
-};
 extern unsigned int DAT_1438cce00, DAT_1458d4178;
 extern char DAT_1438cc980[];
 extern BSFixedString DAT_146098d88, DAT_1458d4170;

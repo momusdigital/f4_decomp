@@ -10,6 +10,7 @@
 // weapon's form and equip index, primed with the weapon's fire time and at least the minimum
 // range the item allows, and updated at once when its update timer has run out.
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
@@ -435,12 +436,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-class BSFixedString
-{
-public:
-    const char* pData;
 };
 
 class NiAVObject;

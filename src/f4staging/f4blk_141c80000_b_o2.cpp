@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -456,11 +457,6 @@ bool FUN_141c8b530(LockedQueue* queue, QueueNode** out)
 
 // @f4 0x141c8b7a0
 namespace f4m_141c8b7a0 {
-struct BSFixedString
-{
-    void* m0;
-};
-
 struct EntryDBTraits
 {
     uint8_t pad[0x18];

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c60000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 
 // @f4 0x141c604b0
@@ -86,11 +87,6 @@ public:
 };
 
 class NiCloningProcess;
-class BSFixedString
-{
-public:
-    const char* QString() const;
-};
 extern const BSFixedString DAT_145c0bdf8;
 
 class NiPSysModifier : public NiObject
@@ -314,11 +310,6 @@ public:
 };
 
 class NiCloningProcess;
-class BSFixedString
-{
-public:
-    const char* QString() const;
-};
 extern const BSFixedString DAT_145c0bdf8;
 
 class NiPSysModifier : public NiObject

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140540000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -418,10 +419,6 @@ void ListedObjectOwner::FUN_140540840(ObjectTarget* const& target)
 // @f4 0x1405408c0
 namespace f4m_1405408c0 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
@@ -557,10 +554,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x1405409e0
 namespace f4m_1405409e0 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
@@ -696,10 +689,6 @@ BSContainer::ForEachResult ObjectTypeInfo::FUN_1405409e0(VariableNameCollector& 
 // @f4 0x140540b00
 namespace f4m_140540b00 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
@@ -835,10 +824,6 @@ BSContainer::ForEachResult ObjectTypeInfo::FUN_140540b00(VariableNameCollector& 
 // @f4 0x140540c20
 namespace f4m_140540c20 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
@@ -974,10 +959,6 @@ BSContainer::ForEachResult ObjectTypeInfo::FUN_140540c20(VariableNameCollector& 
 // @f4 0x140540d40
 namespace f4m_140540d40 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>

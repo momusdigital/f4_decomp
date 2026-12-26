@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -617,14 +618,6 @@ private:
 };
 
 class TESBoundObject : public TESForm {};
-
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-
-private:
-    const char* data;
-};
 
 namespace BSResource {
 struct ID;

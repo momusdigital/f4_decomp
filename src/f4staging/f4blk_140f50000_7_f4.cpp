@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f50000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -170,7 +171,6 @@ bool PatrolActorPackageData::SetNextReferenceForPatrol(bool abRepeatable, bool a
 namespace f4m_140f57e80 {
 struct BGSInventoryList;
 struct BGSKeyword;
-struct BSFixedString;
 struct BSStringPool__Entry;
 struct BSTArray_BSTEventSink_ActorValueEvents__ActorValueChangedEvent____BSTArrayHeapAllocator_;
 struct BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_;
@@ -190,9 +190,6 @@ struct TESFileContainer {
 };
 static_assert(sizeof(TESFileContainer) == 8, "size of TESFileContainer");
 static_assert(offsetof(TESFileContainer, pArray) == 0, "pArray offset");
-struct BSFixedString {
-    BSStringPool__Entry *pData;
-};
 static_assert(sizeof(BSFixedString) == 8, "size of BSFixedString");
 static_assert(offsetof(BSFixedString, pData) == 0, "pData offset");
 struct BGSKeyword {

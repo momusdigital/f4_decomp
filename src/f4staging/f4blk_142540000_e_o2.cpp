@@ -785,11 +785,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3
 {
 };
 
-struct BSFixedString
-{
-    const char* pcString;
-};
-
 class BSPathingLocation;
 class IMovementInterface;
 class IMovementState;

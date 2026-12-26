@@ -365,11 +365,6 @@ public:
     void Deallocate(void* block);
 };
 
-// src: PC_PDB_2019
-class BSFixedString {
-    const char* text;
-};
-
 void FUN_141b41e60(BSFixedString* string);
 void FUN_141b10fc0(BSTArrayBase* array);
 void FUN_141b11250(BSTArrayHeapAllocator* allocator);

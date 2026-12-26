@@ -69,10 +69,6 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
 // @f4 0x140f639f0
 namespace f4m_140f639f0 {
 // src: PC_PDB_2019 0x140f639f0
-class BSFixedString
-{
-};
-
 class Actor
 {
 public:

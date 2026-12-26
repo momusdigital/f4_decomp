@@ -749,14 +749,6 @@ class TESObjectMISC;
 
 void SetDwordBitAt10Mask8(uint32_t* a_object, bool a_set);
 
-class BSFixedString  // src: RTTI
-{
-public:
-	uint32_t QLength() const;
-
-	const char* data;  // 00
-};
-
 class TESForm  // src: RTTI
 {
 public:
@@ -1402,13 +1394,6 @@ int FUN_1402f2cd0(BGSModAttachmentMod* this_, void* arQueue, ModelArgs* arArgs, 
 
 // @f4 0x1402f2df0
 namespace f4m_1402f2df0 {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const throw();
-    const char* pData;
-};
-
 class QueuedFile
 {
 public:

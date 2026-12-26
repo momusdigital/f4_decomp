@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
 
@@ -17,15 +18,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// Private copy (the kit header does not declare QString yet).
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSContainer
 {

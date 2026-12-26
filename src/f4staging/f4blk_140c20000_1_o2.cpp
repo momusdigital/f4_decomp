@@ -646,10 +646,6 @@ int FUN_140c21960(Target** slot)
 
 // @f4 0x140c219a0
 namespace f4m_140c219a0 {
-struct BSFixedString {
-    void* unk00;                               
-};
-
 const char* FUN_141b41fe0(const BSFixedString* str);
 
 extern BSFixedString DAT_145a69588;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410c0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <new>
@@ -195,15 +196,6 @@ public:
 
     BGSSaveLoadFormHeader Header;   // 18
     TESForm* pForm;                 // 28
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: symbol map (BSTSmallArray<T, N>); the local buffer is used while bit 31 of the capacity word is set

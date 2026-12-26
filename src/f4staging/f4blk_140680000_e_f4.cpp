@@ -564,13 +564,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    void* pData;
-};
-
 // src: PC_PDB_2019 (NiExtraData)
 class NiExtraData : public NiRefObject
 {

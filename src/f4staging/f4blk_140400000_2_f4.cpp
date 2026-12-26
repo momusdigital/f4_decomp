@@ -291,12 +291,6 @@ private:
     T* object;
 };
 
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const char* entry;
-};
-
 class TESModel {
 public:
     SLOTS_4(modelA)

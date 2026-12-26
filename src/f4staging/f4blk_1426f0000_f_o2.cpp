@@ -510,11 +510,6 @@ void FUN_1426ff660(Object_1426ff660* object, void* argument)
 
 // @f4 0x1426ff680
 namespace f4m_1426ff680 {
-// src: modding community
-class BSFixedString {
-    const char* entry;
-};
-
 // src: reasoned names based on the two inline tables and the temporary search tree
 struct ScriptTableEntry {
     const char* name;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -1289,13 +1290,6 @@ struct CollisionVtbl
 struct CollisionObject
 {
     CollisionVtbl* vtbl;
-};
-
-class BSFixedString
-{
-public:
-    void* pData;
-    BSFixedString(const char* text);
 };
 
 struct NiAVObject;

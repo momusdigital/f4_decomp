@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bc0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -153,10 +154,6 @@ namespace f4m_140bce2b0 {
 extern const char* DAT_143782928[2];
 
 // src: PC_PDB_2019 0x140bce2b0 -- callees bound by the shared symbol map
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 bool BSstrempty(const char* name);
 const char* BSstristr(const char* name, const char* candidate);
 

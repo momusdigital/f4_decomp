@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Actor.h"
+#include "BSFixedString.h"
 #include <stdint.h>
 
 // @f4 0x141387170
@@ -622,14 +623,6 @@ void FUN_141387f20(void* a, void* b, Obj* c)
 
 // @f4 0x141387f90
 namespace f4m_141387f90 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 extern "C" bool FUN_141b42120(const char* apString, const BSFixedString& arString);
 
 class Actor;

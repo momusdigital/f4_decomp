@@ -427,12 +427,6 @@ ScriptNativeFunction1_14144b610* ScriptNativeFunction1_14144b610::FUN_14144b610(
 namespace f4m_14144be70 {
 // src: PC_PDB_2019 0x14144be70
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };

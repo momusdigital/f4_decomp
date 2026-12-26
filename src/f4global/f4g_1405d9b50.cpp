@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -80,15 +81,6 @@ public:
     void Leave() { DAT_146a8c9c0 = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
-};
-
-// src: PDB 1.10.155 (class, member, QString); a private stand-in because the shared header declares no member
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;   // 0x0
 };
 
 // src: PDB 1.10.155 (the class template, member, the default and copy constructors, the destructor, the assignment

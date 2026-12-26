@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -11,10 +12,6 @@
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_142043530 {
 #define BSTARRAY_SPECIAL_MEMBERS
-
-class BSFixedString {
-    const void* pData;
-};
 
 namespace InterfaceStrings { const BSFixedString& QPauseMenu(); }
 

@@ -10,6 +10,7 @@
 // schedules the vptr store after the first capture store). Uses __assume(apPtr != 0) in Release (allowed; drops
 // the null test MSVC adds before delete) and __forceinline on Release.
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
@@ -19,12 +20,6 @@ class ScrapHeap
 {
 public:
 	void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-};
-
-class BSFixedString
-{
-public:
-	void* pData;
 };
 
 template <class T>

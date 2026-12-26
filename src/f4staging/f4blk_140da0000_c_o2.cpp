@@ -395,10 +395,6 @@ struct RefPtr {
     __forceinline ~RefPtr() throw() { if (p) p->refs.DecRefCount(); }
 };
 
-struct BSFixedString {
-    const char* data;
-};
-
 struct NamedThing {
     char pad0[0x50];
     BSFixedString name;

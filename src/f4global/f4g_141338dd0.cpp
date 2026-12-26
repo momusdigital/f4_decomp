@@ -1,5 +1,6 @@
 // Menu event handler lambda (BGSGameScriptMenuEventHandler.cpp); std::function is written out as stand-ins.
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
@@ -9,12 +10,6 @@ class ScrapHeap
 {
 public:
 	void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-};
-
-class BSFixedString
-{
-public:
-	void* pData;
 };
 
 template <class T>

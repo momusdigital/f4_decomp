@@ -13,13 +13,6 @@
 
 // @f4 0x141cf4060
 namespace f4m_141cf4060 {
-// src: symbol map
-class BSFixedString {
-public:
-    unsigned long long unk00;
-    unsigned long long unk08;
-};
-
 int FUN_1400431d0(char* buffer, size_t size, const char* format, ...);
 BSFixedString& FUN_141b41e70(BSFixedString* self, const char* text);
 

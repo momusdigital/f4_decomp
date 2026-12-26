@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140a40000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -61,10 +62,6 @@ struct QueueLock {
     if (mutex)
       unlock(*mutex);
   }
-};
-
-struct BSFixedString {
-  const char *text;
 };
 extern void FUN_141b41e60(BSFixedString *);
 struct Message {

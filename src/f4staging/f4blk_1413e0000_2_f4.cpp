@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_1413e0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1413e2b40
 namespace f4m_1413e2b40 {
 // src: PC_PDB_2019 0x1413e2b40
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -474,12 +469,6 @@ template bool NativeFunction0<BSScript::Object, bool>::StubHandler<bool, false, 
 namespace f4m_1413e2c00 {
 // src: PC_PDB_2019 0x1413e2c00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -940,12 +929,6 @@ template bool NativeFunction1<BSScript::Object, bool, BSFixedString const &>::St
 // @f4 0x1413e2cd0
 namespace f4m_1413e2cd0 {
 // src: PC_PDB_2019 0x1413e2cd0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -1408,12 +1391,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 namespace f4m_1413e2df0 {
 // src: PC_PDB_2019 0x1413e2df0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -1875,12 +1852,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 namespace f4m_1413e2f00 {
 // src: PC_PDB_2019 0x1413e2f00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -2341,12 +2312,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSScript::Object *, BSFixe
 // @f4 0x1413e2fe0
 namespace f4m_1413e2fe0 {
 // src: PC_PDB_2019 0x1413e2fe0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

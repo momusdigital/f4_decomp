@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -14,7 +15,6 @@ namespace f4m_140c87010 {
 typedef uint64_t vfunc_t(...);
 
 class BSAudioManager;
-class BSFixedString;
 class BSSoundHandle;
 class NiAVObject;
 class NiPoint3;
@@ -27,11 +27,6 @@ class BSAudioManager {
 public:
     void GetSoundHandleByName(BSSoundHandle &, char const *, float, unsigned int, BSISoundDescriptor::ExtraResolutionData *);
     float GetListenerDistance(NiPoint3 const &) const;
-};
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
 };
 class BSSoundHandle {
 public:

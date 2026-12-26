@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142790000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <stdint.h>
 #include <atomic>
 
@@ -93,11 +94,6 @@ uint32_t FUN_1427960c0(Source_1427960c0** holder, void* argument)
 
 // @f4 0x142796100
 namespace f4m_142796100 {
-class BSFixedString {
-public:
-  const char *data;
-};
-
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
 }

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 
 // @f4 0x141b29d00
@@ -10,11 +11,6 @@ namespace f4m_141b29d00 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 enum INPUT_DEVICE {};
-
-class BSFixedString {
-public:
-    const char* pData;   // name is a guess
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

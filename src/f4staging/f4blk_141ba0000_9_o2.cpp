@@ -767,8 +767,6 @@ public:
     size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
 };
 
-class BSFixedString;
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -789,12 +787,6 @@ public:
 
     unsigned char unknown008[0x398];
     NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
-
-class BSFixedString
-{
-public:
-    void* data;
 };
 
 // src: RTTI (NiExtraData)

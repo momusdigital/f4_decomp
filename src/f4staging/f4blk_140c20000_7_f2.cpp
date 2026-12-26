@@ -1,16 +1,11 @@
 // src/f4staging/f4blk_140c20000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 
 // @f4 0x140c27740
 namespace f4m_140c27740 {
-class BSFixedString {
-public:
-    struct StringEntry;
-    const StringEntry* entry;
-};
-
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 }
@@ -56,11 +51,11 @@ class BSTHashMap {
     __forceinline Entry* Find(const BSFixedString& key) const {
         Entry* found = nullptr;
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.entry), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
         Entry* bucket = entries ? &entries[(capacity - 1) & hash] : nullptr;
         if (bucket && bucket->next) {
             do {
-                if (bucket->key.entry == key.entry) {
+                if (bucket->key.pData == key.pData) {
                     found = bucket;
                     break;
                 }

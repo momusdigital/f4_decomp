@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <emmintrin.h>
@@ -33,11 +34,6 @@ public:
 };
 
 class BGSKeyword : public TESForm {};
-
-class BSFixedString {
-public:
-    const char* text;
-};
 
 struct NiPoint3 {
     NiPoint3() {}

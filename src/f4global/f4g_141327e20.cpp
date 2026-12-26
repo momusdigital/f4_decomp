@@ -2,6 +2,7 @@
 #include <new>
 #include <utility>
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
@@ -57,12 +58,6 @@ public:
 
     T* operator->() const { return pPtr; }
     T* pPtr;
-};
-
-class BSFixedString
-{
-public:
-    void* pData;
 };
 
 extern BSFixedString DAT_145adcd70; // sOnContainerChangedEventC

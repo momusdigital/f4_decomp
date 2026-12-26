@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -47,11 +48,6 @@ struct RefCountedOwner
 };
 
 namespace {
-
-struct BSFixedString
-{
-    void* data;
-};
 
 struct NMFM_InternalInstanceData
 {

@@ -192,14 +192,6 @@ void FUN_14133c2f0(Target* target, char* text, uint32_t flags)
 
 // @f4 0x14133c370
 namespace f4m_14133c370 {
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-
-    const void* pData;
-};
-
 namespace BSStorageDefs
 {
     enum ErrorCode

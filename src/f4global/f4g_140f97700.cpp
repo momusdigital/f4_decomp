@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
@@ -15,12 +16,6 @@ enum IO_TASK_PRIORITY
 };
 
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 struct SubgraphHandle
 {

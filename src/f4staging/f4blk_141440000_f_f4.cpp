@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141440000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <utility>
@@ -157,12 +158,6 @@ namespace f4m_14144f240 {
 // type, takes the object's handle from the handle policy, and binds when the handle is of that type or is the empty
 // handle. Names after CommonLibF4 (BSScript.h: Object, ObjectTypeInfo, IObjectHandlePolicy, IVirtualMachine,
 // ObjectBindPolicy; BSTSmartPointer.h); private stand-ins until include/ has them, unnamed slots by offset.
-
-class BSFixedString
-{
-public:
-    uint8_t unknown000[0x8];
-};
 
 class ObjectTypeInfo
 {

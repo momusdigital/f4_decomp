@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
+#include "BSFixedString.h"
 #include "BSSimpleList.h"
 #include <string.h>
 #include <pshpack1.h>
@@ -484,15 +485,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (class, member, QString and its parameter)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, the size, 0x4)
 struct BSIntrusiveRefCounted

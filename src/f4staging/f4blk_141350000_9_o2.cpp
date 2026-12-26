@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141350000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141359110
@@ -20,12 +21,6 @@ enum class Severity : int
     kWarning = 0,
     kError = 1,
     kFatal = 2,
-};
-
-// BSFixedString: one pointer wide string handle.  // src: PDB 1.10.155
-struct BSFixedString
-{
-    unsigned __int64 data;
 };
 
 // BSScript::ICachedErrorMessage: cached error message for lambda-based formatting.  // src: PDB 1.10.155
@@ -234,12 +229,6 @@ enum class Severity : int
     kWarning = 0,
     kError = 1,
     kFatal = 2,
-};
-
-// BSFixedString: one pointer wide string handle.  // src: PDB 1.10.155
-struct BSFixedString
-{
-    unsigned __int64 data;
 };
 
 // BSScript::ICachedErrorMessage: cached error message for lambda-based formatting.  // src: PDB 1.10.155

@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTEventSource.h"
 #include "BSSpinLock.h"
 
@@ -77,21 +78,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PC_PDB_2019 0x141b41d70, 0x141b41ca0, 0x141b41e60; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, the default constructor, IncRef and DecRef)
 struct BSIntrusiveRefCounted

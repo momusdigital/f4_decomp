@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 
@@ -26,11 +27,6 @@ float FUN_141c14630(uint64_t arg1)
 
 // @f4 0x141c14c80
 namespace f4m_141c14c80 {
-class BSFixedString {
-public:
-    void* pData;
-};
-
 template <class T>
 class NiPointer {
 public:

@@ -363,16 +363,6 @@ LAB_140f6d218:
 
 // @f4 0x140f6d250
 namespace f4m_140f6d250 {
-// src: PC_PDB_2019 (BSFixedString: the interned string's pool entry)
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    void* pData;   // 0x00
-};
-
 void ShakeCamera(float afStrength, const NiPoint3& arPosition, float afDuration, float afFrequency);
 
 extern const float DAT_142c48d60;   // 1.0

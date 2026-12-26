@@ -1,10 +1,10 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 typedef uint64_t vfunc_t(...);
 
 class Actor;
 class BGSBodyPart;
 class BGSBodyPartData;
-class BSFixedString;
 class BSUtilities;
 class NiAVObject;
 class NiNode;
@@ -20,10 +20,6 @@ public:
 class BGSBodyPartData {
 public:
     ::BGSBodyPart * GetBodyPart(::BGSBodyPartDefs::LIMB_ENUM) const;
-};
-class BSFixedString {
-public:
-    char const * QString() const;
 };
 class BSUtilities {
 public:

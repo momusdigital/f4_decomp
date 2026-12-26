@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -36,15 +37,6 @@ namespace BSContainer
         SkipChildren = 2
     };
 }
-
-// src: PDB 1.10.155 (class, member, QString); a private stand-in because the shared header declares no member
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PDB 1.10.155 (class, PrintLine and its parameters)
 class ConsoleLog

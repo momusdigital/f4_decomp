@@ -860,10 +860,6 @@ bool CallStub_141455a50(
 
 // @f4 0x141455ae0
 namespace f4m_141455ae0 {
-struct BSFixedString {
-    const char* text;
-};
-
 void FUN_141b41e60(BSFixedString* s) throw();
 
 struct TypeInfo_141455ae0
@@ -909,10 +905,6 @@ bool FUN_141455ae0(void* unused, Callback_141455ae0 fn, uint32_t a, void* b, uin
 
 // @f4 0x141455b80
 namespace f4m_141455b80 {
-struct BSFixedString {
-    const char* text;
-};
-
 void FUN_141b41e60(BSFixedString* s) throw();
 
 struct TypeInfo_141455b80

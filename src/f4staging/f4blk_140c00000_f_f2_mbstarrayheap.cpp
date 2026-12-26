@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -29,18 +30,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PC_PDB_2019 0x141b41d40 (the constructor from a string), 0x141b41e70 (the assignment from a string),
-// 0x141b41e60 (the destructor); src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString& operator=(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // not in the PDB: an always-inlined free operator leaves no record; the game compares the entry pointers (equal strings share one
 // pool entry)

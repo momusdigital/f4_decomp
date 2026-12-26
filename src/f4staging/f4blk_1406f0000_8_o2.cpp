@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406f0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -59,15 +60,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     FUN_14000ab60(handle, ref.m_pointer);
     return ref;
 }
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

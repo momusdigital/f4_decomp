@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_141430000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141437d00
 namespace f4m_141437d00 {
 // src: PC_PDB_2019 0x141437d00
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

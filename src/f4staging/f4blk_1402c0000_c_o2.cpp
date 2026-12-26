@@ -776,14 +776,6 @@ void SmallArray_1402cc9b0::FUN_1402cc9b0(bool a_freeMemory)
 
 // @f4 0x1402cc9f0
 namespace f4m_1402cc9f0 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 namespace BSResource
 {
     struct ID

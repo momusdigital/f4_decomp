@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x14257e6e0
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <functional>
 #include <chrono>
@@ -10,13 +11,6 @@
 inline void operator delete[](void* apMemory) {
   MemoryManager::Instance().Deallocate(apMemory, false);
 }
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};

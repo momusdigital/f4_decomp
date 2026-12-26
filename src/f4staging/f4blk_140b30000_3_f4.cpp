@@ -189,16 +189,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    unsigned int QLength() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
-
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
     kNoColorMultiplier = 0,

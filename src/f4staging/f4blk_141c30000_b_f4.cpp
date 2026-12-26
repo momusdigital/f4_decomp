@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c30000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -11,11 +12,6 @@
 namespace f4m_141c3b1f0 {
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
-
-class BSFixedString {
-public:
-    void* pData;
-};
 
 template <class T>
 class NiPointer {

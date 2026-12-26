@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 
 // @f4 0x14055d030
@@ -99,7 +100,6 @@ void FUN_14055d120(Target_14055d120* self, uint32_t a, uint32_t b, uint8_t c, ui
 namespace f4m_14055d2f0 {
 typedef void vcall_t(uint8_t *, uint8_t *, uint32_t, uint8_t *, uint8_t *);
 
-class BSFixedString;
 class TESModel;
 namespace BSModelDB {
 namespace DBTraits {
@@ -116,10 +116,6 @@ public:
     void AddRequest(TESModel *, BSModelDB::DBTraits::ArgsType const &);
 };
 }
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-};
 
 uint8_t * FUN_14007a5e0(uint8_t *);
 

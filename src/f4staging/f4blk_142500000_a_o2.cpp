@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142500000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -283,12 +284,6 @@ struct BSPathingLocation
     unsigned __int16 usTriangle;    // 0x28
     unsigned __int8 uiFlags;        // 0x2a
     unsigned __int8 uiClientData;   // 0x2b
-};
-
-// src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* pcString;
 };
 
 // src: PDB 1.10.155

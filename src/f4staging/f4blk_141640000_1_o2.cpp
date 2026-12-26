@@ -811,9 +811,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 // @f4 0x1416419b0
 namespace f4m_1416419b0 {
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-    BSStringPool::Entry* pData;
-};
 
 class ScrapHeap;
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
@@ -961,9 +958,6 @@ ScatterEntry* FUN_141641a60(ScatterTable* table, ScatterEntry* entries)
 // @f4 0x141641ac0
 namespace f4m_141641ac0 {
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-    BSStringPool::Entry* pData;
-};
 
 namespace BShkbUtils {
 struct SavedStateMachineData {

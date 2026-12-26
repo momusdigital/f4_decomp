@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
@@ -789,11 +790,6 @@ private:
 };
 
 // src: Event payload types from the value setter signatures and model layout.
-class BSFixedString
-{
-    const char* text;
-};
-
 namespace nsHUDTypes
 {
     class NotificationInfo;

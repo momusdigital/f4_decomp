@@ -392,9 +392,6 @@ void FUN_1406098e0(SlotArrayOwner_1406098e0* owner, uint32_t index, uint32_t cou
 
 // @f4 0x140609970
 namespace f4m_140609970 {
-class BSFixedString {
-    const char* data;
-};
 extern BSFixedString* FUN_141b41d40(BSFixedString*, const char*);
 
 template<class T, class Allocator>

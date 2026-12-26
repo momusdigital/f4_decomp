@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 
 // @f4 0x14278f290
@@ -584,12 +585,6 @@ int FUN_14278f8e0()
 
 // @f4 0x14278f8f0
 namespace f4m_14278f8f0 {
-// src: RTTI
-struct BSFixedString
-{
-    char* data;
-};
-
 struct Value_14278f8f0
 {
     uint32_t kind;

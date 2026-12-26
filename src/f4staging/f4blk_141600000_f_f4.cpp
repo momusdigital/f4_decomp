@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141600000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
@@ -19,13 +20,6 @@ inline MemoryManager& GetMemoryManager()
         FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
-
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-
-    void* pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& auiCRC, uint64_t auiData, uint32_t auiSeed);

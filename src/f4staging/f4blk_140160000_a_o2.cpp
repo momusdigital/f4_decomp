@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140160000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
@@ -796,13 +797,6 @@ void FUN_14016adf0(RecordRegistry* registry)
 namespace f4m_14016ae90 {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 extern const char DAT_142c5a670[];
-
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-    const char* data;
-};
 
 class BGSAnimationSequencer;
 class BGSActionData;

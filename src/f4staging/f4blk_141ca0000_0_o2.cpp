@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ca0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <string.h>
 #include <intrin.h>
 
@@ -265,11 +266,6 @@ void FUN_141ca0400(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned 
 
 // @f4 0x141ca0430
 namespace f4m_141ca0430 {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
-
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
     virtual ~RefCountedObject();
