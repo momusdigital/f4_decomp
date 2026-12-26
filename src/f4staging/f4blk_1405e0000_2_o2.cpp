@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405e0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -210,10 +211,6 @@ protected:
     uint16_t inGameFormFlags;
     uint8_t formType;
     BGSStoryManagerTreeForm* parent;
-};
-
-class BSFixedString {
-    const char* text;
 };
 
 class TESFullName {

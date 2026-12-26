@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1416e0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <new>
 #include <stdlib.h>
 
@@ -14,13 +15,6 @@ namespace f4m_1416eecb0 {
 struct BSStringPool
 {
     struct Entry;
-};
-
-// src: PDB 1.10.155 (member); a private stand-in: only the pool entry is read here
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
 };
 
 // src: PDB 1.10.155 (namespace and function names)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f60000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -217,12 +218,6 @@ class BSStringPool
 {
 public:
     struct Entry;
-};
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
 };
 
 class NiAVObject;
@@ -978,12 +973,6 @@ class BSStringPool
 {
 public:
     struct Entry;
-};
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
 };
 
 class NiAVObject;

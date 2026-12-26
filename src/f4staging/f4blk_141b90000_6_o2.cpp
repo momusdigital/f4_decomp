@@ -289,12 +289,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-class BSFixedString
-{
-public:
-    const char* _data;
-};
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream

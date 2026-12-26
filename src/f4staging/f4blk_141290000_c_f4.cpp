@@ -14,7 +14,6 @@ class BGSReverbParameters;
 class BGSSoundDescriptorForm;
 class BSAudio;
 class BSAudioManager;
-class BSFixedString;
 class BSGFxShaderFXTarget;
 class BSISoundDescriptor;
 class BSISoundOutputModel;
@@ -115,9 +114,6 @@ class BSInputEventUser {
 
 public:
   virtual ~BSInputEventUser();
-};
-class BSFixedString {
-  const char *value;
 };
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:

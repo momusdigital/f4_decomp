@@ -574,11 +574,6 @@ namespace f4m_140e63c00 {
 // An animation-event sink: forward "*.something" events to the animation
 // system's sinks when the actor's graph manager is available.
 
-struct BSFixedString {
-    const char* QString() const;   // 0x141b41fe0
-    unsigned int QLength() const;  // 0x141b42170
-};
-
 extern BSFixedString DAT_1458d5420;
 extern BSFixedString DAT_1458d5428;
 

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
@@ -646,15 +647,6 @@ namespace BSContainer
         Continue = 1,
     };
 }
-
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer: the data at 0x8, its capacity at 0x10, the write position at 0x14)
 class BGSSaveGameBuffer

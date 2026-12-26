@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400f0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <string.h>
@@ -14,13 +15,6 @@ struct MemoryContextTracker
     ~MemoryContextTracker() { DAT_146a8c9c0 = uiSavedContext; }
 
     uint32_t uiSavedContext;
-};
-
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    void* pData;
 };
 
 namespace InterfaceStrings

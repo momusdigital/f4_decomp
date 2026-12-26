@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "hkPlanarPrelude.h"
@@ -630,15 +631,6 @@ extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(
     size_t dwSize,
     unsigned long flAllocationType,
     unsigned long flProtect);
-
-// Interned string handle used for memory allocation tags.
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 extern BSFixedString DAT_1465655d0;
 

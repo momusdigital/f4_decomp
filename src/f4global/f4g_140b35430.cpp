@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
@@ -420,15 +421,6 @@ namespace BSStringPool
 {
 class Entry;
 }
-
-// src: PDB 1.10.155 (class, member pData, the destructor)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class, member pData, the destructor and the assignment from a C string)
 class BSFixedStringCS

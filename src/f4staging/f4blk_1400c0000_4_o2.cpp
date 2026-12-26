@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "Actor.h"
+#include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -269,15 +270,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 public:
     uint8_t Header[0x10];   // 18
     TESForm* pForm;         // 28
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: RTTI (BSExtraData)

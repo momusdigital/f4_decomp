@@ -361,11 +361,6 @@ void FUN_14128b670(Inventory3DManager* pThis, const BSFixedString& aUserID) {
 
 // @f4 0x14128b720
 namespace f4m_14128b720 {
-class BSFixedString {
-public:
-    const void* pData;
-};
-
 struct BSTSetKeyValuePolicy;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class P> struct BSTScatterTableEntry;

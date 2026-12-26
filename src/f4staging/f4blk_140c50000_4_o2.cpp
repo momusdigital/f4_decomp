@@ -1521,7 +1521,6 @@ namespace f4m_140c54ae0 {
 typedef uint64_t vfunc_t(...);
 
 class BSAudioManager;
-class BSFixedString;
 class BSSoundHandle;
 class ImageSpaceModifierInstanceForm;
 class NiAVObject;
@@ -1535,11 +1534,6 @@ class BSAudioManager {
 public:
     void GetSoundHandleByName(BSSoundHandle &, char const *, float, unsigned int, BSISoundDescriptor::ExtraResolutionData *);
     float GetListenerDistance(NiPoint3 const &) const;
-};
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
 };
 class BSSoundHandle {
 public:

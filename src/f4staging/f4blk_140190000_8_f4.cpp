@@ -1,19 +1,13 @@
 // src/f4staging/f4blk_140190000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <new>
 #include <intrin.h>
 
 // @f4 0x140198420
 namespace f4m_140198420 {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
 
 class NiNode;
 template<class T> class NiPointer {

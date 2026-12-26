@@ -28,12 +28,6 @@ inline void operator delete(void* p)
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& arCRC, unsigned int auiData, unsigned int auiSeed);

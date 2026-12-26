@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400b0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
@@ -398,15 +399,6 @@ TESPackage* ExtraAliasInstanceArray::FindCurrentPackage(Actor* apActor)
 
 // @f4 0x1400bfb40
 namespace f4m_1400bfb40 {
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-
-    const char* pData;
-};
-
 // src: modding community (BSTArray<T, Allocator>, reduced to what this function reads)
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

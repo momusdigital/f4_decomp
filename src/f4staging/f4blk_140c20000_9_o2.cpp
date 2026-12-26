@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <atomic>
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
@@ -496,11 +497,6 @@ extern int DAT_1438cce00;struct Allocator{void FUN_141b0f450(int*);void* FUN_141
 namespace f4m_140c299f0 {
 struct BSStringPool {
 	struct Entry;
-};
-
-class BSFixedString {
-public:
-	BSStringPool::Entry* pData;
 };
 
 template <class T, int N>

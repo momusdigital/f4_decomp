@@ -8,7 +8,6 @@
 
 // @f4 0x140a91630
 namespace f4m_140a91630 {
-class BSFixedString;
 class TESObjectREFR;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -97,10 +96,6 @@ protected:
 
 public:
     void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
-class BSFixedString {
-    const char* entry;
 };
 
 class UIMessage {

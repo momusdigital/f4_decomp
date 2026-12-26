@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406a0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <string.h>
 #include <stdint.h>
 #include <new>
@@ -885,19 +886,12 @@ namespace f4m_1406aab00 {
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-// src: f4decomp symbol map (class name); its members are not used here
-class BSFixedString
-{
-public:
-    const char* _data;
-};
-
 void FUN_141b10830(uint32_t* hash, const void* key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const BSFixedString& key)
 {
     uint32_t hash;
-    FUN_141b10830(&hash, key._data, 0);
+    FUN_141b10830(&hash, key.pData, 0);
     return hash;
 }
 

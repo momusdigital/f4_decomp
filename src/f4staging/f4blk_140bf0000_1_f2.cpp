@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 
 // @f4 0x140bf18c0
@@ -217,18 +218,6 @@ struct GFxValue
         unsigned int UIValue;
         void* pData;
     } mValue;                // 0x10
-};
-
-// src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-
-    ~BSFixedString();
-
-private:
-    const char* pString;
 };
 
 // src: PDB 1.10.155

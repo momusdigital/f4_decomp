@@ -5,15 +5,6 @@
 
 // @f4 0x140d478b0
 namespace f4m_140d478b0 {
-// BSFixedString: a pooled engine string, one pointer wide (the game's own destructor is called).
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	const char* m_data;
-};
-
 void FUN_141b427e0(void* a_string);
 
 // The other one-pointer string kind the value holds; its destructor is the routine at 0x141b427e0.

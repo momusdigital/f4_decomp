@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141450000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <stdint.h>
 #include <new>
 #include <utility>
@@ -921,12 +922,6 @@ bool FUN_141451c40(Holder* holder, void* value)
 
 // @f4 0x141451c80
 namespace f4m_141451c80 {
-// Stand-in for an interned string handle: one pointer, assigned from a text pointer.
-struct BSFixedString
-{
-    const char* handle;
-};
-
 // Stand-in for the owner: two object pointers, each resolved through the same lookup.
 struct Owner
 {

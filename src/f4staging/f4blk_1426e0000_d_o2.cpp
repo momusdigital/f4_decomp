@@ -180,14 +180,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* entry;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>

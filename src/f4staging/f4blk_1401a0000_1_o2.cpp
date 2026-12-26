@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
@@ -619,13 +620,6 @@ uint32_t SubgraphIdentifierArrayScrap::AddUninitialized()
 
 // @f4 0x1401a17c0
 namespace f4m_1401a17c0 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
-
 namespace BSContainer {
 enum ForEachResult { kContinue = 1, kStop = 0 };
 }
@@ -1124,7 +1118,6 @@ void EntryList::FUN_1401a1cc0(uint32_t index, uint32_t count)
 
 // @f4 0x1401a1d50
 namespace f4m_1401a1d50 {
-class BSFixedString { const void* entry; };
 struct BGSBehaviorRootData {
     BSFixedString idleManagerRootToUse;
     BSFixedString behaviorRootFilename;

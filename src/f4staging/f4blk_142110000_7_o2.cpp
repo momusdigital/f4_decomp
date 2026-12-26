@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <atomic>
 #include <windows.h>
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 
 // @f4 0x142117000
@@ -1289,11 +1290,6 @@ BSResource::ErrorCode BSResource::EntryDBBase<SFTraits>::Demand(const ID& arID, 
 
 // @f4 0x142117dd0
 namespace f4m_142117dd0 {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
-
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
     virtual ~RefCountedObject();

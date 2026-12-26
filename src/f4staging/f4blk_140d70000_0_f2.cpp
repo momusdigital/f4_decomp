@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -38,14 +39,6 @@ uint64_t FUN_140d704e0(uint64_t arg1)
 namespace f4m_140d70870 {
 class NiNode;
 class BSLightingShaderProperty;
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* entry;
-};
 
 class NiAVObject {
 public:

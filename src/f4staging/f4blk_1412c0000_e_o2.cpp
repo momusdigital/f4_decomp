@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412c0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -170,12 +171,6 @@ public:
     // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    const char* data;
 };
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)

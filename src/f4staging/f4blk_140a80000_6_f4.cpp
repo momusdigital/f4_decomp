@@ -72,14 +72,6 @@ struct BSTValueRequestEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:

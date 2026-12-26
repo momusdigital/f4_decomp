@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140290000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -8,15 +9,6 @@
 
 // @f4 0x14029c1f0
 namespace f4m_14029c1f0 {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const throw();
-    const char* QString() const throw();
-
-    void* pData;
-};
-
 class NiPoint4
 {
 public:

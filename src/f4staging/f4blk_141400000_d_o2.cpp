@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141400000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <stdint.h>
 
 // @f4 0x14140d630
@@ -40,12 +41,6 @@ struct RefrOrInventoryObj
     TESObjectREFR* pRef;
     TESObjectREFR* pContainer;
     unsigned short usUniqueID;
-};
-
-// src: PDB 1.10.155
-struct BSFixedString
-{
-    unsigned __int64 data;
 };
 
 // src: PDB 1.10.155

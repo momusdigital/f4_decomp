@@ -1,12 +1,7 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 
-class BSFixedString;
 int64_t FUN_141b61dd0(uint8_t *a1);
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
-};
 
 uint8_t FUN_141b46f50(uint8_t *, char *, uint32_t, uint32_t, bool, uint64_t, bool);
 void FUN_141b46fa0(uint8_t *);

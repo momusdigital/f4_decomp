@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b10000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
 #include <stdint.h>
@@ -1144,14 +1145,6 @@ protected:
     static unsigned int DAT_1438cce00;
 };
 
-// A string kept once in the game's string pool.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    void* data;
-};
-
 class NiNode;
 
 // A Gamebryo object with a name and extra data.  src: PC_PDB_2019 (class name); layout src: modding community
@@ -1317,14 +1310,6 @@ extern uint32_t DAT_1438cce00;
 
 // MemoryManager::UpdateInitState.  src: f4decomp_symbols.json
 void FUN_141b0f450(MemoryManager* apManager, uint32_t* apState);
-
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* data;
-};
 
 class NiNode;
 class NiRTTI;

@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -278,15 +279,6 @@ public:
 template <class TLookup, class TStored, template <class, class> class TTable>
 class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTable<TLookup, TStored> > >
 {
-};
-
-// src: PDB 1.10.155 (class BSFixedString: the destructor and the member; the size, 0x8)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;    // 00
 };
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted: the member, the constructor, IncRef and DecRef)

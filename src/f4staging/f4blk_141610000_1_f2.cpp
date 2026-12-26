@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141610000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141611750
@@ -22,13 +23,6 @@ public:
 
 extern const NiPoint3 DAT_145c08da0;      // NiPoint3::ZERO
 extern const NiQuaternion DAT_143848c00;  // NiQuaternion::IDENTITY
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 template <class T1, class T2>
 struct BSTTuple {

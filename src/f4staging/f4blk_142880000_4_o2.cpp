@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142880000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <string.h>
 #include <intrin.h>
 
@@ -288,11 +289,6 @@ struct NiColorA
     uint32_t g;
     uint32_t b;
     uint32_t a;
-};
-
-struct BSFixedString
-{
-    uint64_t data;
 };
 
 struct BSEffectShaderMaterial

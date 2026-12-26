@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -314,12 +315,6 @@ void FUN_141b41d40(void*, const char*);
 int FUN_142936bcc(void (*func)());
 
 class NiAVObject;
-
-class BSFixedString
-{
-public:
-    const char* m_pch;
-};
 extern BSFixedString DAT_145ad6c40;
 
 class BeamProjectileBase

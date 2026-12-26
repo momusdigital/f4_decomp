@@ -503,11 +503,6 @@ float AnimationSpeedContour::CompareSpeedToContour(
 
 // @f4 0x1416eb7d0
 namespace f4m_1416eb7d0 {
-struct BSFixedString
-{
-    uint8_t pad0[8];
-};
-
 struct AnimationSpeedInformationTypes_RequestedSpeed
 {
     float fRequestedSpeed;

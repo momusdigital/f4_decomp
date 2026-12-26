@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
@@ -20,13 +21,6 @@ namespace f4m_141704710 {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 class NiObjectNET : public NiObject {
 public:

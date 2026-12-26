@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ed0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <string.h>
 #include "MemoryManager.h"
@@ -441,10 +442,6 @@ extern const unsigned char DAT_142d2d850[];
 
 extern "C" void FUN_140f639a0(void* pChannel);
 extern "C" void FUN_141b41e60(void* pString);
-
-struct BSFixedString {
-	const void* pData;
-};
 
 struct PlayerPitchDeltaChannel {
 	char data[8];

@@ -4,6 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 
 // @f4 0x1406e4040
@@ -243,15 +244,6 @@ public:
     virtual ~TESForm();
 
     uint8_t pad08[0x20 - 0x08];
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: symbol map (BGSSaveGameBuffer)

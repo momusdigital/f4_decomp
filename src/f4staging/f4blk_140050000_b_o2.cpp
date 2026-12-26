@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <stdint.h>
 
@@ -61,15 +62,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 public:
     uint8_t Header[0x10];   // 18
     TESForm* pForm;         // 28
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: Havok (hkVector4f)

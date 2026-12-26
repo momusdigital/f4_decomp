@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1426e0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
@@ -396,10 +397,6 @@ extern unsigned DAT_1458d4178;
 extern "C" void FUN_141b41d40(void*, const void*);
 extern "C" void FUN_142936bcc(void (*)());
 extern "C" void FUN_142b57d10();
-
-struct BSFixedString {
-	char data[8];
-};
 
 // Private layout: BSScript::ObjectTypeInfo is not in the shared headers.
 // src: PDB 1.10.155 - bitfields packed into three 32-bit words.

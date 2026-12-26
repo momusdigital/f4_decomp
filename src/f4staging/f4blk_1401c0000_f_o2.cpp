@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <string.h>
 #include <intrin.h>
@@ -44,12 +45,6 @@ namespace f4m_1401cf080 {
 class NiNode;
 class BSGeometry;
 class NiRTTI;
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -1000,13 +995,6 @@ template <class T>
 class NiPointer {
 public:
     T* m_pObject;
-};
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
 };
 
 class NiAVObject {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140110000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -135,12 +136,6 @@ public:
   BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
   int SPrintF(const char *, ...);
   const char *c_str() const { return pString ? pString : ""; }
-};
-
-class BSFixedString {
-public:
-  const char *QString() const;
-  void *data;
 };
 
 struct FixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {

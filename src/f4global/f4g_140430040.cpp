@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <string.h>
 #include <float.h>
@@ -70,13 +71,6 @@ public:
     T* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
-};
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
 };
 
 bool operator==(const BSFixedString& arLeft, const char* apRight);

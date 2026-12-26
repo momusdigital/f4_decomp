@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <new>
 
@@ -139,12 +140,6 @@ ScriptNativeFunction1_A* ScriptNativeFunction1_A::FUN_14144e030(const char* a_na
 // @f4 0x14144e400
 namespace f4m_14144e400 {
 // src: PC_PDB_2019 0x14144e400
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

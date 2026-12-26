@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -10,13 +11,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace f4m_1413fe7e0 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 // src: PC_PDB_2019 (NiPoint4)
 class NiPoint4

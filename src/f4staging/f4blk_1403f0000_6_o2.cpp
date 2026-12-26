@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <stdint.h>
 
@@ -199,13 +200,6 @@ struct NiRTTI
 };
 
 extern NiRTTI DAT_145fff100;
-
-class BSFixedString
-{
-public:
-    const char* pData;
-    uint32_t QLength() const;
-};
 
 class NiNode;
 
@@ -690,12 +684,6 @@ public:
 
 class NiLight : public NiAVObject {};
 class BSLight;
-
-class BSFixedString {
-public:
-  const char *pData;
-  unsigned int QLength() const throw();
-};
 
 class TESObjectREFR;
 class TESObjectLIGH {

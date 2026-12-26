@@ -1,18 +1,12 @@
 // src/f4staging/f4blk_140520000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <string.h>
 
 // @f4 0x14052a300
 namespace f4m_14052a300 {
 extern const char DAT_142ca02e8[], DAT_142c59088[], DAT_142ca0308[];
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-private:
-    const char* text;
-};
 
 struct DiagnosticRecord {
     uint32_t id;

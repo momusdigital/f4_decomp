@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "BSFixedString.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
@@ -543,13 +544,6 @@ public:
 class BSEffectShaderProperty {
 public:
     static void SetBaseColorAlphaRecurse(NiAVObject* apObject, float afAlpha);
-};
-
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-
-    const char* pData;
 };
 
 class TESModel {

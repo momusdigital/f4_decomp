@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
@@ -231,16 +232,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PC_PDB_2019 0x141b41e60 (the destructor); src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class, member)
 class HUDModeType

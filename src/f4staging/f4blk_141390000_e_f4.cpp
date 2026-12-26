@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_141390000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x14139e760
 namespace f4m_14139e760 {
 // src: PC_PDB_2019 0x1414398b0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -474,12 +469,6 @@ template bool NativeFunction2<Actor, bool, Actor *, bool>::StubHandler<bool, Act
 // @f4 0x14139ec50
 namespace f4m_14139ec50 {
 // src: PC_PDB_2019 0x1414398b0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

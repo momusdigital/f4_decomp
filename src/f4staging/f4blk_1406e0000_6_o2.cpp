@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 
 // @f4 0x1406e6070
@@ -10,13 +11,6 @@ class BGSSaveFormBuffer;
 class CustomActorPackageData;
 class PathingRequest;
 class BSTSmartPointerIntrusiveRefCount;
-
-// src: PC_PDB_2019 0x141b41fe0
-class BSFixedString
-{
-public:
-    const char* QString() const;
-};
 
 // src: RTTI
 class BGSSaveGameBuffer

@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_141430000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <utility>
 
 // @f4 0x141434030
 namespace f4m_141434030 {
 // src: PC_PDB_2019 0x141434030
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -544,12 +539,6 @@ bool FUN_1414341b0(Variable_1414341b0& arSelf,
 namespace f4m_141434250 {
 // src: PC_PDB_2019 0x141434250
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -1010,12 +999,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<float>, floa
 // @f4 0x141434350
 namespace f4m_141434350 {
 // src: PC_PDB_2019 0x141434350
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -1478,12 +1461,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<Actor * >, B
 namespace f4m_141434450 {
 // src: PC_PDB_2019 0x141434450
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -1944,12 +1921,6 @@ template bool NativeFunction0<TESObjectREFR, BSScript::ArrayWrapper<BGSLocationR
 // @f4 0x141434530
 namespace f4m_141434530 {
 // src: PC_PDB_2019 0x141434530
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -2412,12 +2383,6 @@ template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace f4m_141434620 {
 // src: PC_PDB_2019 0x141434620
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -2878,12 +2843,6 @@ template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 // @f4 0x141434710
 namespace f4m_141434710 {
 // src: PC_PDB_2019 0x141434710
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -3346,12 +3305,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace f4m_141434800 {
 // src: PC_PDB_2019 0x141434800
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -3813,12 +3766,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace f4m_141434900 {
 // src: PC_PDB_2019 0x141434900
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -4279,12 +4226,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 // @f4 0x141434a00
 namespace f4m_141434a00 {
 // src: PC_PDB_2019 0x141434a00
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

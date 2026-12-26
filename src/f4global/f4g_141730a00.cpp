@@ -1,15 +1,9 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x141730a00 (BSAnimation/BShkbSaveLoadUtils.cpp)
 // `anonymous namespace'::FindAppropriateLayerIndex: keeps the saved layer index when that layer's generator still has
 // the saved name, otherwise searches the layers for the first generator with that name (-1 when none).
-
-// src: PC_PDB_2019 (BSFixedString, reduced)
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 bool operator==(const BSFixedString& arLHS, const char* apRHS);
 

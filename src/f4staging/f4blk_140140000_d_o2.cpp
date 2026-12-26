@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 
@@ -637,14 +638,6 @@ const char* TESBipedModelForm_GetIcon(TESForm* apObj, TESObjectREFR* apRef)
 namespace f4m_14014d930 {
 enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    uint32_t QLength() const;
-    const char* pString;
-};
-
 struct SexIcon
 {
     BSFixedString path;
@@ -846,13 +839,6 @@ const char *GetPreferredSlotText(const void *object, int32_t index) {
 
 // @f4 0x14014dc90
 namespace f4m_14014dc90 {
-// A reference-counted engine string; only its address is used here.
-// src: reasoned name (the constructors that fill it build a pooled string)
-class BSFixedString {
-public:
-    const void* data;
-};
-
 // src: RTTI (class key TESModel)
 class TESModel {
 public:

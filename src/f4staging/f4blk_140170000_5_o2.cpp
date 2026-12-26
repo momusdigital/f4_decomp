@@ -510,12 +510,6 @@ namespace BGSHavokGeometryAttach
 // @f4 0x140175a40
 namespace f4m_140175a40 {
 class NiNode;
-class BSFixedString
-{
-public:
-    uint32_t QLength() const throw();
-    const char* data;
-};
 
 class NiAVObject
 {

@@ -58,11 +58,6 @@ namespace BSScript {
 class ErrorLogger;
 }
 
-class BSFixedString {
-public:
-  const char *data;
-};
-
 struct UserLogEntry {
   BSFixedString key;
   BSScript::ErrorLogger *value;

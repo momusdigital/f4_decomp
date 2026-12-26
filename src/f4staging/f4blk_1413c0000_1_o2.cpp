@@ -1262,15 +1262,6 @@ void FUN_1413c1dc0()
 
 // @f4 0x1413c1de0
 namespace f4m_1413c1de0 {
-// src: PC_PDB_2019 (class BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    const char* QString() const;  // 0x141b41fe0
-
-    void* pData;
-};
-
 class NiNode;
 
 // Smart pointer to a reference-counted Ni object. // src: PC_PDB_2019 (NiPointer<NiNode>)

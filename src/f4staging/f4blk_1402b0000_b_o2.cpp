@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -1080,10 +1081,6 @@ uint64_t FUN_1402bbec0(uint64_t arg1)
 // @f4 0x1402bbf30
 namespace f4m_1402bbf30 {
 struct StringPoolEntry;
-
-struct BSFixedString {
-    StringPoolEntry* entry;
-};
 
 struct NiExtraData {
     const void* dispatch;

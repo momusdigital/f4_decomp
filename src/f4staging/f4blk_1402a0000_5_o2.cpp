@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402a0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
@@ -1029,10 +1030,6 @@ extern "C" void* FUN_1402a5f70(Obj_1402a5f70* self, void* arg)
 // @f4 0x1402a5fb0
 namespace f4m_1402a5fb0 {
 // Forward declarations for types not in shared headers
-struct BSFixedString {
-    void *StringData;
-};
-
 struct TESCondition;
 
 // Callee declarations

@@ -1219,14 +1219,6 @@ class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* m_data;
-};
-
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;

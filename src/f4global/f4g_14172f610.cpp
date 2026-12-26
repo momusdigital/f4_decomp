@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 
 #include <type_traits>
@@ -7,16 +8,6 @@ namespace BSStringPool
 {
 class Entry;
 }
-
-// src: PC_PDB_2019 0x14172f610
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 bool operator==(const BSFixedString& string, const char* text);
 bool operator!=(const BSFixedString& string, const char* text);

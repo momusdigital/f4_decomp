@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142ad0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142ad2000
@@ -532,12 +533,6 @@ int FUN_142ad2630()
 
 // @f4 0x142ad2660
 namespace f4m_142ad2660 {
-class BSFixedString
-{
-public:
-    BSFixedString(const char *text);
-};
-
 extern BSFixedString DAT_145adca40;
 extern char DAT_142bf6f10;
 void FUN_141b41d40(BSFixedString *string, const char *text);

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -79,11 +80,6 @@ namespace f4m_1409e60c0 {
 // src: PC_PDB_2019 0x1409e60c0
 
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
-
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-};
 
 class BSInputEnableManager {
 public:

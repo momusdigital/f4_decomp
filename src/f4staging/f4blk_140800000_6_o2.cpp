@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140800000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -435,14 +436,6 @@ void FUN_140806670(void* apArg1, void* apArg2, uint8_t apArg3)
 
 // @f4 0x140806710
 namespace f4m_140806710 {
-// The game's reference-counted string handle.
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
-
 // Destroys the fixed string at `item`.
 void FUN_141b41e60(BSFixedString* item);
 

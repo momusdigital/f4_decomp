@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <math.h>
 #include <xmmintrin.h>
 
@@ -11,14 +12,6 @@ namespace f4m_140d720c0 {
 // when the actor's animation state allows a free turn and the movement
 // controller is not already running an animation on the actor. The requested
 // angle is wrapped into one full turn before it is handed to the reference.
-
-
-// A game string handle: points at interned text.
-class BSFixedString
-{
-public:
-    const char* m_pData;    // 0x00
-};
 
 // A node of the animation graph.
 class AnimNode

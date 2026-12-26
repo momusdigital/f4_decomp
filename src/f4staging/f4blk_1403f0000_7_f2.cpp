@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <float.h>
 #include <xmmintrin.h>
 
@@ -10,7 +11,6 @@ class BGSScene;
 class BGSSoundOutput;
 class BSAudio;
 class BSAudioManager;
-class BSFixedString;
 class BSISoundDescriptor;
 class BSSoundHandle;
 class DialogueItem;
@@ -99,10 +99,6 @@ struct SoundFormBase {
   char form[32];
 };
 struct SoundForm : SoundFormBase, BSISoundDescriptor {};
-class BSFixedString {
-public:
-  const char *data;
-};
 class BSSoundHandle {
 public:
   unsigned iSoundID;

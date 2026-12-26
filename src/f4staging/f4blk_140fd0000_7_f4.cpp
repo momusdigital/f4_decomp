@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fd0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -410,13 +411,6 @@ public:
     MemoryContextScope(uint32_t auiContext) : uiPrevious(DAT_146a8c9c0) { DAT_146a8c9c0 = auiContext; }
     ~MemoryContextScope() { DAT_146a8c9c0 = uiPrevious; }
     uint32_t uiPrevious;
-};
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    void* pData;
 };
 
 class TESModel

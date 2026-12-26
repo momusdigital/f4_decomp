@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <new>
@@ -394,12 +395,6 @@ void FUN_141d66960(void)
 
 // @f4 0x141d66970
 namespace f4m_141d66970 {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);       // 0x141b41d40
-    const char* data;
-};
-
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
 

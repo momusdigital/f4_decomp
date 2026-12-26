@@ -12,6 +12,7 @@
 // The event name is picked as *(abHasLOS ? &gain : &lost) inside the call: the lvalue ternary (abHasLOS ? gain : lost)
 // schedules &spCallback ahead of it (rdx/rax swap in the call setup).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
@@ -21,12 +22,6 @@ class ScrapHeap
 {
 public:
 	void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-};
-
-class BSFixedString
-{
-public:
-	void* pData;
 };
 
 template <class T>

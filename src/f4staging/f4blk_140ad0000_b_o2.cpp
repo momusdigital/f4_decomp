@@ -5,6 +5,7 @@
 #include <type_traits>
 #include <stdlib.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 
@@ -1775,13 +1776,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (class, member)
-class BSFixedString
-{
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (struct, members)
 struct HUDEnemyHealthDisplayData

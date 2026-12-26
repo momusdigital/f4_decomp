@@ -155,16 +155,6 @@ bool FUN_140f6f430()
 namespace f4m_140f6f450 {
 class Actor;
 
-class BSFixedString  // src: PDB 1.10.155
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-private:
-    void* pData;
-};
-
 namespace ActorSounds  // src: PC_PDB_2019 0x140d6e4c0
 {
     void FadeAwakeSound(Actor& arActor, float fFade, unsigned short uTime);

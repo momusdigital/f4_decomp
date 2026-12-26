@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404a0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "Setting.h"
 #include <new>
 
@@ -357,14 +358,6 @@ public:
     ~ScrapHeapContextScope() { DAT_146a8c9c0 = uiPrevious; }
 
     uint32_t uiPrevious;
-};
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-
-    void* pData;
 };
 
 class QueuedFile;

@@ -67,15 +67,6 @@ public:
     }
 };
 
-// src: symbol map (~BSFixedString is bound)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
-
 // src: PC_PDB_2019 (BSScrapArray<T>)
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

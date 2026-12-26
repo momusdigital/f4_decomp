@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403e0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
@@ -28,12 +29,6 @@ inline MemoryManager& GetMemoryManager()
         FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
     return DAT_1438cc980;
 }
-
-class BSFixedString
-{
-public:
-    const char* pString;
-};
 
 extern const BSFixedString DAT_1459d6e30;   // the extra data's name
 

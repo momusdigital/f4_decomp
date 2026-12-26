@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -771,13 +772,6 @@ namespace f4m_14003eb90 {
 // Geometry visitor lambda in BGSObjectInstanceExtra.cpp: for each geometry with segment data, shows or hides the
 // sub-segments of the current segment according to the health threshold encoded in each sub-segment's user index
 // (or hides damaged decal sub-segments), recording what changed.
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* data;
-};
 
 class NiExtraData {
 public:

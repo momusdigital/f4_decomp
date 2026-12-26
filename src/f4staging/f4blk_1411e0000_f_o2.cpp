@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 
@@ -168,9 +169,6 @@ namespace f4m_1411ef250 {
 // Engine layouts and member names. src: PDB 1.10.155
 struct BGSSaveGameBuffer;
 struct CombatPathingDebugData;
-struct BSFixedString {
-    const void* entry;
-};
 struct CombatFlags {
     int flags;
 };

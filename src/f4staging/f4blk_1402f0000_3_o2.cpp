@@ -9,13 +9,6 @@
 
 // @f4 0x1402f3290
 namespace f4m_1402f3290 {
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* data;
-};
-
 class NiNode;
 class NiAVObject;
 

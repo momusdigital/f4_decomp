@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bb0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -146,7 +147,6 @@ public:
 using Scaleform::GFx::Value;
 
 class BGSEquipIndex;
-class BSFixedString;
 class BSInputDeviceManager;
 class BSKeyboardDevice;
 class HUDModeType;
@@ -198,10 +198,6 @@ public:
   void FUN_14204cb90(const BSFixedString &, int) throw();
 };
 extern void FUN_140396340(class ImageSpaceModifierInstance *apInstance) throw();
-class BSFixedString {
-public:
-  const char *data;
-};
 enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };
 struct ScopeMessageData {
@@ -330,7 +326,7 @@ public:
 // src: PC_PDB_2019 0x140bb7290
 UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
   UI_MESSAGE_RESULTS result = kPassOn;
-  if (arMessage.menu.data == FUN_14204c1b0().data) {
+  if (arMessage.menu.pData == FUN_14204c1b0().pData) {
     ScopeMessageData *data = arMessage.GetData() ? arMessage.GetData() : 0;
     switch (arMessage.type) {
     case kUpdate:

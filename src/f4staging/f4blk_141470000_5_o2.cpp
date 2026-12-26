@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141470000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <cstring>
 
@@ -568,12 +569,6 @@ int FUN_141475d60(void* object, void* object2)
 
 // @f4 0x141475dc0
 namespace f4m_141475dc0 {
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* m_data;
-};
-
 namespace BSStorageDefs {
     enum ErrorCode {
         kError_None = 0

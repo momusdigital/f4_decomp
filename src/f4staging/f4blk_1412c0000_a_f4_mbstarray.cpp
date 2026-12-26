@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -18,14 +19,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& asOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 

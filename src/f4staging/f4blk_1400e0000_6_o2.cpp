@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
 
@@ -46,11 +47,6 @@ typedef volatile long interlocked_long;
 
 class NiAVObject;
 class TESObjectREFR;
-
-class BSFixedString {
-public:
-    const char* value;
-};
 extern BSFixedString DAT_1458d4f70;
 
 struct SmartPtr_14000ac90 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141160000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <new>
 #include <float.h>
 
@@ -683,11 +684,6 @@ void* FUN_141161a30(void* result, const char* name, void** value, Owner* owner)
 
 // @f4 0x141161b20
 namespace f4m_141161b20 {
-// BSFixedString // src: PDB 1.10.155
-struct BSFixedString {
-    char* pData;
-};
-
 // CombatBehaviorTreeNode base (8 bytes: vftable pointer) // src: PDB 1.10.155
 // The allocated block is 0x38 bytes: node at offset 0, then a second struct at offset 0x8
 // with vtable slot at +0x28 (offset 0x28 from node base = offset 0x20 from second struct)

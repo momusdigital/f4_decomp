@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405b0000_4_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <string.h>
 
 // @f4 0x1405b4500
@@ -174,15 +175,6 @@ void FUN_1405b4500(__int64 a0, int a1, float a2)
 namespace f4m_1405b46f0 {
 // TESNPC::GetMorphNameForSlider
 // src: PDB 1.10.155
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* m_data;
-};
 
 struct Owner_140604490;
 

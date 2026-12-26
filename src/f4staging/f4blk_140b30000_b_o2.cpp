@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b30000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
@@ -931,15 +932,6 @@ Handler_140b3bd80* FUN_140b3bd80(Handler_140b3bd80* handler)
 
 // @f4 0x140b3be60
 namespace f4m_140b3be60 {
-// src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    const char *pData;
-
-    unsigned int QLength() const; // 0x141b42170
-};
-
 // src: PDB 1.10.155
 enum INPUT_EVENT_TYPE
 {

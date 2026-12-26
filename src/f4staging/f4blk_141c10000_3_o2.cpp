@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c10000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "NiObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -113,14 +114,6 @@ uint8_t FUN_141c133b0(uint64_t arg1,uint64_t arg2)
 
 // @f4 0x141c136f0
 namespace f4m_141c136f0 {
-// src: PC_PDB_2019 (class name and member)
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 // src: PC_PDB_2019 (class name).  Reasoned field.
 class NiInterpolator {
 public:

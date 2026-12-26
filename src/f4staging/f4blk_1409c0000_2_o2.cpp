@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <cstdint>
@@ -226,12 +227,6 @@ extern "C" void FUN_1409c27e0()
 
 // @f4 0x1409c28e0
 namespace f4m_1409c28e0 {
-class BSFixedString {
-public:
-  const char *QString() const;
-  const char *pData;
-};
-
 extern unsigned int DAT_145a5e354;   // state count
 extern BSFixedString *DAT_145a5e358; // state names
 extern float *DAT_145a5e360;         // state data, 54 floats per state
@@ -254,12 +249,6 @@ void FaceEmotionalIdles::ReplaceStateValues(const char *apStateName, float *afVa
 
 // @f4 0x1409c2a40
 namespace f4m_1409c2a40 {
-class BSFixedString {
-public:
-  const char *QString() const;
-  const char *pData;
-};
-
 enum SEX { SEX_MALE = 0, SEX_FEMALE = 1, SEX_COUNT = 2 };
 
 extern void FUN_1401d5180(unsigned int auiPhoneme, const float *apData,

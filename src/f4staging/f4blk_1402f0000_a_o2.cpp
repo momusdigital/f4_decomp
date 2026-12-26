@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_1402f0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <stdint.h>
 #include <intrin.h>
 
 // @f4 0x1402fa050
 namespace f4m_1402fa050 {
 struct BSResource_ID;
-
-struct BSFixedString {
-    uint32_t hash;
-    uint32_t padding;
-};
 
 struct BaseFormComponent {
     void *__vftable;

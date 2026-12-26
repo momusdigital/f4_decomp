@@ -1,12 +1,7 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 class NiAVObject;
-
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    void* pData;
-};
 
 bool operator==(const BSFixedString& arLeft, const char* apRight);
 

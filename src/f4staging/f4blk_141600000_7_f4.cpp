@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141600000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -208,12 +209,6 @@ public:
 class BSIntrusiveRefCounted
 {
     uint32_t referenceCount;
-};
-
-// src: The event queue stores pairs of interned strings.
-class BSFixedString
-{
-    const char* text;
 };
 
 template <class First, class Second>

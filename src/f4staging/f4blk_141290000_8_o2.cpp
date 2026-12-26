@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -204,12 +205,6 @@ struct NodeWrapper;
 namespace BSResource {
     enum ErrorCode { ERR_NONE };
 }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* data;
-};
 
 class BaseFormComponent {
 public:

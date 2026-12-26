@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
@@ -386,12 +387,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 }
 
-// A pooled, case-insensitive string; equal strings share one buffer.  src: PC_PDB_2019
-class BSFixedString {
-public:
-    const char* data;
-};
-
 // src: PC_PDB_2019
 namespace BShkbUtils {
 
@@ -428,7 +423,7 @@ struct BSTScatterTableDefaultHashPolicy {
     uint32_t operator()(const BSFixedString& key) const
     {
         uint32_t crc;
-        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key.data), 0);
+        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key.pData), 0);
         return crc;
     }
 };

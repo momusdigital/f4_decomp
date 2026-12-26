@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140a60000_5_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -8,13 +9,6 @@
 // @f4 0x140a65c20
 namespace f4m_140a65c20 {
 // src: PC_PDB_2019 0x140a65c20
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
 
 class BSFixedStringCS
 {
@@ -217,13 +211,6 @@ void HUDNotificationsModel::UpdateQuestVignette_QuestAdded()
 // @f4 0x140a65ea0
 namespace f4m_140a65ea0 {
 // src: PC_PDB_2019 0x140a65ea0
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
 
 class BSFixedStringCS
 {

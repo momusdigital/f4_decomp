@@ -294,12 +294,6 @@ template NativeFunction2<TESNPC, void, BGSOutfit*, bool>::NativeFunction2(
 namespace f4m_1413f6790 {
 // src: PC_PDB_2019 0x1413f6790
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -760,12 +754,6 @@ template bool NativeFunction0<TESNPC, int>::StubHandler<int, false, NativeFuncti
 // @f4 0x1413f6850
 namespace f4m_1413f6850 {
 // src: PC_PDB_2019 0x1413f6850
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

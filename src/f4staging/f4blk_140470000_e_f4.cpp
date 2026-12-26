@@ -1,15 +1,11 @@
 // src/f4staging/f4blk_140470000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x14047e290
 namespace f4m_14047e290 {
-class BSFixedString {
-public:
-    const void* data;
-};
-
 class BSReadWriteLock {
 public:
     void LockForRead();

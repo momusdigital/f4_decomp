@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141250000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -676,15 +677,6 @@ struct NiPoint2
 struct NiQuaternion
 {
     float w, x, y, z;
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: RTTI (TESCameraState)

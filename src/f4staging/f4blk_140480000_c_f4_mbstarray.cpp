@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -216,11 +217,6 @@ public:
   unsigned int iFormID;
   unsigned short sInGameFormFlags;
   unsigned char cFormType;
-};
-
-class BSFixedString {
-public:
-  void *pData;
 };
 
 class TESTexture {

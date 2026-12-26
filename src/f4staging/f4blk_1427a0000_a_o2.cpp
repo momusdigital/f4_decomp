@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427a0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <string.h>
 #include <stdint.h>
 
@@ -566,11 +567,6 @@ void FUN_1427aace0(SearchTree* tree, TreeNode* parent, TreeNode* node,
 // @f4 0x1427aadd0
 namespace f4m_1427aadd0 {
 namespace BSStringPool { struct Entry; }
-
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;
-};
 
 template <class T> class BSTScrapSet { public: struct Entry; };
 

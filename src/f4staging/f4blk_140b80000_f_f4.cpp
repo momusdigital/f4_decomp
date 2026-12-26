@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b80000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -21,13 +22,6 @@ class TESBoundObject : public TESForm {};
 class BGSListForm : public TESForm {
 public:
     int GetItemIndex(const TESForm*) const;
-};
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* entry;
 };
 class Actor;
 class BGSEquipSlot;

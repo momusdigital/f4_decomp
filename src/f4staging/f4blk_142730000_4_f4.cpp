@@ -1,20 +1,12 @@
 // src/f4staging/f4blk_142730000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 
 // @f4 0x142734770
 namespace f4m_142734770 {
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry, 8 bytes)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* pData;   // 0x00
-};
-
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>: static Acquire/Release, kept copies e.g. 0x1400b3fa0)
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

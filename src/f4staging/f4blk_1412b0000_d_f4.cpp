@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412b0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "Setting.h"
 #include <string.h>
 #include <stdlib.h>
@@ -124,14 +125,6 @@ void SetPlayTime(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* apEntr
 
 // @f4 0x1412bd5a0
 namespace f4m_1412bd5a0 {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-    const char* data;
-};
-
 namespace Scaleform
 {
     namespace GFx

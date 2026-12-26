@@ -428,13 +428,6 @@ int FUN_141b8a680(EntryList* list, void* key, void* context, Entry** found) {
 
 // @f4 0x141b8a740
 namespace f4m_141b8a740 {
-class BSFixedString {
-public:
-    const char* pData;
-    const char* QString() const;
-    unsigned int QLength() const;
-};
-
 namespace BSSystemFile {
     enum ErrorCode {};
 }
@@ -495,8 +488,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
 };
-
-class BSFixedString { const char* entry; };
 namespace BSResource {
 class AsyncStream;
 class Stream;
@@ -617,29 +608,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (class, member, QString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString&);
-    BSFixedString(BSFixedString&&);
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    BSFixedString& operator=(BSFixedString&&);
-    BSFixedString& operator<<(const char*);
-    const char* QString() const;
-    operator const char*() const;
-    bool operator!() const;
-    unsigned int QLength() const;
-    bool QEmpty() const;
-    static const BSFixedString& QEmptyString();
-    int Compare(const BSFixedString&) const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (the reference-count policy of the smart pointer)
 template <class T> struct BSTSmartPointerIntrusiveRefCount;

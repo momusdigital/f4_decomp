@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <new>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_24.h"
 
@@ -805,10 +806,6 @@ extern unsigned DAT_1458d4178;
 extern const unsigned char DAT_142c4bb83[];
 extern unsigned char DAT_142b57d10[];
 extern const float DAT_142c48d60;
-
-struct BSFixedString {
-    const char* text;
-};
 
 extern BSFixedString DAT_1458d4170;
 

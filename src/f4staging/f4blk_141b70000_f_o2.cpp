@@ -288,13 +288,6 @@ int32_t FUN_141b7f360(ListOwner* self, void* arg)
 
 // @f4 0x141b7f400
 namespace f4m_141b7f400 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* data;
-};
-
 namespace BSResource
 {
     enum ErrorCode

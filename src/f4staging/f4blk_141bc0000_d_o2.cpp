@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
 #include "MemoryManager.h"
@@ -1162,14 +1163,6 @@ bool NiSkinInstance::FUN_141bcdec0(NiObject* object)
 
 // @f4 0x141bcdfd0
 namespace f4m_141bcdfd0 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
-
 class NiCloningProcess;
 
 extern const void* DAT_1436dba00;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b80000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -89,7 +90,6 @@ LockedLists141B8B0D0::LockedLists141B8B0D0() : flag(false)
 
 // @f4 0x141b8b280
 namespace f4m_141b8b280 {
-class BSFixedString;
 namespace BSResource {
 namespace CacheDrive {
 struct CacheContext;
@@ -105,10 +105,6 @@ public:
 };
 }
 }
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 extern int DAT_145c08c80;
 extern int DAT_145c08c84;

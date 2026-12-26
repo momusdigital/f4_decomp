@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -162,11 +163,6 @@ void BGSProcedureFindExecState_Unk2(State* self)
 
 // @f4 0x1406d28d0
 namespace f4m_1406d28d0 {
-class BSFixedString {
-public:
-    const char* QString() const;
-};
-
 class BGSSaveGameBuffer {
 public:
     virtual ~BGSSaveGameBuffer();

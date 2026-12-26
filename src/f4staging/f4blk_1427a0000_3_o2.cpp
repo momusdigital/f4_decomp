@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427a0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <new>
 #include <string.h>
 #include <intrin.h>
@@ -104,11 +105,6 @@ void FUN_1427a3130(SortList* list, void* context)
 
 // @f4 0x1427a31b0
 namespace f4m_1427a31b0 {
-class BSFixedString {
-public:
-	void* pData;
-};
-
 template <class T>
 class BSTScrapSet {
 public:

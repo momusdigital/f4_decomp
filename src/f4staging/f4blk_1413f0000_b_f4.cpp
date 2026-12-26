@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -9,12 +10,6 @@
 // @f4 0x1413fb0b0
 namespace f4m_1413fb0b0 {
 // src: PC_PDB_2019 0x1413fb0b0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

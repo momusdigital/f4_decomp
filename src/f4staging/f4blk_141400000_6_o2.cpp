@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
 #include "TESObjectREFR.h"
@@ -582,14 +583,6 @@ bool Owner_141406570::FUN_141406570(int arg, Context_141406570* ctx, void* key)
 
 // @f4 0x141406620
 namespace f4m_141406620 {
-class BSFixedString
-{
-public:
-	const char* QString() const;
-
-	struct Entry* pData;
-};
-
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
 class BSHandleRefObject

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c30000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -258,8 +259,6 @@ public:
     size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
 };
 
-class BSFixedString;
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -287,12 +286,6 @@ class NiInterpolator : public NiObject
 {
 public:
     bool FUN_141c2bcf0(NiStream& stream);   // NiInterpolator::RegisterStreamables, the base class's own
-};
-
-class BSFixedString
-{
-public:
-    void* data;
 };
 
 // src: RTTI (NiLookAtInterpolator); a private stand-in until include/ has the type.

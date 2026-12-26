@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_1406f0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
 
 // @f4 0x1406f0150
 namespace f4m_1406f0150 {
-class BSFixedString {
-public:
-    char data[8];
-};
 extern const BSFixedString kPackageDataRef2TypeName;
 class IAITarget;
 class PackageTarget;
