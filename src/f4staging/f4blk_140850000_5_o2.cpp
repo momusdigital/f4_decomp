@@ -5,7 +5,6 @@
 #include <float.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 

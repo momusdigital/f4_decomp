@@ -1,5 +1,4 @@
 #include "f4_common.h"
-#include "BSFixedString.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"

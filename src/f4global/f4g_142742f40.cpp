@@ -1,7 +1,6 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"

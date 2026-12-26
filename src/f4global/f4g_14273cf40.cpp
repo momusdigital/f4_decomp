@@ -1,5 +1,4 @@
 #include "f4_common.h"
-#include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 
