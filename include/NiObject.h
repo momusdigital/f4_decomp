@@ -4,10 +4,10 @@
 // functions in its own copies (IsNode in 558 of them, GetRTTI in 403, CreateClone, LoadBinary, LinkObject,
 // RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject), which is the check on the order.
 // Where the two sources disagree the symbols win: IsBhkRigidBody (slot 23) and GetStreamableRTTI (slot 35) are
-// const in PC_PDB_2019 and are written const here, though CommonLibF4 has them without it (reported by
-// communitytranslations, 24 Dec 2026). The trailing const is part of the decorated name (UEBA, not UEAA), so a
-// derived declaration without it does not override the slot: it quietly adds one, and Visual C++ 2012 says nothing
-// at /W3 (C4263 and C4264 are off by default). NiRTTI is a class in PC_PDB_2019, as the forward declaration says.
+// const in PC_PDB_2019 and are written const here, though CommonLibF4 has them without it. The trailing const is
+// part of the decorated name (UEBA, not UEAA), so a derived declaration without it does not override the slot: it
+// quietly adds one, and Visual C++ 2012 says nothing at /W3 (C4263 and C4264 are off by default). NiRTTI is a class
+// in PC_PDB_2019, as the forward declaration says.
 // The two IsNode overloads are declared as CommonLibF4 declares them, the one without const first: Visual C++ gives
 // an overload set its slots in reverse, so the const one is slot 3 and the other slot 4. That pair is the one place
 // where the slot numbers below do not ascend; do not reorder it to make them.

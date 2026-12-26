@@ -3,8 +3,8 @@
 // src: PC_PDB_2019 (class NiObjectNET, 0x28 bytes, and the eight functions of NiObject it overrides) and CommonLibF4
 // (RE::NiObjectNET, MIT) for the layout; the field names are the ones the tree's own copies agree on: m_kName in 209
 // of them, m_spControllers in 185, pExtra in 102.
-// It adds no virtual function to NiObject's table. The overrides below were asked for by momusdigital on #12, who
-// read the slots and the signatures out of the symbols; they are the same slots, so the table does not change.
+// It adds no virtual function to NiObject's table. The overrides below are the slots and signatures the symbols give
+// it; they are the same slots, so the table does not change.
 #pragma once
 #include "f4_common.h"
 #include "BSFixedString.h"
