@@ -1057,13 +1057,13 @@ public:
         hknpQueryFilterData m_filterData;   // 0x18
         const hknpBody* m_bodies;   // 0x28
     };
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hknpBroadPhase member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hknpBroadPhase member (folded code or pure virtual)
     virtual ~hknpBroadPhase();   // the vptr at 0 (declared only)
 };
 class hknpHybridBroadPhase : public hknpBroadPhase
 {
 public:
-    // virtual list not emitted: base hknpBroadPhase: slot 1 (+0x8) holds __atonexitinit, not a hknpBroadPhase member (folded code or pure virtual)
+    // virtual list not emitted: base hknpBroadPhase: slot 1 (+0x8) holds _purecall, not a hknpBroadPhase member (folded code or pure virtual)
     virtual void queryAabbNmp(hknpBroadPhase::AabbQuery const & query, hkAabb16 const & expandedAabb, hkAabb * nmpOut, hkArray<hknpBodyId,hkContainerHeapAllocator> & hits) const throw();   // the target
     hkRefPtr<hknpBroadPhaseConfig const > m_broadPhaseConfig;   // 0x8
     hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>* m_trees[8];   // 0x10
@@ -1079,7 +1079,7 @@ public:
 class hknpBroadPhaseConfig : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hknpBroadPhaseConfig member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hknpBroadPhaseConfig member (folded code or pure virtual)
 };
 class hknpHybridBroadPhaseTaskContext
 {

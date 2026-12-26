@@ -14,10 +14,10 @@
 // callee:     0x1417d8a60 hkDataWorldNative::~hkDataWorldNative
 //   note:     hkArrayUtil::_reserveMore is a member of the shared hkArrayUtil: public: static void __cdecl hkArrayUtil::_reserveMore(class hkMemoryAllocator &,void *,int)
 // vcalls:     through vtable slots +0x10 (slot 2), +0x20 (slot 4), +0x28 (slot 5)
-//   vtable:   hkDataWorld: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
-//   vtable:   hkDataWorldNative: base hkDataWorld: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
-//   vtable:   hkPackfileWriter: slot 8 (+0x40) holds __atonexitinit, not a hkPackfileWriter member (folded code or pure virtual)
-//   vtable:   hkPackfileWriter::AddObjectListener: slot 4 (+0x20) holds __atonexitinit, not a hkPackfileWriter::AddObjectListener member (folded code or pure virtual)
+//   vtable:   hkDataWorld: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
+//   vtable:   hkDataWorldNative: base hkDataWorld: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
+//   vtable:   hkPackfileWriter: slot 8 (+0x40) holds _purecall, not a hkPackfileWriter member (folded code or pure virtual)
+//   vtable:   hkPackfileWriter::AddObjectListener: slot 4 (+0x20) holds _purecall, not a hkPackfileWriter::AddObjectListener member (folded code or pure virtual)
 //   vtable:   hkTypeManager: virtuals declared in vftable order (1 entries)
 // lines:      29 statement groups from the dev PDB line table (1.10.155 rva 0x15013e0, relocations only)
 //   +0x00..+0x25 hkserializeutil.cpp:647  9 ins
@@ -195,7 +195,7 @@ public:
     class AddObjectListener : public hkReferencedObject
     {
     public:
-        // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkPackfileWriter::AddObjectListener member (folded code or pure virtual)
+        // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkPackfileWriter::AddObjectListener member (folded code or pure virtual)
     };
     // Havok/common/serialize/packfile/hkpackfilewriter.h:163  (size 0x28)
     struct PendingWrite
@@ -217,7 +217,7 @@ public:
         const char* m_contentsVersion;   // 0x10
         hkArray<unsigned short,hkContainerHeapAllocator> m_truePredicates;   // 0x18
     };
-    // virtual list not emitted: slot 8 (+0x40) holds __atonexitinit, not a hkPackfileWriter member (folded code or pure virtual)
+    // virtual list not emitted: slot 8 (+0x40) holds _purecall, not a hkPackfileWriter member (folded code or pure virtual)
     hkArray<hkPackfileWriter::PendingWrite,hkContainerHeapAllocator> m_pendingWrites;   // 0x10
     hkPointerMap<void const *,int,hkContainerHeapAllocator> m_knownObjects;   // 0x20
     hkPointerMap<void const *,char const *,hkContainerHeapAllocator> m_imports;   // 0x30
@@ -246,7 +246,7 @@ namespace hkSerializeUtil {
 class hkDataWorld : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
 };
 // havok/source/common/base/memory/allocator/freelist/hkfreelist.h:27  (size 0x70)
 class hkFreeList
@@ -313,7 +313,7 @@ public:
 class hkDataWorldNative : public hkDataWorld
 {
 public:
-    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
     hkDataWorldNative(hkBool accessSerializeIgnored);   // callee 0x1417d8860
     void setContents(void * object, hkClass const & klass);   // callee 0x1417d9070
     virtual hkDataObject getContents() const;   // callee, virtual [?getContents@hkDataWorldNative@@UEBA?AVhkDataObject@@XZ]

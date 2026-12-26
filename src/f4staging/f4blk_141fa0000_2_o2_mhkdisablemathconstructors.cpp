@@ -18,9 +18,9 @@ namespace f4m_141fa2ad0 {
 // inlined:    (none recorded)
 // callee:     0x141fa34e0 hkaLosslessCompressedAnimation::getFrameTransform
 // vcalls:     through vtable slots +0x48 (slot 9)
-//   vtable:   hkaAnimatedReferenceFrame: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
-//   vtable:   hkaAnimation: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimation member (folded code or pure virtual)
-//   vtable:   hkaLosslessCompressedAnimation: base hkaAnimation: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimation member (folded code or pure virtual)
+//   vtable:   hkaAnimatedReferenceFrame: slot 4 (+0x20) holds _purecall, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
+//   vtable:   hkaAnimation: slot 4 (+0x20) holds _purecall, not a hkaAnimation member (folded code or pure virtual)
+//   vtable:   hkaLosslessCompressedAnimation: base hkaAnimation: slot 4 (+0x20) holds _purecall, not a hkaAnimation member (folded code or pure virtual)
 // lines:      21 statement groups from the dev PDB line table (1.10.155 rva 0x1fa2ac0, relocations only)
 //   +0x00..+0x1f hkalosslessanimation.cpp:180  11 ins
 //   +0x20..+0x10f hkalosslessanimation.cpp:185  64 ins  calls qword ptr [rax + 0x48]
@@ -88,7 +88,7 @@ public:
 class hkaLosslessCompressedAnimation : public hkaAnimation
 {
 public:
-    // virtual list not emitted: base hkaAnimation: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimation member (folded code or pure virtual)
+    // virtual list not emitted: base hkaAnimation: slot 4 (+0x20) holds _purecall, not a hkaAnimation member (folded code or pure virtual)
     virtual void samplePartialTracks(float time, unsigned int maxNumTransformTracks, hkQsTransformf * transformTracksOut, unsigned int maxNumFloatTracks, float * floatTracksOut) const;   // the target
 private:
     void getFrameTransform(int frame, int track, hkQsTransformf & outTransform) const;   // callee 0x141fa34e0
@@ -110,7 +110,7 @@ class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
     enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
     hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
 };
 // havok/source/animation/animation/animation/hkaannotationtrack.h:20  (size 0x18)

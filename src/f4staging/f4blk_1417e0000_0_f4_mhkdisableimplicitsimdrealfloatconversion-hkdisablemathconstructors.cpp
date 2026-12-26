@@ -47,11 +47,11 @@ namespace f4m_1417e0210 {
 //   note:     hkArrayUtil::_reserveMore is a member of the shared hkArrayUtil: public: static void __cdecl hkArrayUtil::_reserveMore(class hkMemoryAllocator &,void *,int)
 //   note:     hkArray<hkRelocationInfo::Import,hkContainerHeapAllocator>::swap is a member of the shared hkArray<hkRelocationInfo::Import,hkContainerHeapAllocator>: public: void __cdecl hkArray<struct hkRelocationInfo::Import,struct hkContainerHeapAllocator>::swap(class hkArray<struct hkRelocationInfo::Import,struct hkContainerHeapAllocator> &)
 // vcalls:     through vtable slots +0x20 (slot 4), +0x28 (slot 5), +0x40 (slot 8), +0x48 (slot 9)
-//   vtable:   hkBinaryPackfileWriter: base hkPackfileWriter: slot 8 (+0x40) holds __atonexitinit, not a hkPackfileWriter member (folded code or pure virtual)
+//   vtable:   hkBinaryPackfileWriter: base hkPackfileWriter: slot 8 (+0x40) holds _purecall, not a hkPackfileWriter member (folded code or pure virtual)
 //   vtable:   hkOArchive: virtuals declared in vftable order (1 entries)
-//   vtable:   hkObjectWriter: slot 4 (+0x20) holds __atonexitinit, not a hkObjectWriter member (folded code or pure virtual)
-//   vtable:   hkPackfileWriter: slot 8 (+0x40) holds __atonexitinit, not a hkPackfileWriter member (folded code or pure virtual)
-//   vtable:   hkPlatformObjectWriter: base hkObjectWriter: slot 4 (+0x20) holds __atonexitinit, not a hkObjectWriter member (folded code or pure virtual)
+//   vtable:   hkObjectWriter: slot 4 (+0x20) holds _purecall, not a hkObjectWriter member (folded code or pure virtual)
+//   vtable:   hkPackfileWriter: slot 8 (+0x40) holds _purecall, not a hkPackfileWriter member (folded code or pure virtual)
+//   vtable:   hkPlatformObjectWriter: base hkObjectWriter: slot 4 (+0x20) holds _purecall, not a hkObjectWriter member (folded code or pure virtual)
 // lines:      122 statement groups from the dev PDB line table (1.10.155 rva 0x17e0200, relocations only)
 //   +0x00..+0x1c hkbinarypackfilewriter.cpp:207  11 ins
 //   +0x1d..+0x23 hkbinarypackfilewriter.cpp:211  2 ins
@@ -262,7 +262,7 @@ public:
         const char* m_contentsVersion;   // 0x10
         hkArray<unsigned short,hkContainerHeapAllocator> m_truePredicates;   // 0x18
     };
-    // virtual list not emitted: slot 8 (+0x40) holds __atonexitinit, not a hkPackfileWriter member (folded code or pure virtual)
+    // virtual list not emitted: slot 8 (+0x40) holds _purecall, not a hkPackfileWriter member (folded code or pure virtual)
 protected:
     unsigned int sectionTagToIndex(char const * sectionTag);   // callee 0x1417c7230
 public:
@@ -339,7 +339,7 @@ public:
         hkArray<hkRelocationInfo,hkContainerHeapAllocator> m_relocsBySect;   // 0x68
         hkBool m_endianSwapRequired;   // 0x78
     };
-    // virtual list not emitted: base hkPackfileWriter: slot 8 (+0x40) holds __atonexitinit, not a hkPackfileWriter member (folded code or pure virtual)
+    // virtual list not emitted: base hkPackfileWriter: slot 8 (+0x40) holds _purecall, not a hkPackfileWriter member (folded code or pure virtual)
 private:
     void writeAllObjects(hkBinaryPackfileWriter::SaveContext & context);   // the target
     void writeClassName(hkBinaryPackfileWriter::SaveContext & context, hkClass const & k, int absoluteDataStart);   // callee 0x1417e0040

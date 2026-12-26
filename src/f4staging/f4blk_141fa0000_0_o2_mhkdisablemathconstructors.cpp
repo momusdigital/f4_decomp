@@ -41,7 +41,7 @@ public:
 class hkaInterleavedUncompressedAnimation : public hkaAnimation
 {
 public:
-    // virtual list not emitted: base hkaAnimation: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimation member (folded code or pure virtual)
+    // virtual list not emitted: base hkaAnimation: slot 4 (+0x20) holds _purecall, not a hkaAnimation member (folded code or pure virtual)
     hkaInterleavedUncompressedAnimation(hkaAnimation const & that) throw();   // the target
     hkArray<hkQsTransformf,hkContainerHeapAllocator> m_transforms;   // 0x38
     hkArray<float,hkContainerHeapAllocator> m_floats;   // 0x48
@@ -50,7 +50,7 @@ class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
     enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
     hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
 };
 class hkaAnnotationTrack

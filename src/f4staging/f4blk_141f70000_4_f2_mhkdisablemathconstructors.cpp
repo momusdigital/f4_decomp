@@ -18,13 +18,13 @@ class hkpParametricCurve;
 class hkpParametricCurve : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkpParametricCurve member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkpParametricCurve member (folded code or pure virtual)
 };
 // Havok/physics/constraint/data/pointtopath/hkplinearparametriccurve.h:17  (size 0x50)
 class hkpLinearParametricCurve : public hkpParametricCurve
 {
 public:
-    // virtual list not emitted: base hkpParametricCurve: slot 4 (+0x20) holds __atonexitinit, not a hkpParametricCurve member (folded code or pure virtual)
+    // virtual list not emitted: base hkpParametricCurve: slot 4 (+0x20) holds _purecall, not a hkpParametricCurve member (folded code or pure virtual)
     virtual void getPoint(float t, hkVector4f & pointOnCurve) const;
     virtual float getNearestPoint(float t, hkVector4f const & nearPoint, hkVector4f & pointOnCurve) const;   // the target
     float m_smoothingFactor;   // 0x10

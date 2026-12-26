@@ -133,8 +133,8 @@ public:
     virtual bool MagicTargetIsActor();   // slot 3 (+0x18)
     virtual void unresolved_vfunc_4();   // unresolved: slot 4 (+0x20) holds MagicTarget::MagicTargetIsActor (folded code or pure; name and signature are not in the facts)
     virtual void InvalidateCommandedActorEffect(ActiveEffect * __formal);   // slot 5 (+0x28)
-    virtual void unresolved_vfunc_6();   // unresolved: slot 6 (+0x30) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_7();   // unresolved: slot 7 (+0x38) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
+    virtual void unresolved_vfunc_6();   // unresolved: slot 6 (+0x30) holds _purecall (folded code or pure; name and signature are not in the facts)
+    virtual void unresolved_vfunc_7();   // unresolved: slot 7 (+0x38) holds _purecall (folded code or pure; name and signature are not in the facts)
     virtual float CheckResistance(MagicItem const *, EffectItem *, TESBoundObject *) const;   // slot 8 (+0x40)
 protected:
     virtual void EffectActiveStatusChanged(ActiveEffect * __formal);   // slot 9 (+0x48)

@@ -21,7 +21,7 @@ enum hkDisplayGeometryType {};   // enumerators are not in the PDB facts
 class hkDisplayGeometry : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkDisplayGeometry member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkDisplayGeometry member (folded code or pure virtual)
     hkGeometry* m_geometry;   // 0x10
     hkTransformf m_transform;   // 0x20
     hkDisplayGeometryType m_type;   // 0x60
@@ -30,7 +30,7 @@ public:
 class hkDisplayBox : public hkDisplayGeometry
 {
 public:
-    // virtual list not emitted: base hkDisplayGeometry: slot 4 (+0x20) holds __atonexitinit, not a hkDisplayGeometry member (folded code or pure virtual)
+    // virtual list not emitted: base hkDisplayGeometry: slot 4 (+0x20) holds _purecall, not a hkDisplayGeometry member (folded code or pure virtual)
     virtual void buildGeometry();   // the target
     hkVector4f m_halfExtents;   // 0x70
 };

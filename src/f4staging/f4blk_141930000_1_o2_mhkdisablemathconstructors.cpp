@@ -23,9 +23,9 @@ namespace f4m_141931590 {
 // callee:     0x141507a10 hkTransformf::setMul
 //   note:     hkTransformf::setMul is a member of the shared hkTransformf: public: void __cdecl hkTransformf::setMul(class hkTransformf const &,class hkTransformf const &)
 // vcalls:     through vtable slots +0x28 (slot 5), +0x30 (slot 6), +0x38 (slot 7), +0x40 (slot 8), +0x48 (slot 9), +0x50 (slot 10), +0x58 (slot 11), +0x88 (slot 17)
-//   vtable:   hkpConstraintData: slot 4 (+0x20) holds __atonexitinit, not a hkpConstraintData member (folded code or pure virtual)
-//   vtable:   hkpParametricCurve: slot 4 (+0x20) holds __atonexitinit, not a hkpParametricCurve member (folded code or pure virtual)
-//   vtable:   hkpPointToPathConstraintData: base hkpConstraintData: slot 4 (+0x20) holds __atonexitinit, not a hkpConstraintData member (folded code or pure virtual)
+//   vtable:   hkpConstraintData: slot 4 (+0x20) holds _purecall, not a hkpConstraintData member (folded code or pure virtual)
+//   vtable:   hkpParametricCurve: slot 4 (+0x20) holds _purecall, not a hkpParametricCurve member (folded code or pure virtual)
+//   vtable:   hkpPointToPathConstraintData: base hkpConstraintData: slot 4 (+0x20) holds _purecall, not a hkpConstraintData member (folded code or pure virtual)
 // lines:      93 statement groups from the dev PDB line table (1.10.155 rva 0x1931580, relocations only)
 //   +0x00..+0x2a hkppointtopathconstraintdata.cpp:85  12 ins
 //   +0x2b..+0x2e hkppointtopathconstraintdata.cpp:88  1 ins
@@ -164,7 +164,7 @@ struct hkpBridgeAtoms
 class hkpConstraintData : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkpConstraintData member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkpConstraintData member (folded code or pure virtual)
     unsigned __int64 m_userData;   // 0x10
 };
 // havok/source/physics/constraint/data/pointtopath/hkppointtopathconstraintdata.h:21  (size 0xd0)
@@ -172,7 +172,7 @@ class hkpPointToPathConstraintData : public hkpConstraintData
 {
 public:
     enum OrientationConstraintType {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: base hkpConstraintData: slot 4 (+0x20) holds __atonexitinit, not a hkpConstraintData member (folded code or pure virtual)
+    // virtual list not emitted: base hkpConstraintData: slot 4 (+0x20) holds _purecall, not a hkpConstraintData member (folded code or pure virtual)
     virtual void buildJacobian(hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out);   // the target
     unsigned char pad_0018[0x8];
     hkpBridgeAtoms m_atoms;   // 0x20

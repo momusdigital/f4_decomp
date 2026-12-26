@@ -463,7 +463,7 @@ public:
         __declspec(align(8)) unsigned char m_internedClassNames[0x18];   // 0x90: unnamed type in the PDB (no record); its bytes up to the next field
         hkPointerMap<hkDataClassDict *,hkPointerMap<hkDataArrayImpl *,int,hkContainerHeapAllocator> *,hkContainerHeapAllocator> m_arraysFromClass;   // 0xa8
     };
-    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
     virtual hkDataClassImpl * copyClassFromWorld(char const * name, hkDataWorld const & worldFrom);   // the target
     hkDataWorldDict::ObjectTracker* m_tracker;   // 0x10
     hkMemoryAllocator* m_allocator;   // 0x18
@@ -486,7 +486,7 @@ public:
     virtual hkDataClassImpl* getParent() const;
     virtual void isSuperClass();
     virtual int getNumDeclaredMembers() const;
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkDataClassImpl member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
 };
 class hkDataClassDict : public hkDataClassImpl
 {

@@ -39,10 +39,10 @@ namespace f4m_141501850 {
 //   note:     hkArrayBase<unsigned short>::_append is a member of the shared hkArrayBase<unsigned short>: public: void __cdecl hkArrayBase<unsigned short>::_append(class hkMemoryAllocator &,unsigned short const *,int)
 //   note:     hkStringPtr::~hkStringPtr is a member of the shared hkStringPtr: public: __cdecl hkStringPtr::~hkStringPtr(void)
 // vcalls:     through vtable slots +0x20 (slot 4), +0x38 (slot 7), +0x48 (slot 9)
-//   vtable:   hkBinaryTagfileReader: base hkTagfileReader: slot 4 (+0x20) holds __atonexitinit, not a hkTagfileReader member (folded code or pure virtual)
-//   vtable:   hkStreamReader: slot 4 (+0x20) holds __atonexitinit, not a hkStreamReader member (folded code or pure virtual)
-//   vtable:   hkTagfileReader: slot 4 (+0x20) holds __atonexitinit, not a hkTagfileReader member (folded code or pure virtual)
-//   vtable:   hkXmlTagfileReader: base hkTagfileReader: slot 4 (+0x20) holds __atonexitinit, not a hkTagfileReader member (folded code or pure virtual)
+//   vtable:   hkBinaryTagfileReader: base hkTagfileReader: slot 4 (+0x20) holds _purecall, not a hkTagfileReader member (folded code or pure virtual)
+//   vtable:   hkStreamReader: slot 4 (+0x20) holds _purecall, not a hkStreamReader member (folded code or pure virtual)
+//   vtable:   hkTagfileReader: slot 4 (+0x20) holds _purecall, not a hkTagfileReader member (folded code or pure virtual)
+//   vtable:   hkXmlTagfileReader: base hkTagfileReader: slot 4 (+0x20) holds _purecall, not a hkTagfileReader member (folded code or pure virtual)
 // lines:      73 statement groups from the dev PDB line table (1.10.155 rva 0x1501840, relocations only)
 //   +0x00..+0x29 hkserializeutil.cpp:849  12 ins
 //   +0x2a..+0x2f hkserializeutil.cpp:851  2 ins
@@ -216,13 +216,13 @@ namespace hkSerializeUtil {
 class hkTagfileReader : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkTagfileReader member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkTagfileReader member (folded code or pure virtual)
 };
 // Havok/common/serialize/tagfile/binary/hkbinarytagfilereader.h:15  (size 0x10)
 class hkBinaryTagfileReader : public hkTagfileReader
 {
 public:
-    // virtual list not emitted: base hkTagfileReader: slot 4 (+0x20) holds __atonexitinit, not a hkTagfileReader member (folded code or pure virtual)
+    // virtual list not emitted: base hkTagfileReader: slot 4 (+0x20) holds _purecall, not a hkTagfileReader member (folded code or pure virtual)
     hkBinaryTagfileReader();   // callee 0x1417e2b20
     hkResult readHeader(hkStreamReader * stream, hkBinaryTagfile::Header & out);   // callee 0x1417e2b90
 };
@@ -259,7 +259,7 @@ public:
 class hkXmlTagfileReader : public hkTagfileReader
 {
 public:
-    // virtual list not emitted: base hkTagfileReader: slot 4 (+0x20) holds __atonexitinit, not a hkTagfileReader member (folded code or pure virtual)
+    // virtual list not emitted: base hkTagfileReader: slot 4 (+0x20) holds _purecall, not a hkTagfileReader member (folded code or pure virtual)
     hkResult readHeader(hkStreamReader * stream, hkXmlTagfile::Header & out);   // callee 0x1417ece50
 };
 namespace hkSerializeUtil {

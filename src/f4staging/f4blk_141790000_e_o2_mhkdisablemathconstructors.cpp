@@ -73,7 +73,7 @@ public:
         hknpQueryFilterData m_filterData;   // 0x18
         const hknpBody* m_bodies;   // 0x28
     };
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hknpBroadPhase member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hknpBroadPhase member (folded code or pure virtual)
     virtual ~hknpBroadPhase();   // the vptr at 0 (declared only)
 };
 class hknpHybridBroadPhaseUtils

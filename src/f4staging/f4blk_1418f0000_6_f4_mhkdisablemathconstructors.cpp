@@ -334,7 +334,7 @@ public:
 };
 struct hkSlot
 {
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkSlot member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkSlot member (folded code or pure virtual)
     virtual ~hkSlot();   // the vptr at 0 (declared only)
     hkPtrAndInt<hkSlot,unsigned int,3> m_next;
     void* m_object;
@@ -793,7 +793,7 @@ class hkpConstraintData : public hkReferencedObject
 {
 public:
     enum ConstraintType {};   // enumerators are not in the PDB facts
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkpConstraintData member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkpConstraintData member (folded code or pure virtual)
     unsigned __int64 m_userData;
 };
 class hknpConstraint

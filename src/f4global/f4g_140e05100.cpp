@@ -71,12 +71,12 @@ private:
     virtual void ModifyInitialAnimationStateImpl(bool __formal);   // slot 2 (+0x10)
 public:
     virtual void unresolved_vfunc_3();   // unresolved: slot 3 (+0x18) holds IAnimationGraphManagerHolder::ModifyInitialAnimati (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_4();   // unresolved: slot 4 (+0x20) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_5();   // unresolved: slot 5 (+0x28) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
+    virtual void unresolved_vfunc_4();   // unresolved: slot 4 (+0x20) holds _purecall (folded code or pure; name and signature are not in the facts)
+    virtual void unresolved_vfunc_5();   // unresolved: slot 5 (+0x28) holds _purecall (folded code or pure; name and signature are not in the facts)
 private:
     virtual bool SetupAnimEventSinks(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const & __formal);   // slot 6 (+0x30)
 public:
-    virtual void unresolved_vfunc_7();   // unresolved: slot 7 (+0x38) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
+    virtual void unresolved_vfunc_7();   // unresolved: slot 7 (+0x38) holds _purecall (folded code or pure; name and signature are not in the facts)
 private:
     virtual bool InitializeAnimationGraphVariables(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const & __formal) const;   // slot 8 (+0x40)
     virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount> > & __formal);   // slot 9 (+0x48)

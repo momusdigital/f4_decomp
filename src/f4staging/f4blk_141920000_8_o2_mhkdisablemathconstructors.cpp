@@ -125,8 +125,8 @@ namespace f4m_141928fa0 {
 // callee:     0x1414d7200 hkArrayUtil::_reserveMore
 //   note:     hkArrayUtil::_reserveMore is a member of the shared hkArrayUtil: public: static void __cdecl hkArrayUtil::_reserveMore(class hkMemoryAllocator &,void *,int)
 // vcalls:     through vtable slots +0x20 (slot 4)
-//   vtable:   hkDisplayCapsule: base hkDisplayGeometry: slot 4 (+0x20) holds __atonexitinit, not a hkDisplayGeometry member (folded code or pure virtual)
-//   vtable:   hkDisplayGeometry: slot 4 (+0x20) holds __atonexitinit, not a hkDisplayGeometry member (folded code or pure virtual)
+//   vtable:   hkDisplayCapsule: base hkDisplayGeometry: slot 4 (+0x20) holds _purecall, not a hkDisplayGeometry member (folded code or pure virtual)
+//   vtable:   hkDisplayGeometry: slot 4 (+0x20) holds _purecall, not a hkDisplayGeometry member (folded code or pure virtual)
 //   vtable:   hkGeometry: virtuals declared in vftable order (1 entries)
 // lines:      27 statement groups from the dev PDB line table (1.10.155 rva 0x1928f90, relocations only)
 //   +0x00..+0x0c hkdisplaycapsule.cpp:30  3 ins
@@ -184,7 +184,7 @@ enum hkDisplayGeometryType {};   // enumerators are not in the PDB facts
 class hkDisplayGeometry : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkDisplayGeometry member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkDisplayGeometry member (folded code or pure virtual)
     hkGeometry* m_geometry;   // 0x10
     hkTransformf m_transform;   // 0x20
     hkDisplayGeometryType m_type;   // 0x60
@@ -193,7 +193,7 @@ public:
 class hkDisplayCapsule : public hkDisplayGeometry
 {
 public:
-    // virtual list not emitted: base hkDisplayGeometry: slot 4 (+0x20) holds __atonexitinit, not a hkDisplayGeometry member (folded code or pure virtual)
+    // virtual list not emitted: base hkDisplayGeometry: slot 4 (+0x20) holds _purecall, not a hkDisplayGeometry member (folded code or pure virtual)
     virtual void getWireframeGeometry(hkArrayBase<hkVector4f> & lines, hkMemoryAllocator & a) throw();   // the target
     hkVector4f m_top;   // 0x70
     hkVector4f m_bottom;   // 0x80

@@ -426,7 +426,7 @@ public:
 class hkbCustomIdSelector : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkbCustomIdSelector member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkbCustomIdSelector member (folded code or pure virtual)
 };
 // havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h:26  (size 0xa8)
 class hkbTransitionEffect : public hkbGenerator
@@ -1252,7 +1252,7 @@ public:
 class hkbCustomIdSelector : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkbCustomIdSelector member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkbCustomIdSelector member (folded code or pure virtual)
 };
 // havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h:26  (size 0xa8)
 class hkbTransitionEffect : public hkbGenerator
