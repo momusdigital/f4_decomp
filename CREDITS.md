@@ -2,7 +2,7 @@
 
 Fallout 4 was rebuilt function by function by a community of contributors, coordinated on [f4decomp.com](https://f4decomp.com). These
 contributors chose to be named; the numbers are the functions and bytes of verified matches each of them handed in (as of 2026-12-23).
-40 further contributors took part anonymously.
+39 further contributors took part anonymously.
 
 | Contributor | Functions | Bytes |
 |---|---:|---:|
@@ -97,6 +97,7 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [vsrd2795](https://github.com/vsrd2795) | 32 | 17,390 |
 | [Samuel-Nankervis](https://github.com/Samuel-Nankervis) | 60 | 16,451 |
 | [UgBPVDZaN6AN](https://github.com/UgBPVDZaN6AN) | 44 | 14,019 |
+| [Frank6247](https://github.com/Frank6247) | 18 | 11,597 |
 | [Madderose](https://github.com/Madderose) | 15 | 10,790 |
 | [reeeum](https://github.com/reeeum) | 45 | 10,757 |
 | [konqiDAM](https://github.com/konqiDAM) | 756 | 9,834 |
