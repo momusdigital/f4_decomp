@@ -287,7 +287,7 @@ public:
 
 }} // namespace Scaleform::GFx
 
-// ---- BSFixedString / BSFixedStringCS (private stand-ins)
+// ---- BSFixedStringCS (private stand-in)
 class BSFixedStringCS {
 public:
     unsigned QLength() const;

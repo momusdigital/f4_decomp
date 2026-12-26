@@ -104,7 +104,6 @@ IFunction* ObjectTypeInfo::FindUnlinkedFunction(bool abStatic, BSFixedString con
 
 // @f4 0x1426f7a30
 namespace f4m_1426f7a30 {
-// src: modding community, interned string handle
 void FUN_141b41ca0(BSFixedString* string);
 void FUN_141b41e60(BSFixedString* string);
 
