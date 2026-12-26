@@ -4,13 +4,13 @@
 // functions of NiObject it overrides) and CommonLibF4 (RE::NiAVObject, MIT) for the layout and for the 18 virtual
 // functions it adds and their order, which is the 1.10.163 one. The field names are the ones the tree's own copies
 // agree on, with the count: m_kWorld (330), m_pkParent (326), m_kLocal (305), m_uFlags (234), m_kWorldBound (201),
-// m_spCollisionObject (184), m_kPreviousWorld (152), uiUserData (123). The five fields at the end had no majority in
-// the tree and used to carry CommonLibF4's names; momusdigital read the PDB's own names and types for them on #12,
-// and those are what they carry now.
+// m_spCollisionObject (184), m_kPreviousWorld (152), uiUserData (123). The five fields at the end, fFadeAmount,
+// eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel and ucPreviousMeshLODLevel, had no majority in the tree,
+// so they carry the PDB's own names and types.
 // PostLinkObject (slot 33) is NOT declared here, unlike in NiObjectNET, and that is the PDB's own answer rather than
 // a gap in ours: the class record for NiAVObject does not declare it, while NiObjectNET's record does, and the eight
-// it does declare are the eight above (read by chaosen3 on #12). So the slot is NiObjectNET's, not left unclaimed
-// because the symbol list happened to be quiet about it.
+// it does declare are the eight above. So the slot is NiObjectNET's, not left unclaimed because the symbol list
+// happened to be quiet about it.
 // Nothing here is defined, meaning none of these functions has a body.
 #pragma once
 #include "f4_common.h"

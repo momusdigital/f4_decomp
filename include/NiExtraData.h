@@ -2,7 +2,7 @@
 // src: PC_PDB_2019 (class NiExtraData, 0x18 bytes: BSFixedString m_kName at 0x10, and the six functions of NiObject it
 // overrides) and CommonLibF4 (RE::NiExtraData, MIT) for the four virtual functions it adds and their order, which is
 // the 1.10.163 one. The member keeps the PDB's name: about 50 of the tree's private copies write m_kName, against 22
-// that write name (asked for by communitytranslations on #7, with the overrides).
+// that write name.
 // The PDB has m_kName protected, behind public GetName() and SetName(). It is public here until those two are
 // written, because the units that have it read the field directly.
 #pragma once
