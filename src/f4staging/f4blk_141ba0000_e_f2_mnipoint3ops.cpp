@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141bae950
@@ -40,45 +41,6 @@ public:
 
     NiPoint3 m_kCenter;
     float m_fRadius;
-};
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual bool IsEqual(NiObject* pkObject);
-
-    unsigned __int64 m_uiRefCount;
 };
 
 class NiAdditionalGeometryData : public NiObject

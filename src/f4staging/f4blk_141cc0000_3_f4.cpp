@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cc0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -37,7 +38,6 @@ struct CloneTableStorage {
         sentinel(stop), entries(0) {}
 };
 
-class NiObject;
 template <class K, class V> struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, template <class, class> class Storage> struct BSTScatterTableEntry;
@@ -83,12 +83,6 @@ public:
 
 class BSGeometry;
 extern "C" void FUN_141bb1600(BSGeometry*, uint64_t);
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
-};
 
 struct NiTransform {
     __declspec(align(16)) float rotation[3][4];
@@ -402,12 +396,6 @@ public:
     }
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
-};
-
 class BSMultiBoundShape : public NiObject {
 public:
     unsigned int cullResult;
@@ -573,12 +561,6 @@ public:
             new (&(*this)[index]) T(value);
         return index;
     }
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
 };
 
 class BSIOStreamTraits {
@@ -747,12 +729,6 @@ public:
         if (index != ~0u)
             new (&(*this)[index]) T(first, second, third);
     }
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
 };
 
 class BSMultiBoundShape : public NiObject {

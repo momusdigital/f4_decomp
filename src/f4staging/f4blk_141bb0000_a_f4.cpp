@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bb0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "MemoryManager.h"
 
 // @f4 0x141bba480
@@ -17,9 +18,6 @@ extern "C" {
 
 void FUN_141b0f450(char* cbuffer, unsigned int* fence);
 void* NiMalloc(size_t size);
-
-class NiObject {
-};
 
 class NiStream;
 

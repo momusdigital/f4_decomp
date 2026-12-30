@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c10000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 
 
 // @f4 0x141c12a70
@@ -22,48 +23,6 @@ public:
     bool operator!=(const BSFixedString& kOther) const { return !(*this == kOther); }
 
     const char* m_pcData;   // +0x00
-};
-
-// Root of the engine object hierarchy. The slots declared ahead of IsEqual keep
-// the base class vtable layout, so IsEqual sits at byte offset 0xF8.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual void Reserved07();
-    virtual void Reserved08();
-    virtual void Reserved09();
-    virtual void Reserved10();
-    virtual void Reserved11();
-    virtual void Reserved12();
-    virtual void Reserved13();
-    virtual void Reserved14();
-    virtual void Reserved15();
-    virtual void Reserved16();
-    virtual void Reserved17();
-    virtual void Reserved18();
-    virtual void Reserved19();
-    virtual void Reserved20();
-    virtual void Reserved21();
-    virtual void Reserved22();
-    virtual void Reserved23();
-    virtual void Reserved24();
-    virtual void Reserved25();
-    virtual void Reserved26();
-    virtual void Reserved27();
-    virtual void Reserved28();
-    virtual void Reserved29();
-    virtual void Reserved30();
-    virtual void Reserved31();
-    virtual bool IsEqual(NiObject* pkObject);
-
-    unsigned int m_uiRefCount;   // +0x08  NiRefObject's reference count
-    unsigned int m_uiUnk0C;      // +0x0C
 };
 
 // Smart handle to an engine object.
