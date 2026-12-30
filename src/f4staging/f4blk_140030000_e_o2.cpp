@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -291,15 +292,6 @@ int FUN_14003e490(Self* self, void* o)
 
 // @f4 0x14003e6f0
 namespace f4m_14003e6f0 {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    void* unk10;
-};
-
 // The packed mod values of an object instance: the data and the offset of the first block header.
 struct ModValuesBuffer
 {

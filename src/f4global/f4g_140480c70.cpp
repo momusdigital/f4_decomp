@@ -4,6 +4,7 @@
 // layouts from the PC_PDB_2019 class facts.
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "ActorValueOwner.h"
@@ -54,15 +55,6 @@ struct BSAutoReadLock {
 class BSIntrusiveRefCounted {
 public:
     unsigned int uiRefCount;   // 0x0
-};
-
-// src: PC_PDB_2019 BSExtraData (size 0x18)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();   // slot 0 of ??_7BSExtraData@@6B@ is ??_GBSExtraData@@UEAAPEAXI@Z (PC_PDB_2019 0x140042e90)
-    BSExtraData* pNext;   // 0x8
-    unsigned short usFlags;   // 0x10
-    unsigned char cEtype;   // 0x12
 };
 
 // src: PC_PDB_2019 ExtraLocationRefType (size 0x30)

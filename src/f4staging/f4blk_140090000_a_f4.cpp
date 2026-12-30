@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 
@@ -147,16 +148,6 @@ public:
         }
         return *this;
     }
-};
-
-// BSExtraData  // src: PDB 1.10.155
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 0x08
-    uint16_t usFlags;       // 0x10
-    uint8_t cType;          // 0x12
 };
 
 // ExtraInputEnableLayer  // src: PDB 1.10.155

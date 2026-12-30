@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406f0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -258,14 +259,6 @@ public:
   virtual float GetOuterBoundRadius() const;
   virtual void Slot11(); virtual void Slot12();
   virtual bool GetPathingShouldOrientAtEnd() const;
-};
-struct BSPathingLocation {
-  NiPoint3 Location;
-  const void *pNavMesh;
-  const void *pNavMeshes;
-  void *spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
 };
 struct BSPathingGoal {
   NiPoint3 TargetPoint;

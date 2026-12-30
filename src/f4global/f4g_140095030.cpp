@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x140095030 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 
@@ -89,17 +90,6 @@ class CellHfCollision : public NiRefObject
 {
 private:
     uint8_t unknown010[0x18];
-};
-
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
 };
 
 // src: PDB 1.10.155 (members, the constructor from a height field; the size, 0x28)

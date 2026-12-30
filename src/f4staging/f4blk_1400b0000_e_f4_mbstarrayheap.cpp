@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "Actor.h"
 #include "BSTArray_inst.h"
 
@@ -23,15 +24,6 @@ public:
 
 private:
     uint32_t uiPreviousContext;
-};
-
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData*   pNext;     // 0x08
-    unsigned short usFlags;   // 0x10
-    unsigned char  eType;     // 0x12
 };
 
 // The guards watching a reference (layout from the 2019 PC symbols; GuardInfo's field names are reasoned from
@@ -123,15 +115,6 @@ public:
 
 private:
     uint32_t uiPreviousContext;
-};
-
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData*   pNext;     // 0x08
-    unsigned short usFlags;   // 0x10
-    unsigned char  eType;     // 0x12
 };
 
 // The guards watching a reference (layout from the 2019 PC symbols).

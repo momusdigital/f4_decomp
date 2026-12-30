@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 
 // @f4 0x1400c24e0
@@ -72,15 +73,6 @@ bool ExtraAttachedArrows3D::DataItem_1400c24e0::GetTreeIndex(NiAVObject* ap3DRoo
 
 // @f4 0x1400c2550
 namespace f4m_1400c2550 {
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:

@@ -471,7 +471,6 @@ public:
     NiPointer<NiAVObjectPalette> m_spObjectPalette;
 };
 
-// src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 43 with their parameters; the size, 0x18)
 // BSBehaviorGraphExtraData::TagS (src: PDB 1.10.155), a static the shared map does not name
 extern const BSFixedString DAT_146098df0;
 

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411e0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -835,15 +836,6 @@ typedef BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> DoorPoi
 class BSNavmeshInfo;
 class BSVirtualPathingNode;
 extern void FUN_1424fb6c0(BSVirtualPathingNode*, const BSNavmeshInfo*, const NiPoint3&, const DoorPointer&) throw();
-
-class BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const void* pNavMeshes;
-    class BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 
 class BSVirtualPathingNode {
     BSPathingLocation Location;

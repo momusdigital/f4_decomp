@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141150000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <float.h>
@@ -228,14 +229,6 @@ public:
     CombatFlagsT(T aFlags) : Flags(aFlags) { }
 
     T Flags;
-};
-
-class BSPathingLocation
-{
-public:
-    NiPoint3 Point;
-    unsigned int uiFlags;
-    unsigned long long uiTarget;
 };
 
 // The pathing request a combat path builds: the two flags this action sets are in the byte at

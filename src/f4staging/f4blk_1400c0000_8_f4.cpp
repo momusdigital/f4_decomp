@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -314,16 +315,6 @@ bool GetPotentialFirstPersonProject(const char* apProjectName, BSFixedString& ar
 // The empty string.
 extern const char DAT_142c4bb83[];
 
-// src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
-
 // src: PC_PDB_2019 IAnimationGraphManagerHolder
 class IAnimationGraphManagerHolder {
 public:
@@ -609,16 +600,6 @@ namespace BGSAnimationSystemUtils {
                                   const IO_TASK_PRIORITY& arePriorityC, BSTSmallArray<SubgraphHandle, 2>& arSubGraphHandleA,
                                   BSTSmallArray<SubgraphIdentifier, 2>& arSubGraphIDA, IdleManagerRootArena* apIdleManagerRootsA);
 }
-
-// src: PC_PDB_2019 (class name)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t unk10;
-    uint8_t type;
-};
 
 // src: PC_PDB_2019 (class name)
 class IAnimationGraphManagerHolder {

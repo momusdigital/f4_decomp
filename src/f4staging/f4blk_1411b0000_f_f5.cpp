@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411b0000_f_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "Setting.h"
 #include <intrin.h>
 
@@ -438,30 +439,6 @@ public:
     virtual void Queue();
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
-
-// src: PC_PDB_2019 BSPathingLocation  (bspathfinding/bspathinglocation.h)
-class BSPathingLocation
-{
-public:
-    BSPathingLocation();                 // 0x142488da0
-    ~BSPathingLocation();                // 0x1424891c0
-
-    NiPoint3 Location;                   // +0x00
-    unsigned int unk00c;                 // +0x0c
-    const BSNavmeshInfo* pNavMesh;       // +0x10
-    const void* pNavMeshes;              // +0x18
-    BSPathingCell* pCell;                // +0x20
-    unsigned short usTriangle;           // +0x28
-    unsigned char uiFlags;               // +0x2a
-    unsigned char uiClientData;          // +0x2b
-    unsigned int unk02c;                 // +0x2c
-
-private:
-    BSPathingLocation(const BSPathingLocation&);
-    BSPathingLocation& operator=(const BSPathingLocation&);
-};
 
 class CombatPathController;
 

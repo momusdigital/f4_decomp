@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140da0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 
 // @f4 0x140da2800
@@ -20,9 +21,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
-class BSExtraData {
-  char linksAndFlags[24];
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
   bool bRemoveCrimeFaction;
@@ -238,10 +236,6 @@ public:
     BSTArray<FACTION_RANK> factions;
 };
 
-class BSExtraData {
-    unsigned char extraDataHeader[0x18];
-};
-
 class ExtraFactionChanges : public BSExtraData {
     unsigned char beforeFactionChanges[8];
 
@@ -388,10 +382,6 @@ class TESNPC {
 
 public:
     BSTArray<FACTION_RANK> factions;
-};
-
-class BSExtraData {
-    unsigned char extraDataHeader[0x18];
 };
 
 class ExtraFactionChanges : public BSExtraData {

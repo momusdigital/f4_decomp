@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410c0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -369,22 +370,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-class BSNavmeshInfo;
-class BSPathingCell;
-
-class BSPathingLocation
-{
-public:
-    float fLocationX;                // +0x00 NiPoint3 Location
-    float fLocationY;                // +0x04
-    float fLocationZ;                // +0x08
-    const BSNavmeshInfo* pNavMesh;   // +0x10
-    const void* pNavMeshes;          // +0x18 const BSTArray<const BSNavmeshInfo*>*
-    BSPathingCell* spCell;           // +0x20 BSTSmartPointer<BSPathingCell>
-    unsigned short usTriangle;       // +0x28
-    unsigned char uiFlags;           // +0x2A
-    unsigned char uiClientData;      // +0x2B
-};
 
 class BSPathingGoal
 {

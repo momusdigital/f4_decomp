@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -175,15 +176,6 @@ struct BSAutoLockReadLockPolicy
 {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
 };
 
 class Actor;

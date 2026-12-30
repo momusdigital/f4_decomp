@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <new>
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
@@ -90,11 +91,6 @@ class MemoryManager
 {
 public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
-
-struct BSExtraData
-{
-    char pad00[0x18];
 };
 
 class ExtraDataList
@@ -315,14 +311,6 @@ void* FUN_14008e480(void* self, void* a, void* b)
 
 // @f4 0x14008e780
 namespace f4m_14008e780 {
-struct BSExtraData {
-    void* vtable;
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-    uint8_t pad13[5];
-};
-
 struct Element { uint32_t formID; uint32_t linkType; };
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
@@ -420,14 +408,6 @@ struct REF_ACTIVATE_DATA
     float fDelay;
     REF_ACTIVATE_DATA() throw() : fDelay(0.0f) {}
     static void* operator new(size_t size) throw() { return FUN_1400030d0(size); }
-};
-
-struct BSExtraData
-{
-    void* vfptr;
-    BSExtraData* next;
-    uint32_t pad10;
-    uint32_t pad14;
 };
 
 class ExtraActivateRef : public BSExtraData

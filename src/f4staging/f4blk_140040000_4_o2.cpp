@@ -690,16 +690,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint32_t uiType;        // 10
-};
-
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
 enum EXTRA_DATA_TYPE
 {
@@ -994,14 +984,6 @@ class BSTFactoryManager : public S<BSTFactoryManager<K, C, N, S> >
 public:
     uint64_t uiUnknown00;   // meaning unknown
     BSTStaticHashMapBase<K, const C*, N> creators;
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint64_t uiUnknown10;   // meaning unknown
 };
 
 class ExtraInitActions : public BSExtraData

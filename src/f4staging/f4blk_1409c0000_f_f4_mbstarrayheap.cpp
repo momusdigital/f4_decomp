@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -130,19 +131,6 @@ public:
 class TESObjectREFR;
 class ExtraDataList;
 struct QueueData;
-
-// src: PDB 1.10.155 (class, the virtual slots and the members; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData&) const;
-    virtual bool CompareForUI(const BSExtraData*) const;
-
-    BSExtraData* pNext;        // 8
-    unsigned short usFlags;    // 10
-    unsigned char cEtype;      // 12
-};
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundObject : public TESForm

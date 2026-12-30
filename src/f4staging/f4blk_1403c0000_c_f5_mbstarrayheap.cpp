@@ -251,7 +251,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base, member; the size, 0x18)
 // src: PDB 1.10.155 (member, GetBit and SetBit and their parameters)
 template <class T, class TOwner>
 class NiTFlags

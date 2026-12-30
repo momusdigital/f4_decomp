@@ -1,7 +1,6 @@
 // src/f4staging/f4blk_140d80000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
-#include "ActorValueOwner.h"
 #include <intrin.h>
 #include "BSTArray.h"
 
@@ -9,6 +8,7 @@
 namespace f4m_140d83c20 {
 class AIProcess;
 class Actor;
+class ActorValueInfo;
 class BGSLocation;
 class BGSScene;
 class BGSObjectInstance;
@@ -248,6 +248,13 @@ extern bool FUN_140d75700(Actor *self, int aeType, Actor *apCriminal, TESObjectR
 extern void FUN_140d7e5f0(Actor *self, int aeType, Actor *apCriminal, TESObjectREFR *apTarget, int eSubType);
 extern void FUN_140da2d50(Actor *self, int aiNum);
 extern void FUN_140da35a0(Actor *self, bool abClearOtherActors);
+
+
+class ActorValueOwner {
+public:
+  virtual float GetActorValueSlot0(const ActorValueInfo &arInfo) const;
+  virtual float GetActorValue(const ActorValueInfo &arInfo) const;
+};
 
 
 class TESFaction {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141290000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -348,15 +349,6 @@ struct REFR_LOCK
 {
     LOCK_LEVEL GetLockLevel(TESObjectREFR* apRef) const;
     bool IsBroken() const;
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint16_t flags;
-    uint8_t type;
 };
 
 class ExtraLock : public BSExtraData

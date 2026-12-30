@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b20000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -19,11 +20,6 @@ template <class T>
 struct BSAutoReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
-};
-
-class BSExtraData {
-public:
-    bool Compare(const BSExtraData* other) const;
 };
 
 class BaseExtraList {

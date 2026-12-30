@@ -909,7 +909,6 @@ public:
     unsigned int uiFilter;
 };
 
-// src: PDB 1.10.155 (class NiAVObject: the transforms at their offsets)
 // the detection data an actor's knowledge points to (members as far as this function reads them)
 struct ActorKnowledgeData
 {

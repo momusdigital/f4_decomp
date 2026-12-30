@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402c0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -139,16 +140,6 @@ public:
 private:
     BSScopedHandleRef(const BSScopedHandleRef&);
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
-};
-
-// src: RTTI (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint64_t unk10;             // 10
 };
 
 // src: RTTI (ExtraSayToTopicInfo)

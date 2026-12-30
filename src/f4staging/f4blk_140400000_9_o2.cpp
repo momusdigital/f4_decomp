@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -129,7 +130,6 @@ enum SEX
     SEX_FEMALE = 1
 };
 
-class BSExtraData;
 class ExtraDataList;
 
 // src: PC_PDB_2019 (BSSoundHandle, reduced)
@@ -712,13 +712,6 @@ extern "C" bool FUN_1404099d0(void* self, uint32_t index)
 
 // @f4 0x140409a20
 namespace f4m_140409a20 {
-// src: RTTI
-class BSExtraData
-{
-public:
-    uint8_t unk00[0x18];
-};
-
 class ExtraDataList;
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* list);
@@ -786,7 +779,6 @@ uint32_t FUN_140409ab0(uint64_t arg1)
 
 // @f4 0x140409ae0
 namespace f4m_140409ae0 {
-class BSExtraData;
 class ExtraDataList;
 class DismemberedLimbData;
 

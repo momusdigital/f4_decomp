@@ -125,7 +125,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class NiAVObject: the parent and the world transform at their offsets, the size, 0x120)
 class NiNode : public NiAVObject
 {
 public:

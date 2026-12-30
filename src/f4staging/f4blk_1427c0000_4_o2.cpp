@@ -53,23 +53,33 @@ void FUN_1427c43c0(StateSource* pSource, StateTarget* pTarget)
 
 // @f4 0x1427c4470
 namespace f4m_1427c4470 {
-// FUN_1427c4470: starts a recursive walk of a scene object's tree (FUN_1427c9c20) with a fresh visitor, and returns
-// the walk's answer. The visitor is a private stand-in: it holds no state (its work is inlined in the walk).
+// src: PC_PDB_2019 static void BSShaderData::ApplyMaterials(NiAVObject*) (bsshaderdata.cpp:2609)
+// Loads and applies the material of every geometry under a scene object. The visitor stands in for the original
+// lambda: it holds no state (its work is inlined in the walk).
 
 struct WalkVisitor
 {
 };
 
-int FUN_1427c9c20(void* object, const WalkVisitor& visitor);   // the recursive walk
+namespace BSVisit {
+int TraverseScenegraphGeometries(void* object, const WalkVisitor& visitor);
+}
 
-int FUN_1427c4470(void* object)
+struct BSShaderData
 {
-    return FUN_1427c9c20(object, WalkVisitor());
+    static int ApplyMaterials(void* object);
+};
+
+int BSShaderData::ApplyMaterials(void* object)
+{
+    return BSVisit::TraverseScenegraphGeometries(object, WalkVisitor());
 }
 }   // namespace f4m_1427c4470
 
 // @f4 0x1427c4490
 namespace f4m_1427c4490 {
+// src: PC_PDB_2019 static void BSShaderData::LoadAndApplyMaterialData(BSGeometry*) (bsshaderdata.cpp:2454)
+// Loads the material named by the geometry's shader property and applies it to the geometry.
 extern "C" int FUN_141b42170(void* self);
 extern "C" int FUN_1427bd630(void* self);
 extern "C" void* FUN_141b41fe0(void* self);
@@ -87,7 +97,11 @@ struct Vtbl_1427c4490 {
     int (*fn1b0)(void*);
 };
 
-extern "C" void FUN_1427c4490(Cls_1427c4490* self)
+struct BSShaderData {
+    static void LoadAndApplyMaterialData(Cls_1427c4490* self);
+};
+
+void BSShaderData::LoadAndApplyMaterialData(Cls_1427c4490* self)
 {
     if (self == nullptr) {
         return;

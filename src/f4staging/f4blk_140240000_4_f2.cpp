@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140240000_4_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <cmath>
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -50,10 +51,6 @@ namespace f4m_140244aa0 {
 class ActorValueInfo;
 class BGSKeyword;
 class TBO_InstanceData;
-class BSExtraData {
-public:
-    virtual ~BSExtraData() throw();
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

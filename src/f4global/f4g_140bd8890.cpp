@@ -43,8 +43,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 template <class T> class BSScrapArray;
 
-// src: PDB 1.10.155 (base class of NiAVObject; the size, 0x120)
-// src: PDB 1.10.155 (class NiAVObject: the base and the size, 0x120)
 // src: PDB 1.10.155 (class BSIntrusiveRefCounted: the count member, IncRef and DecRef with their bodies)
 struct BSIntrusiveRefCounted
 {

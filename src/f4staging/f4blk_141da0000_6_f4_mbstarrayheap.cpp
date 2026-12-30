@@ -167,7 +167,6 @@ public:
     unsigned char unknown050[0x10];
 };
 
-// src: PDB 1.10.155 (the size, 0x18, a gap named by its offset)
 // src: PDB 1.10.155 (base, the destructor, the constructors, the members used, at their offsets, static members, the size, 0x80, gaps named by their offset)
 class BSClothExtraData : public NiExtraData
 {

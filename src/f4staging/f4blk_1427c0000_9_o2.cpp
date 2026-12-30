@@ -149,22 +149,28 @@ void* FUN_1427c9780(void* apArg1, void* apArg2)
 
 // @f4 0x1427c97c0
 namespace f4m_1427c97c0 {
-void FUN_1427c4490(void*, void*);
+// src: PC_PDB_2019 operator() of the lambda in BSShaderData::ApplyMaterials (bsshaderdata.cpp:2610)
+struct BSShaderData {
+    static void LoadAndApplyMaterialData(void*, void*);
+};
 
 int FUN_1427c97c0(void* apArg1, void* apArg2)
 {
-    FUN_1427c4490(apArg2, apArg2);
+    BSShaderData::LoadAndApplyMaterialData(apArg2, apArg2);
     return 0;
 }
 }   // namespace f4m_1427c97c0
 
 // @f4 0x1427c97e0
 namespace f4m_1427c97e0 {
-void FUN_1427c4490();
+// src: PC_PDB_2019 cdecl helper of the lambda in BSShaderData::ApplyMaterials (bsshaderdata.cpp:2613)
+struct BSShaderData {
+    static void LoadAndApplyMaterialData();
+};
 
 int FUN_1427c97e0()
 {
-    FUN_1427c4490();
+    BSShaderData::LoadAndApplyMaterialData();
     return 0;
 }
 }   // namespace f4m_1427c97e0
@@ -430,6 +436,9 @@ ByteWriter* FUN_1427c9be0(ByteWriter* writer, uint32_t value)
 
 // @f4 0x1427c9c20
 namespace f4m_1427c9c20 {
+// src: PC_PDB_2019 BSVisit::TraverseScenegraphGeometries<lambda>(NiAVObject*, const lambda&) (bsnodevisitation.h:165)
+// The instantiation for the lambda in BSShaderData::ApplyMaterials: loads and applies the material of each geometry
+// and visits each child of a node.
 struct Node_1427c9c20;
 struct Leaf_1427c9c20;
 
@@ -453,26 +462,30 @@ struct Node_1427c9c20 {
     uint16_t count;                 
 };
 
-int FUN_1427c4490(Leaf_1427c9c20* leaf);
+struct BSShaderData {
+    static int LoadAndApplyMaterialData(Leaf_1427c9c20* leaf);
+};
 
-int FUN_1427c9c20(Object_1427c9c20* object, void* visitor)
+namespace BSVisit {
+int TraverseScenegraphGeometries(Object_1427c9c20* object, void* visitor)
 {
     int result = 0;
     if (object) {
         if (Leaf_1427c9c20* leaf = object->unk40()) {
-            FUN_1427c4490(leaf);
+            BSShaderData::LoadAndApplyMaterialData(leaf);
         } else if (Node_1427c9c20* node = object->unk20()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
                 Object_1427c9c20* child = node->children[i];
-                result = FUN_1427c9c20(child, visitor);
+                result = TraverseScenegraphGeometries(child, visitor);
             }
         }
     }
     return result;
 }
+}   // namespace BSVisit
 }   // namespace f4m_1427c9c20
 
 // @f4 0x1427c9ce0

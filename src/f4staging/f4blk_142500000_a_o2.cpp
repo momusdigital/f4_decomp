@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142500000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -274,18 +275,6 @@ float MovementAgentPathFollowerStandard::GetCurrentNormalizedSpeedAtGoal() const
 
 // @f4 0x14250a940
 namespace f4m_14250a940 {
-// src: PDB 1.10.155
-struct BSPathingLocation
-{
-    NiPoint3 Location;              // 0x00
-    const void* pNavMesh;           // 0x10
-    const void* pNavMeshes;         // 0x18
-    void* spCell;                   // 0x20
-    unsigned __int16 usTriangle;    // 0x28
-    unsigned __int8 uiFlags;        // 0x2a
-    unsigned __int8 uiClientData;   // 0x2b
-};
-
 // src: PDB 1.10.155
 struct BSTSmartPointerIntrusiveRefCount
 {

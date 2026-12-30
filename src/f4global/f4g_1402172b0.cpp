@@ -7,6 +7,7 @@
 #define _CRT_NONSTDC_NO_DEPRECATE
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -262,17 +263,6 @@ public:
 struct BSIntrusiveRefCounted
 {
     unsigned int uiRefCount; // 0x00
-};
-
-// src: PDB 1.10.155 (class, base, members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 0x08
-    unsigned short usFlags; // 0x10
-    unsigned char cEtype;  // 0x12
 };
 
 // src: PDB 1.10.155 (members)

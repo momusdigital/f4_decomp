@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -77,17 +78,6 @@ public:
 
 class CellGrassData;
 class AddCellGrassTask;
-
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (members; the size, 0x38)
 class ExtraCellGrassData : public BSExtraData
@@ -279,17 +269,6 @@ public:
 };
 
 class CellGrassData;
-
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (members; the size, 0x38)
 class ExtraCellGrassData : public BSExtraData

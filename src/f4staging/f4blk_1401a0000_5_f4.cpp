@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
@@ -63,17 +64,6 @@ public:
     }
 
     BSReadWriteLock* pLock;     // 00
-};
-
-// src: PC_PDB_2019 (BSExtraData)
-// src: modding-community layout (the next entry of the list, then the type)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint64_t type;              // 10
 };
 
 // src: PC_PDB_2019 (ExtraInstanceData; extra data type 0xba)

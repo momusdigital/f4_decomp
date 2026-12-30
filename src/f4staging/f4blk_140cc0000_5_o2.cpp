@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140cc0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "Setting.h"
 
 // @f4 0x140cc5430
@@ -254,12 +255,6 @@ void FUN_140cc5600()
 // @f4 0x140cc5700
 namespace f4m_140cc5700 {
 class TESObjectREFR;
-
-class BSPathingLocation
-{
- public:
-    unsigned char data[48];
-};
 
 class BSPathingLockData;
 

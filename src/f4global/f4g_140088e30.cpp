@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x140088e30 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, the lock policy)
 #include "f4_common.h"
+#include "BSExtraData.h"
 // The shared header's own switch: it declares the array bases' constructors, which the game's code calls out of line.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
@@ -148,17 +149,6 @@ public:
 
 // hPlayer (src: PDB 1.10.155), the player's handle; a global the shared map does not name
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > DAT_145aa4390;
-
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (the default constructor, called out of line as the game does; the element type of the followers
 // array, its members; the size, 0x30)

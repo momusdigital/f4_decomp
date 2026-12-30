@@ -342,14 +342,6 @@ public:
     std::aligned_storage<0x30, 8>::type ControllerData;      // +0x010
 };
 
-class BSPathingLocation
-{
-public:
-    NiPoint3 Point;
-    unsigned int uiFlags;
-    unsigned long long uiTarget;
-};
-
 // src: PC_PDB_2019 BSPathingRequest  (bspathing/bspathingrequest.h)
 class BSPathingRequest
 {

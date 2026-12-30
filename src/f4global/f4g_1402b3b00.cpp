@@ -296,7 +296,6 @@ namespace BGSBodyPartDefs
     };
 }
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, virtual slots 40 to 43 (overload groups in descending slot order), static members, the size, 0x18, gaps named by their offset)
 // src: PDB 1.10.155 (class, bases, the member template, 0x18; template parameter names are ours)
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase

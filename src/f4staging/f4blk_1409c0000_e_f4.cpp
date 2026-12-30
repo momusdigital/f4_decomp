@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 
 // @f4 0x1409ce4e0
@@ -504,11 +505,6 @@ public:
     }
 
     BSReadWriteLock* m_lock;
-};
-
-class BSExtraData {
-public:
-    char pad00[0x18];
 };
 
 class ExtraAnimGraphPreload : public BSExtraData {

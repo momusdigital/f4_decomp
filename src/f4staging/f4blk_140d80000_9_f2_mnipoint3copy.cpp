@@ -13,7 +13,6 @@
 namespace f4m_140d89730 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiAVObject: only the world transform this function reads is known)
 // src: PC_PDB_2019 (TESRace: only the head-forward axis word this function reads is known)
 class TESRace
 {

@@ -926,8 +926,6 @@ public:
     unsigned int uiFilter;
 };
 
-// src: PDB 1.10.155 (class NiBound: the centre and the radius, the size, 0x10)
-// src: PDB 1.10.155 (class NiAVObject: the parent, the transforms and the world bound at their offsets)
 // src: PDB 1.10.155 (struct hknpCollisionResult and its body info: members at their offsets, the size, 0x60)
 struct hknpCollisionResult
 {

@@ -477,7 +477,6 @@ public:
     BSFixedString FireNodeName;
 };
 
-// src: PDB 1.10.155 (base, the destructor)
 // src: PDB 1.10.155 (class, members at their offsets, the size, 0x60, the nested ObjectData and SearchData; the ObjectArray member is at the start)
 class CombatRange
 {

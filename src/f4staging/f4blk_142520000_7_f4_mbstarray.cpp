@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
@@ -41,7 +42,6 @@ struct TriangleFilters : FilterStorage, BSTArrayBase {
         }
     }
 };
-class BSPathingLocation {public: float position[3]; const void* navMesh; const void* navMeshes; void* cell; unsigned short triangle; unsigned char flags, clientData;};
 class BSPathingRequest;
 struct RequestPtr { BSPathingRequest* request; void FUN_142529720(TriangleFilters&) const; };
 class BSPathingSolution;

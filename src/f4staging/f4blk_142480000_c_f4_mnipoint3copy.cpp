@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <float.h>
@@ -23,13 +24,6 @@ public:
 
 class BSNavmesh;
 struct BSNavmeshTriangle;
-
-// src: PC_PDB_2019 (BSPathingLocation, 48 bytes: its point first)
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;   // 0x00
-};
 
 // src: PC_PDB_2019 (BSFastNavmeshTriHandle, 16 bytes)
 struct BSFastNavmeshTriHandle

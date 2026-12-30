@@ -2,6 +2,7 @@
 // count to it, or allocates a new record with the count (at least one) and appends it.
 
 #include "f4_common.h"
+#include "BSExtraData.h"
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <new>
@@ -18,19 +19,6 @@ void operator delete(void* apMemory)
 {
     MemoryManager::Instance().Deallocate(apMemory, false);
 }
-
-// src: PDB 1.10.155 (class and members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arOther) const;
-    virtual bool CompareForUI(const BSExtraData* apOther) const;
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 namespace Workshop
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -396,16 +397,6 @@ struct BSAutoLockReadLockPolicy
 {
     static void Lock(T& aLock) { aLock.LockForRead(); }
     static void Unlock(T& aLock) { aLock.UnlockRead(); }
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (members, GetExtraData and its parameter); a private stand-in until include/ has it

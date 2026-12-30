@@ -25208,7 +25208,7 @@
 },
 {
 "address":"0x1427be6f0",
-"symbol":"?FUN_1427be6f0@MaterialDescription@f4m_1427be6f0@@QEAAXPEAUBSLightingShaderPropertyM@2@@Z",
+"symbol":"?SetupDataLightingShader@MaterialDescription@f4m_1427be6f0@@QEAAXPEAUBSLightingShaderPropertyM@2@@Z",
 "size":1318
 }
 ],
@@ -25292,7 +25292,7 @@
 },
 {
 "address":"0x1427be690",
-"symbol":"?FUN_1427be690@f4m_1427be690@@YAI_K0@Z",
+"symbol":"?SetupTexturesLightingShader@f4m_1427be690@@YAI_K0@Z",
 "size":90
 },
 {
@@ -25641,12 +25641,12 @@
 },
 {
 "address":"0x1427c4470",
-"symbol":"?FUN_1427c4470@f4m_1427c4470@@YAHPEAX@Z",
+"symbol":"?ApplyMaterials@BSShaderData@f4m_1427c4470@@SAHPEAX@Z",
 "size":25
 },
 {
 "address":"0x1427c4490",
-"symbol":"FUN_1427c4490",
+"symbol":"?LoadAndApplyMaterialData@BSShaderData@f4m_1427c4490@@SAXPEAUCls_1427c4490@2@@Z",
 "size":180
 },
 {
@@ -25758,7 +25758,6 @@
 "?FUN_141b41ed0@f4m_1427c4800@@YAXPEAVBSFixedString@@PEBV2@@Z":"0x141b41ed0",
 "?FUN_1427bd450@f4m_1427c4800@@YAXPEAUMaterialTextureSet@1@PEBU21@@Z":"0x1427bd450",
 "?FUN_1427c4da0@f4m_1427c4e00@@YAMPEBD@Z":"0x1427c4da0",
-"?FUN_1427c9c20@f4m_1427c4470@@YAHPEAXAEBUWalkVisitor@1@@Z":"0x1427c9c20",
 "?FUN_14296ed90@f4m_1427c4fc0@@YAPEAUJsonValue@1@PEAU21@MMH@Z":"0x14296ed90",
 "?FUN_14296f030@f4m_1427c4fc0@@YAPEAUJsonValue@1@PEAU21@HHH@Z":"0x14296f030",
 "?FUN_14296f0e0@f4m_1427c4fc0@@YAPEAUJsonValue@1@PEAU21@PEBD1@Z":"0x14296f0e0",
@@ -25779,6 +25778,7 @@
 "?SetupEffectShaderProperty@BSShaderData@f4m_1427c4550@@QEAAXPEAVBSEffectShaderProperty@2@@Z":"0x1427bec20",
 "?SetupShaderFlags@BSShaderData@f4m_1427c4550@@QEAAXPEAVBSShaderProperty@2@PEAVNiAVObject@2@_N2@Z":"0x1427be080",
 "?SetupTexturesLightingShader@BSShaderData@f4m_1427c4550@@QEAAXPEAVBSLightingShaderProperty@2@@Z":"0x1427be690",
+"?TraverseScenegraphGeometries@BSVisit@f4m_1427c4470@@YAHPEAXAEBUWalkVisitor@2@@Z":"0x1427c9c20",
 "FUN_1403901f0":"0x1403901f0",
 "FUN_141b41fe0":"0x141b41fe0",
 "FUN_141b42170":"0x141b42170",
@@ -26472,7 +26472,7 @@
 },
 {
 "address":"0x1427c9c20",
-"symbol":"?FUN_1427c9c20@f4m_1427c9c20@@YAHPEAVObject_1427c9c20@1@PEAX@Z",
+"symbol":"?TraverseScenegraphGeometries@BSVisit@f4m_1427c9c20@@YAHPEAVObject_1427c9c20@2@PEAX@Z",
 "size":186
 },
 {
@@ -26516,12 +26516,12 @@
 "?FUN_141b41fc0@f4m_1427c9dd0@@YAPEAUMaterialPath@1@PEAU21@0@Z":"0x141b41fc0",
 "?FUN_141b41fe0@PathString@f4m_1427c9700@@QEBAPEBDXZ":"0x141b41fe0",
 "?FUN_141b42170@PathString@f4m_1427c9700@@QEBAIXZ":"0x141b42170",
-"?FUN_1427c4490@f4m_1427c97c0@@YAXPEAX0@Z":"0x1427c4490",
-"?FUN_1427c4490@f4m_1427c97e0@@YAXXZ":"0x1427c4490",
-"?FUN_1427c4490@f4m_1427c9c20@@YAHPEAULeaf_1427c9c20@1@@Z":"0x1427c4490",
 "?FUN_1427c9700@f4m_1427c9780@@YAXHPEAX0@Z":"0x1427c9700",
 "?FUN_142825a00@f4m_1427c9d80@@YAXPEAUConstructedObject@1@@Z":"0x142825a00",
 "?FUN_142825b50@f4m_1427c9f70@@YAXPEAXH@Z":"0x142825b50",
+"?LoadAndApplyMaterialData@BSShaderData@f4m_1427c97c0@@SAXPEAX0@Z":"0x1427c4490",
+"?LoadAndApplyMaterialData@BSShaderData@f4m_1427c97e0@@SAXXZ":"0x1427c4490",
+"?LoadAndApplyMaterialData@BSShaderData@f4m_1427c9c20@@SAHPEAULeaf_1427c9c20@2@@Z":"0x1427c4490",
 "?QLength@BSFixedString@@QEBAIXZ":"0x141b42170",
 "?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0",
 "?asCString@Value@Json@f4m_1427c9620@@QEBAPEBDXZ":"0x141490280",
@@ -74175,7 +74175,7 @@
 },
 {
 "address":"0x1428e0c40",
-"symbol":"?FUN_1428e0c40@f4m_1428e0c40@@YAXPEAX0@Z",
+"symbol":"?ApplyMaterials@BSShaderResourceManager@f4m_1428e0c40@@QEAAXPEAX@Z",
 "size":8
 },
 {
@@ -74268,6 +74268,7 @@
 "??1Temp_FUN_141b93a00@f4m_1428e0f70@@QEAA@XZ":"0x141b93a00",
 "??_C@_0BC@DPFMJBML@Directory?5Monitor?$AA@":"0x1430a0678",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?ApplyMaterials@BSShaderData@f4m_1428e0c40@@SAXPEAX@Z":"0x1427c4470",
 "?DAT_1430a0668@f4m_1428e0370@@3PAEA":"0x1430a0668",
 "?DAT_1430a0668@f4m_1428e0430@@3QBEB":"0x1430a0668",
 "?DAT_1438cc980@f4m_1428e0430@@3PAEA":"0x1438cc980",
@@ -74318,7 +74319,6 @@
 "?FUN_141d28150@f4m_1428e0b70@@YAPEAXPEAULeaf_1428e0b70@1@PEAX@Z":"0x141d28150",
 "?FUN_141d35ac0@f4m_1428e0f70@@YAXPEAXE@Z":"0x141d35ac0",
 "?FUN_141d363a0@f4m_1428e0f70@@YA_NPEAXPEAUResource_1428e0f70@1@@Z":"0x141d363a0",
-"?FUN_1427c4470@f4m_1428e0c40@@YAXPEAX@Z":"0x1427c4470",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",
 "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA":"0x1438cce00",

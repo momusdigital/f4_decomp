@@ -4,6 +4,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
@@ -166,15 +167,6 @@ public:
         LoadFormID(uiFormID);
         arpForm = dynamic_cast<T*>(TESForm::GetFormByNumericID(uiFormID));
     }
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint64_t uiUnk10;       // 10
 };
 
 typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;

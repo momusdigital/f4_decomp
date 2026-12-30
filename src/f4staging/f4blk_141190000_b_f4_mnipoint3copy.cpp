@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -188,15 +189,6 @@ public:
 };
 
 class BSPathingLOSMap;
-
-// src: PC_PDB_2019 (BSPathingLocation)
-// src: reasoned layout (the point first; the rest is not used here)
-struct BSPathingLocation
-{
-    NiPoint3 Location;          // 00
-    uint32_t unkc;              // 0c
-    uint8_t unk10[0x20];    // 10
-};
 
 // src: PC_PDB_2019 (BSPathingLOSGridMap)
 // src: reasoned layout (its center at 40, its radius at 70)

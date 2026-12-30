@@ -180,7 +180,6 @@ public:
     NiExtraData* GetExtraData(const BSFixedString& kName) const;
 };
 
-// src: PDB 1.10.155 (base)
 // src: PDB 1.10.155 (base, member, GetValue)
 class NiStringExtraData : public NiExtraData
 {

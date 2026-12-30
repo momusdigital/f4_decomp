@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -332,13 +333,6 @@ public:
     uint8_t eLimb;          // 0x24
     char pad25[3];
     bool bAttached;         // 0x28
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    char pad08[0x10];
 };
 
 class ExtraDismemberedLimbs : public BSExtraData

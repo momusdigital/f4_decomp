@@ -28,7 +28,6 @@ inline void NiMatrix3::MultiplyTranspose(const NiPoint3& kPt, NiPoint3& kResult)
     kResult.z = fRZ;
 }
 
-// src: PC_PDB_2019 NiBound, NiObjectNET, NiAVObject and NiNode (partial layouts).
 template <class T>
 class NiTArray
 {
@@ -41,6 +40,7 @@ public:
     unsigned short m_usGrowBy;
 };
 
+// src: PC_PDB_2019 (NiNode, partial layout)
 class NiNode : public NiAVObject
 {
 public:

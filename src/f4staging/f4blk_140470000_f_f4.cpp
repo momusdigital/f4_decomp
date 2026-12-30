@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140470000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -140,10 +141,6 @@ class BGSKeyword;
 class Actor;
 class PlayerCharacter;
 class TBO_InstanceData;
-class BSExtraData {
-public:
-  char header[0x18];
-};
 class ExtraOwnership : public BSExtraData {
 public:
   TESForm *owner;

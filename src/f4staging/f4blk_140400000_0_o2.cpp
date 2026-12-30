@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <stdint.h>
 #include "BSTArray.h"
 
@@ -236,14 +237,6 @@ uint64_t FUN_1404007a0(uint64_t arg1, uint64_t arg2, float arg3)
 
 // @f4 0x1404009d0
 namespace f4m_1404009d0 {
-class BSExtraData
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 class BSReadWriteLock
 {
 public:

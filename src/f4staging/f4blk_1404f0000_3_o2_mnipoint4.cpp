@@ -89,7 +89,6 @@ static inline NiMatrix3 multiply(const NiMatrix3 &lhs, const NiMatrix3 &rhs) {
 class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
-// Only the pointer-sized controller handle is needed before the local transform.
 // These four calls share the primary reference vtable. The point getters return
 // their results in caller storage, and the scene getter returns a pointer.
 class ReferenceScene {

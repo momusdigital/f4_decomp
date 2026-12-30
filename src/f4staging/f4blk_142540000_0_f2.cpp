@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142540000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <math.h>
 #include <intrin.h>
@@ -303,15 +304,6 @@ public:
   T *ptr;
   T *operator->() const { return ptr; }
   operator bool() const { return ptr != 0; }
-};
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
-  const void *pNavMesh;
-  const void *pNavMeshes;
-  BSTSmartPointer<class BSPathingCell> spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
 };
 class BSPathingGoal {
 public:

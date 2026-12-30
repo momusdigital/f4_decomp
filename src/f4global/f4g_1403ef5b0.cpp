@@ -1,4 +1,5 @@
 #include "TESForm.h"
+#include "BSExtraData.h"
 
 class TESBoundObject : public TESForm {};
 class TESObjectREFR;
@@ -32,10 +33,6 @@ struct ReadGuard {
     if (lock)
       lock->UnlockRead();
   }
-};
-class BSExtraData {
-public:
-  char header[0x18];
 };
 class ExtraReferenceHandles : public BSExtraData {
 public:

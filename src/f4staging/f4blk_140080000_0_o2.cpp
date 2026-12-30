@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <string.h>
 #include <stdint.h>
 
@@ -126,12 +127,6 @@ void FUN_140080480(uint64_t argument1,int64_t argument2,char argument3)
 
 // @f4 0x1400804c0
 namespace f4m_1400804c0 {
-// A piece of extra data attached to an object.
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-};
-
 
 
 

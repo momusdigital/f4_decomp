@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -72,13 +73,6 @@ class TESBoundObject : public TESForm {
 class TESMagicTargetForm {
 public:
     virtual ~TESMagicTargetForm();
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;   // 0x8
-    unsigned char ucType;   // 0x10
 };
 
 class BaseExtraList {

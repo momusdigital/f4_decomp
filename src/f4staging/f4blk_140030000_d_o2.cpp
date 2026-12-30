@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
@@ -337,12 +338,6 @@ public:
     unsigned char formType;                 // 0x1a
 };
 
-class BSExtraData
-{
-public:
-    char unk00[0x18];
-};
-
 class BGSObjectInstanceExtra : public BSExtraData
 {
 public:
@@ -528,14 +523,6 @@ void FUN_14003d9b0(ActorImport* importer, ImportStream* stream)
 
 // @f4 0x14003da00
 namespace f4m_14003da00 {
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
-
 class BGSSaveLoadBuffer {
 public:
     unsigned char* uiUnknown00; // meaning unknown

@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -31,7 +32,6 @@ class TESLeveledList;
 class TESGlobal;
 class TESObjectREFR;
 class TBO_InstanceData;
-class BSExtraData;
 struct FORM;
 struct FORM_GROUP;
 struct INSTANCE_FILTER;
@@ -351,17 +351,6 @@ public:
 };
 class TESLevItem : public TESBoundObject, public TESLeveledList
 {
-};
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arExtra) const;
-    virtual bool CompareForUI(const BSExtraData* apExtra) const;
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-    uint8_t unknown013[0x5];
 };
 class ExtraOutfitItem : public BSExtraData
 {

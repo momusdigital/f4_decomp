@@ -525,7 +525,6 @@ namespace BSSkin
 extern BSFixedString DAT_1465422c0;  // CustomizationRemapNewBonesExtraDataKey (src: PDB 1.10.155; no map name)
 
 // src: PDB 1.10.155 (base, members)
-// src: PDB 1.10.155 (base, members)
 class NiBinaryExtraData : public NiExtraData
 {
 public:

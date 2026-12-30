@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
@@ -145,16 +146,6 @@ public:
 
     char cComponents[0x130];   // 0x068: TESFullName .. BGSInstanceNamingRulesForm
     InstanceData WeaponData;   // 0x198
-};
-
-// src: PC_PDB_2019 (BSExtraData: vftable, next, type)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;        // 0x08
-    unsigned char cType;       // 0x10
 };
 
 // src: PC_PDB_2019 (ExtraDroppedItemList: the handles of the items dropped from the reference)

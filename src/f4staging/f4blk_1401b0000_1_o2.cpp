@@ -851,7 +851,6 @@ class NiNode;
 void FUN_141b41e60(BSFixedString* string);
 
 // src: PDB 1.10.155
-// src: PDB 1.10.155
 template <class T>
 class NiPointer {
 public:

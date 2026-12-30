@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d90000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -143,17 +144,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
 	uint32_t QSize() const { return size; }
 	T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
-
-// src: PC_PDB_2019 (class BSExtraData, 0x18 bytes)
-class BSExtraData
-{
-public:
-	virtual ~BSExtraData();
-
-	BSExtraData* pNext;
-	uint16_t usFlags;
-	uint8_t ucType;
 };
 
 // src: PC_PDB_2019 (class ExtraFollower: the actors following this reference)

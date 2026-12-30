@@ -1,5 +1,5 @@
 #include "BSTArray.h"
-#include "ActorValueOwner.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -21,7 +21,6 @@ public:
   NiPoint3 m_Translate;
   float m_fScale;
 };
-class BSExtraData {};
 class BSReadWriteLock {
 public:
   void LockForRead() throw();
@@ -79,6 +78,11 @@ class IKeywordFormBase {
 public:
   virtual ~IKeywordFormBase();
   virtual bool HasKeyword(const BGSKeyword *, const void *) const;
+};
+class ActorValueOwner {
+public:
+  virtual ~ActorValueOwner();
+  virtual float GetActorValue(const ActorValueInfo &) const;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

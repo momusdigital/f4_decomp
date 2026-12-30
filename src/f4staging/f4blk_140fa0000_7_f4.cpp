@@ -13,7 +13,6 @@ class Actor;
 class Explosion;
 class bhkNPCollisionObject;
 
-// src: PC_PDB_2019 (virtual names)
 // src: modding community (form header and non-player actor form type)
 enum class FormType : uint8_t {
     Actor = 0x41
