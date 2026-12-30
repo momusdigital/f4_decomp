@@ -17,4 +17,12 @@ public:
     // names): the low 10 bits of the count are handle references.
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long*>(&m_uiRefCount)); }
     void DecRefCount() { if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&m_uiRefCount)) & 0x3ff) == 0) DeleteThis(); }
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QRefCount() const;
+    bool IsHandleValid() const;
+    unsigned int QHandleEntryIndex() const;
+    void ClearHandleEntryIndex();
+    void SetHandleEntryIndex(unsigned int);
 };

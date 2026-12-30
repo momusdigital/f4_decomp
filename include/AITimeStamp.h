@@ -5,8 +5,19 @@
 #include "f4_common.h"
 
 // game/ai/aitimer.h:68  (size 0x4)
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
 class AITimeStamp
 {
 public:
     float fTimeStamp;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsSet() const;
+    float ElapsedTime() const;
+    float RemainingTime() const;
+    float SetRemainingTime(float);
+    void SaveGame(BGSSaveGameBuffer *) const;
+    void LoadGame(BGSLoadGameBuffer *);
 };

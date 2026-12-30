@@ -23,4 +23,8 @@ public:
     virtual void RestoreActorValue(ActorValueInfo const & arInfo, float afAmount);   // slot 8 (+0x40)
     virtual void SetActorValue(ActorValueInfo const & arInfo, float afValue);   // slot 9 (+0x48)
     virtual bool GetIsPlayerOwner() const;   // slot 10 (+0x50)
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetClampedActorValue(const ActorValueInfo &) const;
 };

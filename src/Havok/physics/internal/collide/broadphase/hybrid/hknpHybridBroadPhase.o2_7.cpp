@@ -1,0 +1,517 @@
+// Functions of Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include <windows.h>
+#include "hkPlanarPrelude.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "hkAabb16.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQuery.h"
+
+// @f4 0x14178e6c0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:434
+namespace ns_hknpHybridBroadPhase_updateVolatileTree {
+class hknpBody;
+extern uint32_t hkMonitorStream_m_instance;
+extern const char str_Et;
+
+void hknpHybridBroadPhaseUtils_update(uint32_t arg1, void* item, void* arg2, uint32_t arg3, bool arg4, uint32_t arg5);
+
+struct TraceEntry {
+    const void* name;
+    uint32_t tsc;
+    uint32_t unk0c;
+};
+
+struct TraceState {
+    uint64_t unk00;
+    TraceEntry* current;
+    uint64_t unk10;
+    TraceEntry* end;
+};
+
+static inline void PushTrace(TraceState* state, const void* name)
+{
+    TraceEntry* entry = state->current;
+    if (entry >= state->end)
+        return;
+    entry->name = name;
+    uint64_t tsc = __rdtsc();
+    entry->tsc = (uint32_t)tsc;
+    state->current = entry + 1;
+}
+
+struct Item {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint32_t unk20;
+    uint32_t field24;
+};
+
+struct hknpHybridBroadPhase {
+    uint64_t unk00;
+    uint64_t m_broadPhaseConfig;
+    Item* items[1];
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t m_isTreeVolatile;
+    uint8_t state[1];
+    void updateVolatileTree(hknpBody* bodies, int index);
+};
+
+void hknpHybridBroadPhase::updateVolatileTree(hknpBody* bodies, int treeIndex)
+{
+    PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), "TtUpdateVolatileTree");
+
+    Item* item = items[treeIndex];
+    hknpHybridBroadPhaseUtils_update(0, item, bodies, 0, false, item->field24);
+    state[treeIndex] = 0;
+
+    PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), &str_Et);
+}
+}   // namespace ns_hknpHybridBroadPhase_updateVolatileTree
+
+// @f4 0x14178e780  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:443
+namespace ns_hknpHybridBroadPhase_updateNonVolatileTree {
+class hknpBody;
+class hknpHybridBroadPhase;
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    Object2* m8; // +0x8
+    uint8_t pad10[0x8];
+    void* m18; // +0x18
+};
+
+struct Object2
+{
+    const char* m0; // +0x0
+    int m8; // +0x8
+    uint8_t padc[0x4];
+    unsigned char m10; // +0x10
+};
+
+struct Object3
+{
+    uint8_t pad0[0x24];
+    int m24; // +0x24
+};
+
+
+extern int hkMonitorStream_m_instance;
+void* hknpHybridBroadPhaseUtils_update(int, Object3*, void*, int, unsigned char, int);
+extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
+
+void hknpHybridBroadPhase_updateNonVolatileTree(hknpHybridBroadPhase* apArg1, hknpBody* bodies, int treeIndex, bool updateAll)
+{
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
+    {
+        Object2* value2 = result->m8;
+        result->m8->m0 = "TtUpdateNonVolatileTree";
+        value2->m8 = (int)__rdtsc();
+        result->m8 = (Object2*)&value2->m10;
+    }
+    Object3* sub = (Object3*)(((void**)apArg1)[(__int64)treeIndex + 2]);
+    hknpHybridBroadPhaseUtils_update(0, sub, bodies, 0, (updateAll == 0), sub->m24);
+    ((unsigned char*)apArg1)[(__int64)treeIndex + 88] = 0;
+    Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
+    if (result3->m8 < result3->m18)
+    {
+        Object2* value6 = result3->m8;
+        result3->m8->m0 = "Et";
+        value6->m8 = (int)__rdtsc();
+        result3->m8 = (Object2*)&value6->m10;
+    }
+}
+}   // namespace ns_hknpHybridBroadPhase_updateNonVolatileTree
+
+// @f4 0x14178e8a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+
+class hkcdVertex : public hkVector4f {};
+
+struct hkRelArrayVertices {
+    uint16_t m_size;
+    uint16_t m_offset;
+
+    __forceinline const hkcdVertex* begin() const
+    {
+        return reinterpret_cast<const hkcdVertex*>(reinterpret_cast<const uint8_t*>(this) + m_offset);
+    }
+};
+
+class __declspec(align(16)) hknpShape : public hkReferencedObject {
+public:
+    uint16_t m_flags;
+    uint8_t m_numShapeKeyBits;
+    uint8_t m_dispatchType;
+    float m_convexRadius;
+    uint64_t m_userData;
+    hkRefCountedProperties* m_properties;
+
+    __forceinline const class hknpConvexShape* asConvexShape() const
+    {
+        return (m_flags & 1) ? reinterpret_cast<const class hknpConvexShape*>(this) : 0;
+    }
+};
+
+class hknpConvexShape : public hknpShape {
+public:
+    __declspec(align(16)) hkRelArrayVertices m_vertices;
+};
+
+struct hknpBodyId {
+    uint32_t m_serialAndIndex;
+
+    static __forceinline hknpBodyId invalid()
+    {
+        hknpBodyId id;
+        id.m_serialAndIndex = 0x7fffffff;
+        return id;
+    }
+};
+
+
+class hknpBody {
+public:
+    hkTransformf m_transform;
+    uint32_t m_flags;
+    uint32_t m_collisionFilterInfo;
+    const hknpShape* m_shape;
+    hkAabb16 m_aabb;
+    hknpBodyId m_id;
+};
+
+
+struct hknpClosestPointsQuery : public hknpCollisionQuery {
+    hkPadSpu<const hknpShape*> m_shape;
+    hkPadSpu<float> m_maxDistance;
+    hkPadSpu<const hknpBody*> m_body;
+};
+
+struct hknpShapeQueryInfo {
+    hkPadSpu<const hknpBody*> m_body;
+    hkPadSpu<const hknpShape*> m_rootShape;
+    hkPadSpu<const hknpShape*> m_parentShape;
+    hknpShapeKeyPath m_shapeKeyPath;
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;
+    hkPadSpu<const void*> m_shapeKeyMask;
+    hkPadSpu<float> m_shapeConvexRadius;
+    hkPadSpu<uint32_t> m_shapeIsScaled;
+    hkPadSpu<uint32_t> m_shapeScaleMode;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
+};
+
+struct hknpCollisionResult {
+    struct BodyInfo {
+        hknpBodyId m_bodyId;
+        uint16_t m_shapeMaterialId;
+        hkPadSpu<uint32_t> m_shapeKey;
+        hkPadSpu<uint32_t> m_shapeCollisionFilterInfo;
+        hkPadSpu<uint64_t> m_shapeUserData;
+
+        __forceinline BodyInfo()
+        {
+            m_bodyId.m_serialAndIndex = 0x7fffffff;
+            m_shapeMaterialId = 0xffff;
+            m_shapeKey = 0xffffffff;
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+    };
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    hkPadSpu<float> m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    uint64_t m_queryType;
+
+    __forceinline hknpCollisionResult()
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_queryType = 4;
+    }
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject {
+public:
+    virtual void reset();
+    virtual void addHit(const hknpCollisionResult& hit);
+    int32_t m_hints;
+    hkSimdFloat32 m_earlyOutThreshold;
+};
+
+namespace hkcdGsk {
+    enum GetClosestPointStatus { STATUS_OK = 0 };
+    struct GetClosestPointInput {
+        hkTransformf m_aTb;
+        hkPadSpu<uint32_t> m_handlePenetration;
+        hkSimdFloat32 m_coreCollisionTolerance;
+        hkPadSpu<float> m_terminationGrowthRate;
+
+        __forceinline GetClosestPointInput()
+        {
+            m_handlePenetration = 0;
+            m_coreCollisionTolerance = hkSimdFloat32::fromFloat(3.40282e+38f);
+            m_terminationGrowthRate = 1.4f;
+        }
+    };
+    struct Cache {
+        uint8_t m_vertexIds[4];
+        uint8_t m_dimAb;
+
+        __forceinline void initEmpty()
+        {
+            *reinterpret_cast<uint32_t*>(m_vertexIds) = 0;
+            m_dimAb = 0x41;
+        }
+    };
+    struct GetClosestPointOutput {
+        hkSimdFloat32 m_distance;
+        hkVector4f m_normalInA;
+        hkVector4f m_pointAinA;
+    };
+    GetClosestPointStatus __cdecl getClosestPoint(
+        const hkcdVertex* vertsA, int numVertsA,
+        const hkcdVertex* vertsB, int numVertsB,
+        const GetClosestPointInput& input, Cache* __restrict cache, GetClosestPointOutput& output);
+}
+
+class hkLifoAccess : public hkLifoAllocator {
+public:
+    __forceinline void* alloc128(int numBytes)
+    {
+        void* next = static_cast<char*>(m_cur) + numBytes;
+        if (numBytes <= m_slabSize && hkUlong(next) <= hkUlong(m_end)) {
+            void* ret = m_cur;
+            m_cur = next;
+            return ret;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+};
+
+static __forceinline const hkcdVertex* AllocScaledVerts(const hknpShapeQueryInfo& info, const hkcdVertex* verts, int numVerts)
+{
+    hkLifoAccess* lifo = static_cast<hkLifoAccess*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
+    hkcdVertex* scaled = static_cast<hkcdVertex*>(lifo->alloc128(numBytes));
+    for (int i = 0; i < numVerts; i++) {
+        const hkcdVertex& src = verts[i];
+        hkcdVertex& dst = scaled[i];
+        hkVector4f v;
+        v.setAddMul(info.m_shapeScaleOffset, info.m_shapeScale, src);
+        dst.setXYZ_W(v, src);
+    }
+    return scaled;
+}
+
+static __forceinline void FreeScaledVerts(const hkcdVertex* verts, int numVerts)
+{
+    int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
+    hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    lifo->fastBlockFree(const_cast<hkcdVertex*>(verts), numBytes);
+}
+
+extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
+extern "C" const float real_3fb33333;
+
+extern "C" const __m128 hkMath_hkSse_floatThree;
+extern "C" const __m128 hkMath_hkSse_floatHalf;
+
+static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
+                                    const hkVector4f& a2, const hkVector4f& b2, hkVector4f& dotsOut)
+{
+    hkVector4f c0; c0.setMul(a0, b0);
+    hkVector4f c1; c1.setMul(a1, b1);
+    hkVector4f c2; c2.setMul(a2, b2);
+    {
+        const __m128 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
+        const __m128 tmp2 = _mm_unpackhi_ps(c0.m_quad, c1.m_quad);
+        c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
+        c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
+        c2.m_quad = _mm_shuffle_ps(tmp2, c2.m_quad, _MM_SHUFFLE(3, 2, 1, 0));
+    }
+    hkVector4f s; s.setAdd(c0, c1);
+    dotsOut.setAdd(s, c2);
+}
+
+
+namespace anon {
+namespace hknpClosestPointFuncs {
+
+// src: PC_PDB_2019 0x14178e8a0
+void convexVsConvex(hknpCollisionQueryContext* queryContext,
+                    const hknpClosestPointsQuery& query,
+                    const hknpShapeQueryInfo& queryShapeInfo,
+                    const hknpShape* targetShape,
+                    const hknpQueryFilterData& targetShapeFilterData,
+                    const hknpShapeQueryInfo& targetShapeInfo,
+                    const hkTransformf& queryToTarget,
+                    bool queryAndTargetSwapped,
+                    hknpCollisionQueryCollector* collector)
+{
+    const hknpConvexShape* convexA = query.m_shape->asConvexShape();
+    const hknpConvexShape* convexB = targetShape->asConvexShape();
+    const hkcdVertex* vertsA = convexA->m_vertices.begin();
+    const hkcdVertex* vertsB = convexB->m_vertices.begin();
+    int numA = convexA->m_vertices.m_size;
+    int numB = convexB->m_vertices.m_size;
+
+    if (queryShapeInfo.m_shapeIsScaled) {
+        vertsA = AllocScaledVerts(queryShapeInfo, vertsA, numA);
+    }
+    if (targetShapeInfo.m_shapeIsScaled) {
+        vertsB = AllocScaledVerts(targetShapeInfo, vertsB, numB);
+    }
+
+    const float radiusB = targetShapeInfo.m_shapeConvexRadius;
+    const float radiusA = queryShapeInfo.m_shapeConvexRadius;
+    hkSimdFloat32 maxDistance = collector->m_earlyOutThreshold;
+    hkSimdFloat32 rB; rB.setFromFloat(radiusB);
+    hkSimdFloat32 rA; rA.setFromFloat(radiusA);
+    hkSimdFloat32 radiusSum; radiusSum.setAdd(rA, rB);
+
+    hkVector4f hitNormal; hitNormal.setZero();
+    hkVector4f hitPoint; hitPoint.setZero();
+    bool hit;
+
+    if (numA == 1 && numB == 3) {
+        hkVector4f p; p._setTransformedPos(queryToTarget, vertsA[0]);
+        hkVector4f lo; lo.setXYZ_W(g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_38_m128_f32_0);
+        hkVector4f hi; hi.setXYZ_W(g_vectorfConstants_3_m128_f32_0, g_vectorfConstants_33_m128_f32_0);
+        hkVector4f e0; e0.setSub(vertsB[1], vertsB[0]);
+        hkVector4f e1; e1.setSub(vertsB[2], vertsB[1]);
+        hkVector4f e2; e2.setSub(vertsB[0], vertsB[2]);
+        hkVector4f d0; d0.setSub(p, vertsB[0]);
+        hkVector4f d1; d1.setSub(p, vertsB[1]);
+        hkVector4f d2; d2.setSub(p, vertsB[2]);
+        hkVector4f n; n.setCross(e0, e1);
+        hkVector4f c0; c0.setCross(e0, d0);
+        hkVector4f c1; c1.setCross(e1, d1);
+        hkVector4f c2; c2.setCross(e2, d2);
+
+        hkVector4f dots;
+        Dot3_3vs3(c0, n, c1, n, c2, n, dots);
+
+        hkVector4f closest;
+        if (lo.less(dots).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
+            hkSimdFloat32 nn = n.dot<3>(n);
+            hkSimdFloat32 nd = n.dot<3>(d0);
+            hkSimdFloat32 t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(nd, nn);
+            closest.setSubMul(p, n, t);
+        } else {
+            hkVector4f lens; Dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
+            hkVector4f proj; Dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
+            hkVector4f t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(proj, lens);
+            t.setClamped(t, lo, hi);
+
+            hkVector4f q0; q0.setSubMul(d0, e0, t.getComponent<0>());
+            hkVector4f q1; q1.setSubMul(d1, e1, t.getComponent<1>());
+            hkVector4f q2; q2.setSubMul(d2, e2, t.getComponent<2>());
+
+            hkSimdFloat32 l1 = q1.dot<3>(q1);
+            hkSimdFloat32 l0 = q0.dot<3>(q0);
+            hkVector4f q01; q01.setSelect(l0.less(l1), q0, q1);
+            hkSimdFloat32 lb = q01.dot<3>(q01);
+            hkSimdFloat32 l2 = q2.dot<3>(q2);
+            q01.setSelect(lb.less(l2), q01, q2);
+            closest.m_quad = _mm_sub_ps((&p.m_quad)[0], q01.m_quad);
+        }
+
+        p.sub(closest);
+        hkSimdFloat32 lenSq = p.dot<3>(p);
+        hkSimdFloat32 invLen;
+        {
+            const __m128 equalsZero = _mm_cmple_ps(lenSq.m_real, _mm_setzero_ps());
+            hkSimdFloat32 selfNonZero = lenSq;
+            hkSimdReal_AdvancedInterface::avoidDivideByZeroInDebug<HK_ACC_23_BIT>(equalsZero, selfNonZero.m_real);
+            const __m128 e = _mm_rsqrt_ps(selfNonZero.m_real);
+            const __m128 he = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
+            const __m128 ree = _mm_mul_ps(_mm_mul_ps(selfNonZero.m_real, e), e);
+            invLen.m_real = _mm_andnot_ps(equalsZero, _mm_mul_ps(he, _mm_sub_ps(hkMath_hkSse_floatThree, ree)));
+        }
+        p.mul(invLen);
+        hkSimdFloat32 distance;
+        distance.m_real = _mm_sub_ps(_mm_mul_ps(invLen.m_real, lenSq.m_real), radiusSum.m_real);
+        if (distance.isLess(maxDistance)) {
+            hitPoint.setAddMul(closest, p, rB);
+            hitNormal = p;
+            maxDistance = distance;
+            hit = true;
+        } else {
+            hit = false;
+        }
+    } else {
+        hkcdGsk::GetClosestPointInput input;
+        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
+        input.m_handlePenetration = 1;
+        hkcdGsk::Cache cache;
+        cache.initEmpty();
+        input.m_aTb = queryToTarget;
+        hkcdGsk::GetClosestPointOutput output;
+        int status = hkcdGsk::getClosestPoint(vertsB, numB, vertsA, numA, input, &cache, output);
+        hkSimdFloat32 distance; distance.setSub(output.m_distance, radiusSum);
+        if (status <= 4 && distance.isLess(maxDistance)) {
+            hitPoint.setSubMul(output.m_pointAinA, output.m_normalInA, rB);
+            hitNormal.setNeg<4>(output.m_normalInA);
+            maxDistance = distance;
+            hit = true;
+        } else {
+            hit = false;
+        }
+    }
+
+    if (targetShapeInfo.m_shapeIsScaled) {
+        FreeScaledVerts(vertsB, numB);
+    }
+    if (queryShapeInfo.m_shapeIsScaled) {
+        FreeScaledVerts(vertsA, numA);
+    }
+
+    if (hit) {
+        hknpCollisionResult result;
+        result.m_fraction = maxDistance.getReal();
+        result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld.val(), hitPoint);
+        result.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), hitNormal);
+
+        const hknpBody* bodyA = queryShapeInfo.m_body;
+        result.m_queryBodyInfo.m_bodyId = bodyA ? bodyA->m_id : hknpBodyId::invalid();
+        result.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+        result.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+        result.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+        result.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+
+        const hknpBody* bodyB = targetShapeInfo.m_body;
+        result.m_hitBodyInfo.m_bodyId = bodyB ? bodyB->m_id : hknpBodyId::invalid();
+        result.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
+        result.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
+        result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+        result.m_hitBodyInfo.m_shapeUserData = targetShapeFilterData.m_userData;
+
+        collector->addHit(result);
+    }
+}
+
+} // namespace hknpClosestPointFuncs
+} // namespace anon

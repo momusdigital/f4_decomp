@@ -1,0 +1,10 @@
+// Functions of gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+
+// @f4 0x141c38bc0  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:142
+// src: checked FO4 clone template; target RTTI identifies NiBSplinePoint3Interpolator. Field defaults, base constructor/copy bindings and TLS category recovered independently.
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Clone;struct Ctor_NiBSplineInterpolator_ctor{virtual ~Ctor_NiBSplineInterpolator_ctor();void* field8;void* field10;void* field18;void* field20;void* field28;Ctor_NiBSplineInterpolator_ctor(void*,void*);void NiBSplineInterpolator_CopyMembers(Ctor_NiBSplineInterpolator_ctor*,Clone*);};struct NiPoint3{float r,g,b;NiPoint3(float v):r(v),g(v),b(v){}NiPoint3& operator=(const NiPoint3& c){r=c.r;g=c.g;b=c.b;return *this;}};
+struct NiBSplinePoint3Interpolator:Ctor_NiBSplineInterpolator_ctor{NiPoint3 color;unsigned handle;NiBSplinePoint3Interpolator():Ctor_NiBSplineInterpolator_ctor(0,0),color(0.f),handle(0xffff){}virtual ~NiBSplinePoint3Interpolator();NiBSplinePoint3Interpolator* CreateClone(Clone&);};
+NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::CreateClone(Clone& kCloning){Tag tag(0x74);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiBSplinePoint3Interpolator),0,false);NiBSplinePoint3Interpolator* result=memory?new(memory)NiBSplinePoint3Interpolator:0;NiBSplineInterpolator_CopyMembers(result,&kCloning);result->color=color;result->handle=handle;return result;}

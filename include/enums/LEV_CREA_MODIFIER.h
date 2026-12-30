@@ -1,0 +1,13 @@
+// LEV_CREA_MODIFIER
+// src: PC_PDB_2019
+#pragma once
+
+enum LEV_CREA_MODIFIER
+{
+    LCM_EASY,
+    LCM_MEDIUM,
+    LCM_HARD,
+    LCM_VERYHARD,
+    LCM_NONE,
+    LCM_COUNT,
+};

@@ -1,0 +1,18 @@
+// LOCK_LEVEL
+// src: PC_PDB_2019
+#pragma once
+
+enum LOCK_LEVEL
+{
+    LL_UNLOCKED = -1,
+    LL_EASY,
+    LL_AVERAGE,
+    LL_HARD,
+    LL_VERYHARD,
+    LL_REQUIRES_KEY,
+    LL_INACCESSIBLE,
+    LL_TERMINAL,
+    LL_BARRED,
+    LL_CHAINED,
+    LL_COUNT,
+};

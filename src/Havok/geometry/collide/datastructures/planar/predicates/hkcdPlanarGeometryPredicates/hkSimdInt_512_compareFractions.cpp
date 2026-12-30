@@ -1,0 +1,3 @@
+extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdPlanarGeometryPredicates[16*4]; }
+#include "hkPlanarPrelude.h"
+int (__cdecl *force_emit)(const hkSimdInt<512>&, const hkSimdInt<512>&, const hkSimdInt<512>&, const hkSimdInt<512>&) = &hkSimdInt<512>::compareFractions;

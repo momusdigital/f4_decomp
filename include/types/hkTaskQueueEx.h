@@ -1,0 +1,11 @@
+// hkTaskQueueEx: class
+// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+#pragma once
+#include "f4_common.h"
+#include "types/hkTaskQueue.h"
+
+class hkTaskQueueEx : public hkTaskQueue
+{
+public:
+    virtual ~hkTaskQueueEx();
+};   // 0xe0

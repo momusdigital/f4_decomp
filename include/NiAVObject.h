@@ -27,6 +27,13 @@ class NiUpdateData;
 class PerformOpFunc;
 
 // gamebryo/corelibs/nimain/niavobject.h  (size 0x120)
+class BSFadeNode;
+class NiBound;
+class NiCloningProcess;
+class NiMatrix3;
+class NiPoint3;
+class NiQuaternion;
+class NiTransform;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -76,6 +83,89 @@ public:
     unsigned char cMeshLODFadingLevel;                    // 0x11d
     unsigned char ucCurrentMeshLODLevel;                  // 0x11e
     unsigned char ucPreviousMeshLODLevel;                 // 0x11f
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiAVObject *, NiCloningProcess &);
+    const NiNode *GetParent() const;
+    NiNode *GetParent();
+    void SetRotate(const NiQuaternion &);
+    void SetRotate(float, float, float, float);
+    void SetRotate(const NiMatrix3 &);
+    const NiPoint3 &GetTranslate() const;
+    void SetLocalTransform(const NiTransform &);
+    void Update(NiUpdateData &);
+    void UpdateSelected(NiUpdateData &);
+    void SetTranslate(float, float, float);
+    void SetTranslate(const NiPoint3 &);
+    void GetRotate(NiQuaternion &) const;
+    void GetRotate(float &, float &, float &, float &) const;
+    const NiMatrix3 &GetRotate() const;
+    void SetScale(float);
+    float GetScale() const;
+    const NiPoint3 &GetWorldTranslate() const;
+    const NiMatrix3 &GetWorldRotate() const;
+    float GetWorldScale() const;
+    const NiBound &GetWorldBound() const;
+    bool GetAppCulled() const;
+    bool GetSelectiveUpdate() const;
+    void SetSelectiveUpdate(bool);
+    bool GetSelectiveUpdateTransforms() const;
+    void SetSelectiveUpdateTransforms(bool);
+    void SetSelectiveUpdateRigid(bool);
+    void SetFixedBound(bool);
+    void SetAlwaysDraw(bool);
+    void SetNotVisible(bool);
+    void SetPreProcessedNode(bool);
+    float QFadeAmount() const;
+    bool GetWorldBoundChange();
+    void SetWorldBoundChange(bool);
+    bool QNoDismember() const;
+    bool QNoDismemberValidity() const;
+    bool QTopFadeNode() const;
+    void SetTopFadeNode(bool);
+    BSFadeNode *IsTopFadeNode();
+    void SetDisplayObject(bool);
+    bool GetDisplayObject() const;
+    void SetCollisionObject(NiCollisionObject *);
+    NiCollisionObject *GetCollisionObject() const;
+    void SetWorldRotate(const NiMatrix3 &);
+    void CopyTransforms(const NiAVObject *);
+    void AttachParent(NiNode *);
+    void DetachFromScenegraph();
+    void Cull(NiCullingProcess &);
+    bool QScenegraphChange() const;
+    void SetScenegraphChange();
+    const NiTransform &GetWorldTransform() const;
+    unsigned __int64 QFlags() const;
+    void SetFlags(unsigned __int64);
+    void SetMaterialsApplied(bool);
+    void DetachParent();
+    void SetBit(bool, unsigned __int64);
+    bool GetBit(unsigned __int64) const;
+    bool HasTransformController() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateObjectControllers(NiUpdateData &);
+    float GetWorldBoundRadius();
+    bool GetSelectiveUpdateTransformsOverride() const;
+    bool QAlwaysDraw() const;
+    bool GetTransIsIdentity() const;
+    bool GetNoDecals() const;
+    bool QIsMeshLOD() const;
+    bool QPreProcessedNode() const;
+    bool QInInstanceGroup() const;
+    void SetAccumulated(bool);
+    void SetHasPropController(bool);
+    bool QNoAnimSyncX() const;
+    bool QNoAnimSyncY() const;
+    bool QNoAnimSyncZ() const;
+    bool QNoAnimSyncS() const;
+    void SetNoOcclusion(bool);
+    void SetWorldScale(float);
+    int IsVisualObjectI() const;
+    const NiTransform &GetLocalTransform() const;
 };
 
 // Layout verification (14 PC_PDB_2019 sizeof/offsetof static_asserts; offsetof comes from f4_common.h)

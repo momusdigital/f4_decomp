@@ -7,6 +7,7 @@
 #pragma once
 #include "f4_common.h"
 
+class NiStream;
 class NiPoint2 {
 public:
 #if defined(NIPOINT2_SPECIAL_MEMBERS)
@@ -18,4 +19,14 @@ public:
 
     float x;   // 0x0
     float y;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float Length() const;
+    float Dot(const NiPoint2 &) const;
+    float Unitize();
+    static void LoadBinary(NiStream &, NiPoint2 *, unsigned int);
+    void LoadBinary(NiStream &);
+    static void SaveBinary(NiStream &, NiPoint2 *, unsigned int);
+    void SaveBinary(NiStream &);
 };

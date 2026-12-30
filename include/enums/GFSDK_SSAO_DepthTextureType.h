@@ -1,0 +1,10 @@
+// GFSDK_SSAO_DepthTextureType
+// src: PC_PDB_2019
+#pragma once
+
+enum GFSDK_SSAO_DepthTextureType
+{
+    GFSDK_SSAO_HARDWARE_DEPTHS,
+    GFSDK_SSAO_HARDWARE_DEPTHS_SUB_RANGE,
+    GFSDK_SSAO_VIEW_DEPTHS,
+};

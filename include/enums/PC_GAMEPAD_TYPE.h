@@ -1,0 +1,10 @@
+// PC_GAMEPAD_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+enum PC_GAMEPAD_TYPE
+{
+    PCPAD_DIRECTX,
+    PCPAD_ORBIS,
+    PCPAD_MAX_DEVICE,
+};

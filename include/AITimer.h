@@ -7,9 +7,31 @@
 #pragma once
 #include "f4_common.h"
 
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
 class AITimer
 {
 public:
     float fStartTime;    // 0x0
     float fTargetTime;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Reset(float);
+    bool Check() const;
+    float ElapsedTime() const;
+    void SetTargetTime(float);
+    void Start();
+    void Clear();
+    bool IsSet() const;
+    bool IsForced() const;
+    bool IsStarted() const;
+    void SaveGame(BGSSaveGameBuffer *) const;
+    void LoadGame(BGSLoadGameBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float ElapsedTimePercent() const;
+    float QEndTime() const;
+    static float QTimer();
 };

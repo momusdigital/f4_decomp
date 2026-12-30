@@ -12,4 +12,16 @@ public:
     void* pBuffer;   // 0x0
     unsigned int iAllocSize;   // 0x8
     unsigned char pad_000c[0x4];
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Reallocate(unsigned char, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+    void Deallocate();
+    const void *QBuffer() const;
+    void *QBuffer();
+    unsigned int QAllocSize() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Allocate(unsigned char, unsigned int, unsigned int);
 };

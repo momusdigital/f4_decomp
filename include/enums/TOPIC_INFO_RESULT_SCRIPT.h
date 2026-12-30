@@ -1,0 +1,10 @@
+// TOPIC_INFO_RESULT_SCRIPT
+// src: PC_PDB_2019
+#pragma once
+
+enum TOPIC_INFO_RESULT_SCRIPT
+{
+    TIRS_BEGIN,
+    TIRS_END,
+    TIRS_COUNT,
+};

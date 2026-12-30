@@ -1,0 +1,9 @@
+// XAPO_BUFFER_FLAGS
+// src: PC_PDB_2019
+#pragma once
+
+enum XAPO_BUFFER_FLAGS
+{
+    XAPO_BUFFER_SILENT,
+    XAPO_BUFFER_VALID,
+};

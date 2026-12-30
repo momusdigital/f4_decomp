@@ -40,6 +40,9 @@
 #include <math.h>
 #endif
 
+class NiStream;
+class NiTransform;
+class NiPoint3A;
 class NiPoint3 {
 public:
 #if defined(NIPOINT3_SPECIAL_MEMBERS)
@@ -117,6 +120,26 @@ public:
     float x;
     float y;
     float z;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float SqrLength() const;
+    void TransformPoint(const NiTransform &, NiPoint3 &) const;
+    bool CloseEnough(const NiPoint3 &, float) const;
+    bool CloseEnoughXY(const NiPoint3 &, float) const;
+    static void LoadBinary(NiStream &, NiPoint3 *, unsigned int);
+    void LoadBinary(NiStream &);
+    static void SaveBinary(NiStream &, const NiPoint3 *, unsigned int);
+    void SaveBinary(NiStream &) const;
+    static void PointsEqualFloatTimesPoints(NiPoint3 *, float, const NiPoint3 *, unsigned int);
+    static void PointsPlusEqualFloatTimesPoints(NiPoint3 *, float, const NiPoint3 *, unsigned int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void UnitizeVector(NiPoint3A &);
+    static void UnitizeVector(NiPoint3 &);
+    static void WeightedPointsPlusWeightedPoints(NiPoint3 *, float, const NiPoint3 *, unsigned int);
+    static unsigned int *InitSqrtTable();
 };
 #if defined(NIPOINT3OPS_SPECIAL_MEMBERS)
 inline NiPoint3 operator*(float fScalar, const NiPoint3& pt) { NiPoint3 r; r.x = fScalar * pt.x; r.y = fScalar * pt.y; r.z = fScalar * pt.z; return r; }

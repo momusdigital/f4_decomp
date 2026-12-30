@@ -28,7 +28,7 @@ template<class T0, class T1> class BSTScrapHashMap;
 template<class T0> class BSTThreadScrapFunction;
 struct BSTScatterTableDefaultHashPolicy;
 struct BSTObjectArenaScrapAlloc;
-namespace BSContainer { enum ForEachResult : int; }
+namespace BSContainer { enum ForEachResult; }
 namespace BSJobs { class JobList; }
 
 namespace BSScript

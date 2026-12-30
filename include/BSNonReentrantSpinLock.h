@@ -9,4 +9,10 @@ class BSNonReentrantSpinLock
 {
 public:
     unsigned int uiLock;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Lock();
+    bool TryLock();
+    void Unlock();
 };

@@ -11,6 +11,7 @@
 
 
 class hknpShapeSignals;
+class hkClass;
 struct hknpShapeType
 {
     // src: PC_PDB_2019 hknpShapeType::Enum
@@ -39,6 +40,10 @@ struct hknpShapeType
         NUM_SHAPE_TYPES = 20,
         INVALID = 21
     };
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };
 template<class T0> class hkBlockStream;
 template<class T0> class hkRelArray;
@@ -134,6 +139,7 @@ namespace hkcdGsk {
     };
 }
 // Havok/physics/internal/collide/agent/processcollision2dfast/hknpcollision2dfastprocessutil.h:21  (size 0x1)
+class hkTransformf;
 class hknpCollision2DFastProcessUtil
 {
 public:
@@ -141,6 +147,10 @@ public:
         hknpModifierSharedData const & sharedData, hkTransformf const & aTb, unsigned int delayProcessCallback,
         hknpCdBody const & cdBodyA, hknpCdBody const & cdBodyB, hknpGskCollisionCache * __restrict cache,
         hknpGskCollisionCache * __restrict cacheOnPpu, hknpManifold * __restrict manifoldOut);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int collideWithInteriorTriangle(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hkTransformf &, unsigned int, const hknpCdBody &, const hknpCdBody &, hknpGskCollisionCache *, hknpGskCollisionCache *, hknpManifold *);
 };
 namespace hkBlockStreamBase {
     // havok/source/common/base/container/blockstream/hkblockstreambasestream.h:28  (size 0x100)
@@ -199,8 +209,13 @@ class hknpInplaceTriangleShape
 public:
     // src: PC_PDB_2019 hknpSimulationThreadContext triangle prototypes at 0x50 and 0x140
     __declspec(align(16)) unsigned char m_buffer[240];   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hknpTriangleShape *getTriangleShape() const;
 };
 // havok/source/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h:41  (size 0x3e0)
+class hkPrimaryCommandDispatcher;
 class hknpSimulationThreadContext
 {
 public:
@@ -231,6 +246,22 @@ public:
     hkPadSpu<hknpCommandGrid *> m_commandGrid;   // 0x3a8
     hkBlockStreamBase::LinkedRange m_currentGridEntryRange;   // 0x3b0
     int m_currentGridEntryDebug;   // 0x3d0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void init(hknpWorld *, hknpCommandGrid *, hkBlockStreamAllocator *, int, bool, bool);
+    void dispatchCommands(hkPrimaryCommandDispatcher *);
+    void shutdownThreadContext(hkThreadLocalBlockStreamAllocator *, hkThreadLocalBlockStreamAllocator *);
+    void resetCommandStreamAndWriter(hkThreadLocalBlockStreamAllocator *, hkThreadLocalBlockStreamAllocator *);
+    void beginCommands(int) const;
+    void execCommand(const hkCommand &) const;
+    hkCommand *beginCommand(int) const;
+    void endCommands(int) const;
+    void endCommandsManual(void *) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void appendCommands(void *);
 };
 // havok/source/physics/physics/dynamics/body/hknpbodyid.h:18  (size 0x4)
 struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
@@ -293,6 +324,10 @@ public:
             return qB;
         }
     }
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void initialize(float);
 };
 // havok/source/physics/physics/collide/hknpcollisionflags.h:20  (size 0x4)
 struct hknpCollisionFlags : public hkFlags<void,int>
@@ -302,6 +337,7 @@ struct hknpCollisionFlags : public hkFlags<void,int>
     __forceinline explicit hknpCollisionFlags(const int& f) : hkFlags<void,int>(f) {}
 };
 // havok/source/physics/physics/dynamics/material/hknpmaterial.h:28  (size 0x50)
+class hkSimdFloat32;
 class hknpMaterial
 {
 public:
@@ -349,6 +385,17 @@ public:
     hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;   // 0x38
     unsigned __int64 m_userData;   // 0x40
     hkBool m_isShared;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void synchronizeFlags();
+    void mergeWith(const hknpMaterial &);
+    static hkSimdFloat32 getCombinedDynamicFriction(const hknpMaterial &, const hknpMaterial &);
+    static hkSimdFloat32 getCombinedRestitution(const hknpMaterial &, const hknpMaterial &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static hkSimdFloat32 getCombinedStaticFriction(const hknpMaterial &, const hknpMaterial &);
 };
 // havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h:34  (size 0x40)
 class hknpMotionProperties
@@ -383,11 +430,26 @@ public:
     unsigned char m_minimumPathingVelocityScaleSquare;   // 0x3a
     unsigned char m_spikingVelocityScaleThresholdSquared;   // 0x3b
     unsigned char m_minimumSpikingVelocityScaleSquared;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setPreset(int, float, float);
+    void setSolverStabilization(int, float);
+    void setDeactivationParameters(float, float, int);
+    void setAdvancedDeactivationParameters(float, float, float, unsigned char, float);
+    void mergeWith(const hknpMotionProperties &);
 };
 // havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h:30  (size 0x618)
 class hknpModifierManager
 {
 public:
+    // src: PC_PDB_2019
+    enum Priority
+    {
+        PRIORITY_HIGHER,
+        PRIORITY_LOWER,
+    };
+
     struct ModifierEntries;
     struct ModifierEntry;
     // havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h:44  (size 0x10)
@@ -427,6 +489,20 @@ public:
         const hknpModifierSharedData& sharedData, hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> flags,
         const hknpCdBody& cdBodyA, hknpCdBody* cdBodyB, hknpManifold* manifolds, int numManifolds);
     unsigned char m_globalBodyFlagCounts[32];   // 0x5f4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addModifier(hknpCollisionFlags, hknpModifier *, unsigned int, int);
+    void addModifier(hknpCollisionFlags, hknpModifier *, int);
+    void removeModifier(hknpModifier *);
+    hknpCollisionFlags getCombinedBodyFlagsSafe(const hknpCdBodyBase &, const hknpCdBodyBase &) const;
+    hknpCollisionFlags getCombinedBodyRootFlags(const hknpMaterial *, const hknpCdBodyBase &, const hknpCdBodyBase &, const hknpMotionProperties *) const;
+    hknpCollisionFlags getCombinedBodyRootFlags(const hknpMaterial *, const hknpCdBodyBase &, const hknpCdBodyBase &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setSolver(int, hknpConstraintSolver *);
+    void setCollisionDetector(int, hknpCollisionDetector *);
 };
 // havok/source/common/base/container/relarray/hkrelarray.h:13  (size 0x4)
 template<class T0> class hkRelArray
@@ -445,9 +521,15 @@ public:
     unsigned short m_offset;   // 0x2
 };
 // havok/source/geometry/internal/types/hkcdvertex.h:14  (size 0x10)
+class hkVector4f;
 class hkcdVertex : public hkVector4f
 {
 public:
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void assign(const hkVector4f &);
+    int getId() const;
 };
 // havok/source/physics/physics/collide/shape/hknpshapetype.h:62  (size 0x1)
 struct hknpCollisionDispatchType
@@ -462,12 +544,28 @@ struct hknpCollisionDispatchType
         USER = 4,
         NUM_TYPES = 5
     };
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };
 // havok/source/physics/physics/collide/shape/hknpshape.h:45  (size 0x30)
 // src: CommonLibF4 RE/H/hknpShape.h:42 alignas(0x10), PC_PDB_2019 hknpShape size 0x30
+struct hkDiagonalizedMassProperties;
+struct hkMassProperties;
+class hkReferencedObject;
+struct hkResult;
+class hknpCompositeShape;
 class hknpShape : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum ScaleMode
+    {
+        SCALE_SURFACE,
+        SCALE_VERTICES,
+    };
+
     // src: PC_PDB_2019 hknpShape::FlagsEnum
     enum FlagsEnum
     {
@@ -508,14 +606,46 @@ public:
     float m_convexRadius;   // 0x14
     unsigned __int64 m_userData;   // 0x18
     hkRefCountedProperties* m_properties;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setProperty(unsigned short, hkReferencedObject *);
+    hkReferencedObject *getProperty(unsigned short) const;
+    void setMassProperties(const hkDiagonalizedMassProperties &);
+    hkResult getMassProperties(hkMassProperties &) const;
+    hkResult getMassProperties(hkDiagonalizedMassProperties &) const;
+    unsigned char getNumShapeKeyBits() const;
+    const hknpConvexShape *asConvexShape() const;
+    const hknpConvexPolytopeShape *asConvexPolytopeShape() const;
+    const hknpCompositeShape *asCompositeShape() const;
+    void init(int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    bool isMutable() const;
 };
 // havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h:27  (size 0x40)
+class hkAabb;
 class hknpConvexShape : public hknpShape
 {
 public:
     // src: PC_PDB_2019 (hknpConvexShape::getVertices, 0x1400690d0)
     __forceinline const hkRelArray<hkcdVertex>& getVertices() const { return m_vertices; }
     hkRelArray<hkcdVertex> m_vertices;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static hknpConvexShape *createInPlace(int, float, unsigned char *, int, int);
+    hkRelArray<hkcdVertex> &accessVertices();
+    void calcAabbNoRadius(const hkTransformf &, hkAabb &) const;
+    void calcAabbNoRadius(hkAabb &) const;
+    void init(int, float, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void getSupportingVertexRef(const hkVector4f &, hkcdVertex &) const;
+    static void *allocateConvexShape(int, int, int &);
 };
 // havok/source/physics/physics/collide/shape/convex/polytope/hknpconvexpolytopeshape.h:20  (size 0x50)
 class hknpConvexPolytopeShape : public hknpConvexShape
@@ -540,6 +670,17 @@ public:
     hkRelArray<hkVector4f> m_planes;   // 0x40
     hkRelArray<hknpConvexPolytopeShape::Face> m_faces;   // 0x44
     hkRelArray<unsigned char> m_indices;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int getNumPlanes() const;
+    hkRelArray<hkVector4f> &accessPlanes();
+    static int calcConvexPolytopeShapeSize(int, int, int, int);
+    void init(int, int, int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void *allocateConvexPolytopeShape(int, int, int, int, int &);
 };
 // havok/source/physics/physics/collide/shape/convex/triangle/hknptriangleshape.h:29  (size 0x50)
 class hknpTriangleShape : public hknpConvexPolytopeShape
@@ -550,8 +691,20 @@ public:
     {
         return (static_cast<hkUint16>(getVertices()[3].getInt16W()) >> 1) + 3;
     }
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static hknpTriangleShape *createEmptyTriangleShape(float);
+    static hknpTriangleShape *createTriangleShape(const hkVector4f &, const hkVector4f &, const hkVector4f &, float);
+    void setVertices(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &);
+    void setVertices(const hkVector4f &, const hkVector4f &, const hkVector4f &);
+    void _setVertices(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &);
+    void _setVertices(const hkVector4f &, const hkVector4f &, const hkVector4f &);
+    void convertToSingleTriangle();
+    bool isQuad() const;
 };
 // havok/source/common/base/monitor/hkmonitorstream.h:54  (size 0x28)
+class hkBool;
 class hkMonitorStream
 {
 public:
@@ -599,6 +752,26 @@ public:
     hkPadSpu<char *> m_capacity;   // 0x10
     hkPadSpu<char *> m_capacityMinus16;   // 0x18
     hkBool m_isBufferAllocatedOnTheHeap;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static hkMonitorStream *getInstancePtr();
+    static hkMonitorStream &getInstance();
+    void resize(int);
+    char *getStart();
+    char *getEnd();
+    char *getCapacityMinus16();
+    char *getCapacity();
+    hkBool memoryAvailable();
+    void *expandby(int);
+    void setEnd(char *);
+    void clear();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setStaticBuffer(char *, int, bool);
+    static void init();
+    void quit();
 };
 // havok/source/physics/physics/collide/narrowphase/hknpcollidetimers.h:15  (size 0x38)
 struct hknpCvxCvxCollideTimers
@@ -617,6 +790,10 @@ public:
     hkPadSpu<unsigned int> m_spaceSplitterSize;   // 0x10
     hkPadSpu<hknpSolverInfo const *> m_solverInfo;   // 0x18
     hkSimdFloat32 m_collisionTolerance;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void initSt(hknpWorld *);
 };
 // havok/source/physics/physics/collide/hknpcdbody.h:18  (size 0x30)
 struct hknpCdBodyBase
@@ -651,6 +828,9 @@ struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseD
         hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
 };
 // havok/source/physics/physics/dynamics/body/hknpbody.h:33  (size 0x90)
+struct hkQTransform;
+class hkQuaternionf;
+struct hknpBodyCinfo;
 class hknpBody
 {
 public:
@@ -679,10 +859,48 @@ public:
     unsigned char m_shapeSizeDiv16;   // 0x7f
     hkPackedUnitVector<4> m_motionToBodyRotation;   // 0x80
     unsigned __int64 m_userData;   // 0x88
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int isValid() const;
+    unsigned int isAddedToWorld() const;
+    unsigned int isStatic() const;
+    unsigned int isDynamic() const;
+    unsigned int isKeyframed() const;
+    unsigned int isStaticOrKeyframed() const;
+    unsigned int isActive() const;
+    unsigned int isInactive() const;
+    const hkTransformf &getTransform() const;
+    const float &getCollisionLookAheadDistance() const;
+    void getCenterOfMassLocal(hkVector4f &) const;
+    void initialize(hknpBodyId, const hknpBodyCinfo &);
+    void setShape(const hknpShape *);
+    void setTransform(const hkTransformf &);
+    void setBodyToMotionTranslation(const hkVector4f &);
+    void getBodyToMotionTransform(hkQTransform &) const;
+    void updateMotionToBodyTransform(const hknpMotion &, const hkQuaternionf *);
+    void updateComCenteredBoundingRadius(const hknpMotion &);
+    void syncStaticMotionToBodyTransform();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };
 // havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h:18  (size 0x2)
 struct hknpMotionPropertiesId : public hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>
 {
+    // src: PC_PDB_2019
+    enum Preset
+    {
+        INVALID = 0xffff,
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC,
+        PRESET_KEYFRAMED,
+        PRESET_FROZEN,
+        PRESET_DEBRIS,
+        NUM_PRESETS,
+    };
+
     hknpMotionPropertiesId() {}
     explicit hknpMotionPropertiesId(int value) :
         hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(value) {}
@@ -690,6 +908,7 @@ struct hknpMotionPropertiesId : public hkHandle<unsigned short,65535,hknpMotionP
         hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(handle) {}
 };
 // havok/source/physics/physics/dynamics/motion/hknpmotion.h:39  (size 0x80)
+class hkMatrix3f;
 class hknpMotion
 {
 public:
@@ -719,6 +938,38 @@ public:
     hkVector4f m_angularVelocity;   // 0x50
     hkVector4f m_previousStepLinearVelocity;   // 0x60
     hkVector4f m_previousStepAngularVelocity;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool isStatic() const;
+    unsigned int isDynamic() const;
+    bool isActive() const;
+    bool hasInfiniteMass() const;
+    void setInverseMass(const hkSimdFloat32 &);
+    void setFromMassProperties(const hkMassProperties &, const hkTransformf &);
+    const hkVector4f &getCenterOfMassInWorld() const;
+    hkSimdFloat32 getInverseMass() const;
+    hkSimdFloat32 getMass() const;
+    void getInverseInertiaLocal(hkVector4f &) const;
+    void getInverseInertiaWorld(hkMatrix3f &) const;
+    void getInertiaWorld(hkMatrix3f &) const;
+    void setMassFactor(const hkSimdFloat32 &);
+    const hkVector4f &getLinearVelocity() const;
+    void getAngularVelocity(hkVector4f &) const;
+    void _getAngularVelocity(hkVector4f &) const;
+    void getPointVelocity(const hkVector4f &, hkVector4f &) const;
+    void applyPointImpulse(const hkVector4f &, const hkVector4f &);
+    void _applyPointImpulse(const hkVector4f &, const hkVector4f &);
+    void applyAngularImpulse(const hkVector4f &);
+    void _applyAngularImpulse(const hkVector4f &);
+    void setPointVelocity(const hkVector4f &, const hkVector4f &);
+    void setAngularVelocity(const hkVector4f &);
+    void _setAngularVelocity(const hkVector4f &);
+    void setVelocities(const hkVector4f &, const hkVector4f &, const hkVector4f &);
+    void setPreviousStepVelocities(const hkVector4f &, const hkVector4f &, const hkVector4f &);
+    void reintegrate(const hkSimdFloat32 &, const hkSimdFloat32 &);
+    void buildEffMassMatrixAt(const hkVector4f &, hkMatrix3f &) const;
+    void reduceKineticEnergy(const hkSimdFloat32 &);
 };
 // havok/source/common/base/math/vector/hkpackedvector3.h:317  (size 0x4)
 struct hkPackedUnitVector8
@@ -752,6 +1003,8 @@ struct hknpCollisionCacheType
     };
 };
 // havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h:51  (size 0x10)
+class hknpCollisionCacheStream;
+class hknpCollisionCacheWriter;
 struct hknpCollisionCache
 {
     hknpBodyId m_bodyA;   // 0x0
@@ -770,8 +1023,22 @@ struct hknpCollisionCache
 #endif
     unsigned short m_linearTim;   // 0xc
     hkFlags<hknpBodyQuality::FlagsEnum,unsigned short> m_qualityFlagsOrTriggerFlags;   // 0xe
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int getSizeInBytes() const;
+    void destructAndKillJacobian(const hknpSimulationThreadContext &, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpBodyId, hknpBodyId, int);
+    void moveChildCachesWithoutConsuming(const hknpSimulationThreadContext &, hknpCollisionCacheWriter *);
+    unsigned int getShapeKey() const;
+    void init(int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void destruct(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpCdBodyBase *, hknpCdBodyBase *, int);
 };
 // havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h:27  (size 0x20)
+struct hknpJacobianConsumer;
+struct hknpSolverInfo;
 struct hknpGskCollisionCache : public hknpCollisionCache
 {
     // src: PC_PDB_2019 (hknpGskCollisionCache::hasManifoldData, hknpconvexconvexcollisioncache.inl:57-59, 0x14175a6c0)
@@ -799,6 +1066,13 @@ struct hknpGskCollisionCache : public hknpCollisionCache
         dst->m_propertyOffsets = 0xaaa00;
         return dst;
     }
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void construct(const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *);
+    void init();
+    void _destructCollisionCacheImpl(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpJacobianConsumer *, const hknpCdBodyBase &, const hknpCdBodyBase &, int) const;
+    void setQuality(const hknpSolverInfo &, const hknpBody &, const hknpBodyQuality *, const hknpMaterial &, const hknpShape &, const hknpBody &, const hknpBodyQuality *, const hknpMaterial &, const hknpShape &);
 };
 // havok/source/geometry/internal/types/hkcdmanifold4.h:19  (size 0x80)
 struct hkcdManifold4
@@ -809,6 +1083,11 @@ struct hkcdManifold4
     hkVector4f m_weldNormal;   // 0x20
     float m_distances[4];   // 0x30
     hkVector4f m_positions[4];   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkSimdFloat32 getDistance(int) const;
+    hkSimdFloat32 getMinimumDistance() const;
 };
 // havok/source/physics/physics/collide/narrowphase/hknpmanifold.h:17  (size 0x80)
 struct hknpManifoldBase : public hkcdManifold4
@@ -911,8 +1190,13 @@ struct hknpContactPointSolverProperties
     {
         hkString::memClear16(this, getTotalSize(numContactPoints) >> 4);
     }
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void relocate(int, int);
 };
 // havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h:182  (size 0x50)
+class hknpCsContactJacWriter;
 struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 {
     // src: PC_PDB_2019 (hknpconvexconvexcollisioncache.inl:119-300)
@@ -1029,6 +1313,17 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache
     __declspec(align(4)) unsigned char m_scratch2[0x4];   // 0x3c: unnamed type in the PDB (no record); its bytes up to the next field
 #endif
     hkVector4f m_integratedFrictionRhs;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setContactJacobian(hknpCsContactJacWriter *, void *);
+    void getPointIds(unsigned int *) const;
+    void *allocateProperty(int, unsigned int, unsigned int);
+    int getModifierPropertiesOffset() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setPropertyOffset(unsigned char, unsigned int);
 };
 hkcdGsk::GetClosestPointStatus hknpConvexConvexShapeBaseInterfaceGetClosestPoint(void const * shapeA, void const * shapeB, hkcdGsk::GetClosestPointInput const & input, hkcdGsk::Cache * __restrict cache, hkcdGsk::GetClosestPointOutput & output);   // callee 0x141901bb0
 
@@ -1074,6 +1369,10 @@ struct hknpConvexConvexManifoldCollisionCache : public hknpManifoldCollisionCach
     unsigned char m_angularTimPadding[1];   // 0x5d
     unsigned char m_startPointIndex;   // 0x5e
     unsigned short m_contactCacheLinearTim;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void getPointIds(unsigned int *) const;
 };
 // src: PC_PDB_2019 (hknpconvexconvexcollisioncache.h)
 struct hknpConvexConvexManifoldCollisionCacheWithFaceIndex : public hknpConvexConvexManifoldCollisionCache

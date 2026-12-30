@@ -2,7 +2,7 @@
 // and the FaceEmotionalIdles functions the tree names (header of 23 Dec 2026; standards Q5: use it, do not redefine it).
 // src: PC_PDB_2019 (the matched copy of BSFaceGenAnimationData::UpdateMorphsFromLip, 0x140667e50: struct InstanceData, 4 bytes,
 // unsigned uiInstanceHandle; TransitionToState and its parameter names); the other function names are the tree's for these
-// addresses (UpdateInstance 0x1409c15c0, TransitionForDialogue 0x1409c1400 are defined under them in src/f4staging).
+// addresses (UpdateInstance 0x1409c15c0, TransitionForDialogue 0x1409c1400 are defined under them in src/game/ai/FaceEmotionalIdles.cpp).
 // The constructor and destructor are opt-in, as in BSFixedString.h: #define FACEEMOTIONALIDLES_SPECIAL_MEMBERS before the
 // first #include; both are out of line in the game.
 // TransitionRequestResult is opaque: the enumerators are not in the PDB facts (the code compares the result with 0 and -1).

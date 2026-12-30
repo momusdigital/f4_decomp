@@ -17,7 +17,7 @@ class TESFile;
 
 // The thread's memory context. SettingT's constructor files its allocations under context 99. Its real name is not in
 // the published symbols, so it keeps its placeholder.
-extern __declspec(thread) uint32_t DAT_146a8c9c0;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The value of a setting; which member is used depends on the key's first letter (f float, i int, u unsigned,
 // b bool, s string, c char, h unsigned char).
@@ -52,6 +52,14 @@ public:
 
     SETTING_VALUE uValue;   // +0x08
     const char* pKey;       // +0x10  "name" or "name:Section"
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *String() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int &UIntR();
 };
 
 template <class T>
@@ -154,11 +162,11 @@ public:
 // The body of every SettingT constructor (written out once here; undefined at the end of this header).
 #define F4_SETTINGT_ADD()                                   \
     {                                                       \
-        const uint32_t previousContext = DAT_146a8c9c0;     \
-        DAT_146a8c9c0 = 99;                                 \
+        const uint32_t previousContext = etMemContextS;     \
+        etMemContextS = 99;                                 \
         InitCollection();                                   \
         pCollection->Add(this);                             \
-        DAT_146a8c9c0 = previousContext;                    \
+        etMemContextS = previousContext;                    \
     }
 
 // A setting that adds itself to its collection T when constructed and removes itself when destroyed. The collection

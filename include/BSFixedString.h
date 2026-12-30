@@ -41,4 +41,8 @@ public:
     static const BSFixedString& QEmptyString();   // 0x140158810
 
     BSStringPool::Entry* pData;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int Compare(const BSFixedString &) const;
 };

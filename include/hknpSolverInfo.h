@@ -10,6 +10,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
+class hkVector4f;
 struct hknpSolverInfo
 {
     float m_tau;   // 0x0
@@ -42,4 +43,13 @@ struct hknpSolverInfo
     float m_tauDivDamp;   // 0x134
     float m_dampDivFrictionTau;   // 0x138
     float m_frictionTauDivDamp;   // 0x13c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setTauAndDamping(float, float);
+    void setStepInfo(const hkVector4f &, float, float, int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setMaxTimDistance(float);
 };

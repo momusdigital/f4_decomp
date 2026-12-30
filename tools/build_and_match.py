@@ -25,7 +25,10 @@ ANON = re.compile(r'\?A0x[0-9a-f]{8}@'); LAMBDA = re.compile(r'<lambda_([0-9a-f]
 def steady():
     """Names without what changes from compile to compile: an unnamed namespace's id goes, a lambda's becomes its order in the symbol table."""
     seen = {}
-    return lambda n: LAMBDA.sub(lambda m: '<lambda_%d>' % seen.setdefault(m.group(1), len(seen) + 1), ANON.sub('?A0x@', n))
+    def plain(n):
+        if '?A0x' in n: n = ANON.sub('?A0x@', n)
+        return LAMBDA.sub(lambda m: '<lambda_%d>' % seen.setdefault(m.group(1), len(seen) + 1), n) if '<lambda_' in n else n
+    return plain
 
 
 class Image:

@@ -1,0 +1,688 @@
+{
+"src/Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp": [
+"ns_hkbScriptCondition_ctor::hkbScriptCondition"
+],
+"src/Havok/behavior/behavior/driver/docking/target/line/hkbLineDockingTarget.cpp": [
+"hkbLineDockingTarget"
+],
+"src/Havok/behavior/behavior/generator/docking/hkbDockingGenerator/hkbDockingGenerator_generate.cpp": [
+"hkbDockingGenerator"
+],
+"src/Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.cpp": [
+"hkbComputeRotationToTargetModifier"
+],
+"src/Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp": [
+"ns_hkbEvaluateHandleModifier_activate::hkbEvaluateHandleModifier"
+],
+"src/Havok/behavior/behavior/modifier/getup/hkbGetUpModifier/hkbGetUpModifier_modify.cpp": [
+"hkbGetUpModifier"
+],
+"src/Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.cpp": [
+"ns_hkbGetWorldFromModelModifier_modify::hkbGetWorldFromModelModifier"
+],
+"src/Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier/hkbSenseHandleModifier_modify.cpp": [
+"hkbSenseHandleModifier"
+],
+"src/Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.f2.cpp": [
+"ns_hkbBlendingTransitionEffect_isDone::hkbBlendingTransitionEffect"
+],
+"src/Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier/BSComputeAddBoneAnimModifier_modify.cpp": [
+"BSComputeAddBoneAnimModifier"
+],
+"src/Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp": [
+"ns_BSLookAtModifier_update::BSLookAtModifier"
+],
+"src/Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.f4.cpp": [
+"ns_BSLookAtModifier_modify::BSLookAtModifier"
+],
+"src/Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp": [
+"ns_hkbnpPhysicsInterface_castRay_uint::hknpCollisionQueryCollector"
+],
+"src/Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.f2.cpp": [
+"ns_hkbAlignBoneModifier_modify::hkbAlignBoneModifier"
+],
+"src/Havok/behavior/utilities/modifier/gravity/hkbGravityModifier.cpp": [
+"ns_hkbGravityModifier_activate::hkbGravityModifier"
+],
+"src/Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.f4.cpp": [
+"ns_hkbBehaviorClient_setVariableValueQuadForAll::hkbSetWordVariableCommand"
+],
+"src/Havok/cloth/cloth/classes/reflections/hclSphereShapeReflection.cpp": [
+"hclSphereShape",
+"ns_hclSphereShape_getClosestPoint_ushort::hclSphereShape"
+],
+"src/Havok/cloth/cloth/operator/vertexgather/hclGatherAllVerticesOperatorCpu.cpp": [
+"ns_hclGatherAllVerticesOperator_execute_simd_P::hclBuffer"
+],
+"src/Havok/common/base/classes/reflections/hkLocalFrameReflection.cpp": [
+"ns_hkLocalFrameGroup_ctor::hkLocalFrameGroup"
+],
+"src/Havok/common/base/classes/reflections/hkStringObjectReflection.cpp": [
+"ns_hkStringObject_ctor::hkStringObject"
+],
+"src/Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp": [
+"ns_hkSimpleLocalFrame_getLocalPosition::hkSimpleLocalFrame"
+],
+"src/Havok/common/visualize/shape/hkDisplayMesh.cpp": [
+"ns_hkDisplayMesh_ctor::hkDisplayGeometry"
+],
+"src/Havok/common/visualize/shape/hkDisplaySphere.f4.cpp": [
+"hkDisplaySphere"
+],
+"src/Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.cpp": [
+"ns_hkpCogWheelConstraintData_isValid::hkpCogWheelConstraintData"
+],
+"src/Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp": [
+"ns_hkpLinearParametricCurve_ctor::hkpLinearParametricCurve"
+],
+"src/Havok/physics/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhkcdStaticMeshTreeReflection::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompoundShapeInternalsReflec::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/classes/reflections/InternalhknpCompressedMeshShapeInternalsReflection.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshShapeInternals::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/classes/reflections/InternalhknpExternMeshShapeInternalsReflection.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpExternMeshShapeInternalsRefl::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/classes/reflections/InternalhknpStaticCompoundShapeInternalsReflection.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpStaticCompoundShapeInternals::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.o2_11.cpp": [
+"ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.o2_2.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp": [
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_RayCastWrapperExternal_hknpCompoundShapeInternals::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpDynamicCompoundShapeInternals::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpDynamicCompoundShape::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape/hkcdTreeQueries_IfProcessChildren_call.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape/hknpCompoundShapeInternals_ScaleAndTransformCollector_addHit.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp": [
+"ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpCompoundShapeInternals::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpStaticCompoundShapeInternals_1::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_RayCast_1::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_ShapeCast_1::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpStaticCompoundShapeInternals_RayCast::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpCompoundShapeInternals::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpStaticCompoundShapeInternals_1::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpStaticCompoundShape::hknpCollisionQueryCollector",
+"ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_addHit_hknpStaticCompoundShapeInternals::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShape/hkcdTreeQueries_IfProcessChildren_call.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShape/hkcdTreeQueries_IfProcessChildren_call_2.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShape/hkcdTreeQueries_IfProcessChildren_call_6.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShape/hkcdTreeQueries_IfProcessChildren_call_7.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape::hknpCollisionQueryCollector",
+"ns_hknpHeightFieldShape_calcAabb::hknpHeightFieldShape"
+],
+"src/Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.o2.cpp": [
+"ns_hknpHeightFieldShape_castRayImpl::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp": [
+"ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hkcdStaticMeshTreeBase::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpCompressedMeshShapeTree::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_ShapeCastQueryScaled_hknpCompressedMeshShapeTree::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_2::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_7::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_8::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hkcdStaticMeshTreeBase::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpCompressedMeshShapeTree::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_Section_AabbOverlapsNearMissAabbWrapper_hkArray::hknpCompressedMeshShapeInternals::AabbOverlaps",
+"ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_Section_hkArray::hknpCompressedMeshShapeInternals::AabbOverlaps",
+"ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_hknpCompressedMeshShape::hknpCompressedMeshShapeInternals::AabbOverlaps",
+"ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_3::hknpCompressedMeshShapeInternals::AabbOverlaps",
+"ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_4::hknpCompressedMeshShapeInternals::AabbOverlaps",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpCompressedMeshShape::hknpCollisionQueryCollector",
+"ns_hknpCompressedMeshShapeInternals_AabbOverlaps_addLeaves_hknpCollisionQueryCollector::hknpCompressedMeshShapeInternals::AabbOverlaps",
+"ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processChildren_hkcdStaticMeshTreeBase::hknpCollisionQueryCollector",
+"ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processChildren_hknpCompressedMeshShapeTree::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.f5.cpp": [
+"ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryBase_processLeaf::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.o2.cpp": [
+"ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryUnscaled_processSimdTreeLeaf::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hkcdSimdTree_rayCast_hknpCompressedMeshShapeInternals_RayCastQuery_0.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hkcdTreeQueries_IfProcessChildren_call.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hkcdTreeQueries_IfProcessChildren_call_2.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hkcdTreeQueries_IfProcessChildren_call_3.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hkcdTreeQueries_IfProcessChildren_call_4.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hkcdTreeQueries_IfProcessChildren_call_5.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hkcdTreeQueries_IfProcessChildren_call_6.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hknpCompressedMeshShapeInternals_AabbOverlaps_addLeaves.cpp": [
+"hknpCompressedMeshShapeInternals::AabbOverlaps"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape/hknpCompressedMeshShapeInternals_RayCastQuery_0_processSimdTreeLeaf.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape.cpp": [
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpExternMeshShapeInternals_RayCastQuery::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpExternMeshShapeInternals_ShapeCastQueryScaled::hknpCollisionQueryCollector",
+"ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpExternMeshShapeInternals::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShape::hknpCollisionQueryCollector",
+"ns_hknpExternMeshShapeInternals_ShapeCastQueryScaled_processChildren::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape.f5.cpp": [
+"ns_hkcdSimdTree_aabbCast_hknpExternMeshShapeInternals::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape/hkcdTreeQueries_IfProcessChildren_call.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape/hkcdTreeQueries_IfProcessChildren_call_2.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeUtil.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShapeUtil::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp": [
+"ns_hknpMotionUtil_calcSweptBodyAabb::hknpShape"
+],
+"src/Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpCollisionQueryDispatcher::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp": [
+"ns_hknpCompoundShape_scalar_deleting_dtor::hknpCompoundShape"
+],
+"src/Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp": [
+"ScaledShape"
+],
+"src/Havok/physics/physics/collide/shape/hknpShapeUtil.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil::hknpCollisionQueryCollector"
+],
+"src/Havok/physics/physics/dynamics/world/hknpWorld.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_hknpWorld::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_hknpWorld::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_hknpWorld::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_hknpWorld::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_hknpWorld::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_hknpWorld::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_hknpWorld::hknpCollisionQueryCollector",
+"ns_hknpWorld_addBodyToMotion::hknpShape"
+],
+"src/Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpWorldQueries::hknpCollisionQueryCollector"
+],
+"src/Scaleform/gfx/GFx_PlayerImpl.f1.cpp": [
+"ns_Scaleform_GFx_MovieImpl_HitTest::Scaleform::GFx::MovieImpl"
+],
+"src/Scaleform/gfx/GFx_PlayerImpl.f6.cpp": [
+"ns_Scaleform_GFx_MovieImpl_TranslateLocalToScreen::Scaleform::GFx::MovieImpl"
+],
+"src/Scaleform/gfx/GFx_StaticText.f6.cpp": [
+"ns_Scaleform_GFx_StaticTextSnapshotData_Visit::Scaleform::GFx::StaticTextSnapshotData::GlyphVisitor"
+],
+"src/Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.f6.cpp": [
+"ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr::Scaleform::GFx::MovieImpl"
+],
+"src/Scaleform/render/Render_DrawableImage_HW.cpp": [
+"ns_Scaleform_Render_DICommand_ColorTransform_ExecuteHWCopyAction::Scaleform::Render::DICommand_ColorTransform"
+],
+"src/Scaleform/render/Render_DrawableImage_SW.f1.cpp": [
+"ns_Scaleform_Render_DICommand_ColorTransform_ExecuteSW::Scaleform::Render::DICommand_ColorTransform"
+],
+"src/Scaleform/render/Render_HAL.cpp": [
+"ns_Scaleform_Render_MatrixState_SetOrientation::Scaleform::Render::MatrixState",
+"ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL::Scaleform::Render::MatrixState"
+],
+"src/Scaleform/render/Render_HAL.f1.cpp": [
+"ns_Scaleform_Render_MatrixState_recalculateUVPOC::Scaleform::Render::MatrixState"
+],
+"src/Scaleform/render/d3d1x/D3D1x_HAL.f6.cpp": [
+"ns_Scaleform_Render_ShaderHAL_drawCachedFilter::Scaleform::Render::MatrixState"
+],
+"src/Scaleform/render/d3d1x/D3D1x_HAL/Scaleform_Render_ShaderHAL_drawUncachedFilter.cpp": [
+"Scaleform::Render::MatrixState"
+],
+"src/bsgraphics/BSGraphicsUtility/BSGraphics_Utility_BakeSkinningToSkinnedGeometry.cpp": [
+"BSGeometry"
+],
+"src/bshavok/BSClothUtils.cpp": [
+"ns_BSClothUtils_BSTriShapeBuffer_notifyBeginAccess::BSClothUtils::hclBuffer"
+],
+"src/bshavok/BSPistonController.f2.cpp": [
+"ns_BSPistonController_ctor_NiAVObject::NiAVObject"
+],
+"src/bshavok/bhkCharProxyController.cpp": [
+"ns_bhkCharProxyController_GetPredictedPositionImpl::bhkCharProxyController"
+],
+"src/bshavok/bhkCharProxyController.f4.cpp": [
+"ns_bhkCharProxyController_IntegrateStepImpl::bhkCharacterController"
+],
+"src/bshavok/bhkCharRigidBodyController.cpp": [
+"ns_bhkCharRigidBodyController_Init::bhkCharacterController",
+"ns_bhkCharRigidBodyController_OnContactImpulseEvent::bhkCharRigidBodyController"
+],
+"src/bshavok/bhkCharRigidBodyController.f2_2.cpp": [
+"ns_bhkCharRigidBodyController_PostCollide::bhkCharacterPointCollector"
+],
+"src/bshavok/bhkCharRigidBodyController.f4.cpp": [
+"ns_bhkCharRigidBodyController_GetPositionImpl::bhkCharRigidBodyController"
+],
+"src/bshavok/bhkCharRigidBodyController.f4_3.cpp": [
+"bhkCharacterController"
+],
+"src/bshavok/bhkCharacterController.cpp": [
+"ns_bhkCharacterController_MoveImmobile::bhkCharacterController",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController::hknpCollisionQueryCollector"
+],
+"src/bshavok/bhkCharacterController.f4.cpp": [
+"ns_bhkCharacterControllerCinfo_ctor::bhkCharacterControllerCinfo",
+"ns_bhkCharacterControllerCinfo_dtor::bhkCharacterControllerCinfo"
+],
+"src/bshavok/bhkCharacterController.f4_2.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/bshavok/bhkCharacterController.f5_4.cpp": [
+"ns_bhkCharacterController_IsStep::bhkCharacterController"
+],
+"src/bshavok/bhkNPCollisionObject.f4.cpp": [
+"ns_bhkNPCollisionObject_UpdateWorldData::NiAVObject"
+],
+"src/bshavok/bhkQuadOrientationController.cpp": [
+"hknpClosestHitCollector"
+],
+"src/bshavok/bhkQuadOrientationController.f2.cpp": [
+"ns_bhkQuadOrientationController_AddSupportHeight::bhkQuadOrientationController"
+],
+"src/bshavok/bhkWorldM.f2.cpp": [
+"bhkWorld"
+],
+"src/bsmain/BSCullingProcess.f4.cpp": [
+"ns_BSCullingProcess_Process_NiCamera::NiAVObject"
+],
+"src/bsmain/BSOcclusionBox/BSOcclusionBox_UpdateFrustumPlanes.cpp": [
+"BSOcclusionShape"
+],
+"src/bsmain/BSOcclusionPlane.f2.cpp": [
+"ns_BSOcclusionPlane_WithinFrustum::BSOcclusionShape"
+],
+"src/bsmain/BSTestObjects.f4.cpp": [
+"NiAVObject"
+],
+"src/bspathfinding/BSPathManager/PathManagerImpl_ctor.cpp": [
+"BSTCommonStaticMessageQueue"
+],
+"src/bspathfinding/MovementPathManagerAgentAvoidBox.f5.cpp": [
+"ns_IsClosedDoorOnPath_operator_call::IsClosedDoorOnPath"
+],
+"src/bsshader/BSCubeMapCamera.cpp": [
+"ns_BSCubeMapCamera_SetupTransformation::NiAVObject"
+],
+"src/bsshader/BSFadeNode.cpp": [
+"ns_BSFadeNode_dtor::NiNode"
+],
+"src/bsshader/BSLight.f2.cpp": [
+"ns_BSLight_UpdateGoboProjection::NiSceneObject"
+],
+"src/bsshader/shaders/BSDFPrePassShader/BSDFPrePassShader_CreateCommandBuffer.cpp": [
+"BSGeometry"
+],
+"src/bsshader/shaders/BSDFPrePassShader/BSDFPrePassShader_SetupGeometry.cpp": [
+"NiAVObject"
+],
+"src/bsshader/shaders/BSUtilityShader.f2.cpp": [
+"ns_BSUtilityShader_SetupGeometry::NiAVObject"
+],
+"src/bsshader/visibility/BSPrecomputedVisibility.f2.cpp": [
+"ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena::BSMultiBoundShape",
+"ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena::BSMultiBoundShape"
+],
+"src/game/ai/AIProcess_MiddleHigh.cpp": [
+"ns_AIProcess_LoadCharController::bhkCharacterController"
+],
+"src/game/ai/AIProcess_MiddleHigh.f4.cpp": [
+"ns_AIProcess_CalculateMountPosition::NiAVObject"
+],
+"src/game/ai/Actor.cpp": [
+"ns_Actor_RemoveFaction::Actor"
+],
+"src/game/ai/Actor.f4_2.cpp": [
+"ns_Actor_InitHavok::bhkCharacterControllerCinfo"
+],
+"src/game/ai/Actor.f5_4.cpp": [
+"ns_NavMeshMovement_Move::TESObjectREFR"
+],
+"src/game/ai/Actor.o2_2.cpp": [
+"ns_NiNode_ForEachChild_lambda_16f6f5d8::NiAVObject"
+],
+"src/game/ai/Actor/Actor_UpdateActor3DPosition.cpp": [
+"TESObjectREFR"
+],
+"src/game/ai/Actor/Actor_UpdatePickNodes.cpp": [
+"NiAVObject"
+],
+"src/game/ai/Interactions.f4.cpp": [
+"ns_MountInteraction_EndMountState::NiAVObject"
+],
+"src/game/ai/PlayerCharacter.cpp": [
+"ns_PlayerCharacter_CalculateLOSLocation::TESObjectREFR",
+"ns_PlayerCharacter_InitiateCannibalPackage::PlayerCharacter",
+"ns_PlayerCharacter_UpdateScenegraph::NiAVObject"
+],
+"src/game/ai/PlayerCharacter.f5_2.cpp": [
+"ns_PlayerCharacter_UpdateActor3DPosition::NiAVObject"
+],
+"src/game/ai/PlayerCharacter.f5_3.cpp": [
+"NiAVObject"
+],
+"src/game/ai/PlayerCharacter/PlayerCharacter_GetDropPoint.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/game/ai/PlayerCharacter_Combat.f2.cpp": [
+"ns_PlayerCharacter_CanEnterIronSights::PlayerCharacter"
+],
+"src/game/ai/ViewCaster.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster::hknpCollisionQueryCollector"
+],
+"src/game/ai/ViewCaster.f5_2.cpp": [
+"hknpClosestHitCollector"
+],
+"src/game/ai/camera/ThirdPersonState.f5_2.cpp": [
+"ns_ThirdPersonState_Update::Actor"
+],
+"src/game/ai/camera/ThirdPersonState.f5_3.cpp": [
+"ns_ThirdPersonState_UpdateAnimationDelta::NiAVObject"
+],
+"src/game/ai/combat/BeamProjectile/BeamProjectile_UpdateImpl.cpp": [
+"NiAVObject"
+],
+"src/game/ai/combat/CombatPathBuilder.cpp": [
+"ns_AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_ctor::AStarSearch"
+],
+"src/game/ai/combat/CombatPathUtilities.cpp": [
+"ns_CalculateRelativeSpeed::Actor"
+],
+"src/game/ai/combat/CombatUtilities.cpp": [
+"ns_CombatUtilities_CalculateBoundDistanceSquared_NiPoint3::TESObjectREFR",
+"ns_ProjectileLOSCollector_addHit::hknpCollisionQueryCollector"
+],
+"src/game/ai/combat/CombatUtilities.f2.cpp": [
+"ns_CombatUtilities_CalculateClosestProjectileLocation::Projectile"
+],
+"src/game/ai/combat/Explosion.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_Explosion::hknpCollisionQueryCollector"
+],
+"src/game/ai/combat/Explosion.f4.cpp": [
+"ns_Explosion_lambda_306420c5_operator_call::hknpCollisionQueryCollector"
+],
+"src/game/ai/combat/Explosion/Explosion_FindTargets.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/game/ai/combat/FlameProjectile.f2.cpp": [
+"ns_FlameProjectile_RunTargetPick::Projectile"
+],
+"src/game/ai/combat/FlameProjectile/FlameProjectile_UpdateImpl.cpp": [
+"NiAVObject"
+],
+"src/game/ai/combat/HitData.f5.cpp": [
+"ns_HitData_SetTargetedLimb::NiAVObject"
+],
+"src/game/ai/combat/Projectile.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_Projectile::hknpCollisionQueryCollector"
+],
+"src/game/ai/combat/VATS.f2.cpp": [
+"ns_VATSCameraContext_UpdateCurrentCameraAction::TESObjectREFR"
+],
+"src/game/interface/Inventory3DManager.cpp": [
+"ns_Inventory3DManager_StoreModelPosition::NiAVObject"
+],
+"src/game/interface/Inventory3DManager.f2.cpp": [
+"ns_Inventory3DManager_CenterOnBoundCenter::NiAVObject",
+"ns_Inventory3DManager_lambda_cf545824_operator_call::BSGeometry"
+],
+"src/game/interface/menus/LoadingMenu.f2.cpp": [
+"ns_LoadingMenu_lambda_b09249c7_operator_call::BSGeometry"
+],
+"src/game/interface/menus/VATSMenu.f4.cpp": [
+"ns_VATSMenu_lambda_4aff7326_operator_call::TESObjectREFR"
+],
+"src/game/magic/TelekinesisEffect.f4_2.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/game/misc/DeferredDeleter.f4.cpp": [
+"ns_CleanupQueue_dtor_ReferenceQueuePolicy::ProcessQueuePolicyBase",
+"ns_CleanupQueue_dtor_TempEffectQueuePolicy::ProcessQueuePolicyBase"
+],
+"src/game/misc/DeferredDeleter/CleanupQueue_ctor.cpp": [
+"ProcessQueuePolicyBase"
+],
+"src/game/misc/Main.f5_2.cpp": [
+"ns_Main_OnIdle_UpdateHighActorsArraySorted::Actor"
+],
+"src/game/script/BGSGameScriptUtils.cpp": [
+"ns_GameScript_GetPositionWithNode::TESObjectREFR"
+],
+"src/game/script/bindings/BGSTESObjectREFRBindings.f4.cpp": [
+"ns_GameScript_MoveObjectTo::TESObjectREFR"
+],
+"src/gamebryo/corelibs/nicollision/NiOBBRoot.cpp": [
+"ns_NiOBBRoot_Transform::NiOBBRoot",
+"ns_NiOBBRoot_ctor::NiOBBRoot"
+],
+"src/gamebryo/corelibs/nimain/BSLODTriShape.f4.cpp": [
+"Ctor_NiTriShape_ctor"
+],
+"src/gamebryo/corelibs/nimain/BSSegmentedTriShape.f4.cpp": [
+"ns_BSSegmentedTriShape_CreateClone::Ctor_NiTriShape_ctor"
+],
+"src/gamebryo/corelibs/nimain/NiBillboardNode.cpp": [
+"ns_NiBillboardNode_CreateClone::NiNode_ctor_",
+"ns_NiBillboardNode_UpdateWorldData::NiAVObject"
+],
+"src/gamebryo/corelibs/nimain/NiCamera.cpp": [
+"ns_NiCamera_UpdateWorldBound::NiAVObject"
+],
+"src/gamebryo/corelibs/nimain/NiDirectionalLight.f4.cpp": [
+"ns_NiDirectionalLight_CreateClone::Ctor_NiLight_ctor"
+],
+"src/gamebryo/corelibs/nimain/NiGeometry.f2.cpp": [
+"ns_NiGeometry_UpdateWorldBound::NiAVObject"
+],
+"src/gamebryo/corelibs/nimain/NiLight.f2.cpp": [
+"ns_NiLight_UpdateWorldBound::NiAVObject"
+],
+"src/gamebryo/corelibs/nimain/NiPointLight.f4.cpp": [
+"Ctor_NiLight_ctor"
+],
+"src/gamebryo/corelibs/nimain/NiSwitchNode.cpp": [
+"ns_NiSwitchNode_ctor::NiNode_ctor_"
+],
+"src/gamebryo/corelibs/niparticle/NiMeshPSysData.cpp": [
+"ns_NiMeshPSysData_CreateClone::NiPSysData"
+],
+"src/gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp": [
+"NiParticleSystem_ctor_"
+],
+"src/shared/ai/BGSAIWorldLocationPrimitive.cpp": [
+"ns_BGSAIWorldLocationPrimitive_ctor::BGSAIWorldLocationPrimitive"
+],
+"src/shared/ai/BGSAIWorldLocationPrimitive.f2.cpp": [
+"BGSAIWorldLocationPrimitive"
+],
+"src/shared/ai/BGSAIWorldLocationPrimitive.f5.cpp": [
+"ns_BGSAIWorldLocationPrimitive_Resolve::BGSAIWorldLocationPrimitive"
+],
+"src/shared/camera/CameraCaster.cpp": [
+"ns_CameraCollisionRigImpl_ProcessSamples::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_CameraCaster::hknpCollisionQueryCollector"
+],
+"src/shared/camera/CameraCaster.f4.cpp": [
+"ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_CameraCaster::hknpCollisionQueryCollector",
+"ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_CameraCaster::hknpCollisionQueryCollector"
+],
+"src/shared/extradata/ExtraDataObjects.cpp": [
+"ns_ExtraAttachedArrows3D_DataItem_LoadGame::NiAVObject"
+],
+"src/shared/facegen/BSFaceGenManager.cpp": [
+"ns_BSFaceGenManager_HasNextPendingCustomization::BSTCommonStaticMessageQueue"
+],
+"src/shared/facegen/BSFaceGenManager.f4_2.cpp": [
+"BSTCommonStaticMessageQueue"
+],
+"src/shared/havok/BGSConveyorBelt.cpp": [
+"ns_BGSConveyorBelt_ConveyorBelt_OnDetach::ConveyorBelt"
+],
+"src/shared/havok/HeightFieldCaster.cpp": [
+"ns_hknpAllHitsCollector_reset::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster::hknpCollisionQueryCollector"
+],
+"src/shared/havok/HeightFieldCaster/HeightFieldCaster_operator_call.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/shared/havok/TESTrapListener.f4.cpp": [
+"ns_ActiveTriggers_BodyLeftTrigger::ActiveTriggers::hknpCollisionQueryCollector"
+],
+"src/shared/havok/TEShavokUtilities.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities::hknpCollisionQueryCollector"
+],
+"src/shared/havok/TEShavokUtilities.f4.cpp": [
+"ns_TEShavokUtilities_lambda_f5df66df_operator_call::hknpCollisionQueryCollector"
+],
+"src/shared/havok/TEShavokUtilities.o2.cpp": [
+"ns_hknpShapeQueryInterface_getClosestPoints_hknpShapeQueryInfo::hknpCollisionQueryCollector"
+],
+"src/shared/misc/BGSDecalManager.f4.cpp": [
+"ns_BGSDecalManager_AddDecal::PlayerCharacter"
+],
+"src/shared/misc/BGSInteractionUtils/InteractionUtils_SphereCast.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/shared/misc/BSAttachRefController.cpp": [
+"ns_BSAttachRefController_ComputeWorldTransform::NiAVObject"
+],
+"src/shared/misc/GlobalFunc.cpp": [
+"ns_CullChildMarkersFunctor_operator_call_GlobalFunc::NiAVObject",
+"ns_RecurseAndGetObjectByIndexInSceneGraph::NiAVObject"
+],
+"src/shared/misc/RagDollData.cpp": [
+"ns_BSVisit_TraverseScenegraphNPCollision_lambda_10e70517::NiAVObject",
+"ns_RagDollData_UpdateRagDollDataFromBip01Node::NiAVObject",
+"ns_RagDollData_UpdateRagDollDataFromNode::NiAVObject"
+],
+"src/shared/misc/Workshop.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop::hknpCollisionQueryCollector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop::hknpCollisionQueryCollector"
+],
+"src/shared/misc/Workshop.f4_2.cpp": [
+"ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop::hknpCollisionQueryCollector",
+"ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop::hknpCollisionQueryCollector",
+"ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop::hknpCollisionQueryCollector",
+"ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop::hknpCollisionQueryCollector"
+],
+"src/shared/misc/Workshop.f4_6.cpp": [
+"ns_CalcPreferredGrabPtWS::TESObjectREFR"
+],
+"src/shared/misc/Workshop.o2_2.cpp": [
+"ns_Workshop_hknpCheckShelterHitsCollector_addHit::hknpAllHitsCollector",
+"ns_Workshop_hknpCheckShelterHitsCollector_reset::hknpAllHitsCollector",
+"ns_Workshop_hknpClosestConnectPointCollector_SetParentConnectPoint::hknpUniqueBodyIdHitCollector",
+"ns_Workshop_hknpClosestConnectPointCollector_addHit::hknpCollisionQueryCollector",
+"ns_Workshop_hknpWorkshopIntersectCollector_addHit::hknpCollisionQueryCollector"
+],
+"src/shared/misc/Workshop/Workshop_GetGroundInfo.cpp": [
+"hknpCollisionQueryCollector"
+],
+"src/shared/misc/Workshop/Workshop_hknpWorkshopCastCollector_addHit.cpp": [
+"hknpClosestHitCollector"
+],
+"src/shared/sky/Moon.f4.cpp": [
+"ns_Moon_Init::NiNode"
+],
+"src/shared/speedtree/BSTreeManager.f4.cpp": [
+"ns_BSTreeManager_UpdateTreeVisibility::NiAVObject"
+],
+"src/shared/tempeffects/BSDismemberUtils.cpp": [
+"ns_BSDismember_CalculateBoneOriginOffset_Actor::NiAVObject"
+],
+"src/shared/tesforms/gameplay/TESConditionFunctions.f2.cpp": [
+"ns_Script_GetHeadingAngleConditionFunction::TESObjectREFR"
+],
+"src/shared/tesforms/gameplay/TESScriptFunctions_Console.cpp": [
+"ns_Script_RenderTestHereFunction::NiAVObject"
+],
+"src/shared/tesforms/objects/BGSAddonNode/InitAddonLoopingSound.cpp": [
+"NiAVObject"
+],
+"src/shared/tesforms/world/TESObjectCELL.f2.cpp": [
+"ns_CELLJobs_TransUpdateFunctor_operator_call::NiAVObject"
+],
+"src/shared/tesforms/world/TESObjectCELL.f4.cpp": [
+"ns_TESObjectCELL_GetWaterHeightForLoadedData::hknpCollisionQueryCollector"
+],
+"src/shared/tesforms/world/TESObjectCELL.o2.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectCELL::hknpCollisionQueryCollector"
+],
+"src/shared/tesforms/world/TESObjectREFR.o2.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectREFR::hknpCollisionQueryCollector"
+],
+"src/shared/tesforms/world/TESObjectREFR/TESObjectREFR_Load3D.cpp": [
+"TESObjectREFR"
+],
+"src/shared/tesforms/world/TESObjectREFR/TESObjectREFR_LoadHavokData.cpp": [
+"NiAVObject"
+],
+"src/shared/tesforms/world/TESObjectREFR/TESObjectREFR_RebuildBendableSpline.cpp": [
+"TESObjectREFR"
+],
+"src/shared/water/TESWater.cpp": [
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_TESWater::hknpCollisionQueryCollector"
+],
+"include/types/NiOBBRoot.h": [
+"NiOBBRoot"
+],
+"include/types/bhkCharacterControllerCinfo.h": [
+"bhkCharacterControllerCinfo"
+]
+}

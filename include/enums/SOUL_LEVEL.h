@@ -1,0 +1,14 @@
+// SOUL_LEVEL
+// src: PC_PDB_2019
+#pragma once
+
+enum SOUL_LEVEL
+{
+    SOUL_NONE,
+    SOUL_PETTY,
+    SOUL_LESSER,
+    SOUL_COMMON,
+    SOUL_GREATER,
+    SOUL_GRAND,
+    SOUL_LEVEL_COUNT,
+};

@@ -1,0 +1,16 @@
+// Functions of bnet/IUgcUploader in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include <intrin.h>
+
+// @f4 0x142616e60
+// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
+
+extern "C" {
+    extern char bnet_IUgcUploader_vftable[];
+}
+
+void bnet_IUgcUploader_dtor(void* self)
+{
+    *(void**)self = bnet_IUgcUploader_vftable;
+}

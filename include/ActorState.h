@@ -7,6 +7,8 @@
 #include "WEAPON_STATE.h"
 
 // game/ai/actorstate.h:36  (size 0x10)
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class ActorState : public IMovementState
 {
 public:
@@ -45,4 +47,73 @@ public:
     unsigned int nInteractingState : 2;
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool SetSitSleepState(int);
+    int GetSitSleepState() const;
+    bool IsSleeping();
+    bool SetFlyState(int);
+    int GetFlyState() const;
+    bool GetFlying() const;
+    bool IsInFlyMoveState() const;
+    bool SetLifeState(int);
+    int GetLifeState() const;
+    bool SetKnockState(int);
+    int GetKnockState() const;
+    int GetMeleeAttackState() const;
+    bool SetHeadTracking(bool);
+    bool GetWeaponMagicDrawn() const;
+    WEAPON_STATE GetWeaponState() const;
+    bool SetWantBlocking(bool);
+    bool IsStaggered() const;
+    bool SetStaggered(bool);
+    bool IsRecoiling() const;
+    bool SetSneaking(bool);
+    bool GetSneaking() const;
+    bool SetSwimming(bool);
+    bool GetSwimming() const;
+    bool SetMoveMode(unsigned short);
+    bool GetMoveMode(unsigned short) const;
+    unsigned short GetMoveMode() const;
+    unsigned short GetMoveModeForMaxSpeed(unsigned char);
+    bool SetForceRun(bool);
+    bool GetForceRun() const;
+    bool SetForceSneak(bool);
+    bool GetForceSneak() const;
+    bool SetInWrongProcessLevel(bool);
+    bool GetInWrongProcessLevel() const;
+    void SetStance(int);
+    int GetStance() const;
+    int GetStanceModifier() const;
+    bool IsHidingBehindCover() const;
+    bool IsAttackingFromCover() const;
+    void SetGunState(int, bool);
+    int QGunState() const;
+    bool QGunSighted() const;
+    int QInteractingState() const;
+    bool DoSetMoveMode(unsigned short);
+    bool DoSetMoveModeBits(unsigned short);
+    bool DoClearMoveModeBits(unsigned short);
+    bool DoGetMoveMode(unsigned short) const;
+    unsigned short DoGetMoveMode() const;
+    bool DoGetMoveModeBits(unsigned short) const;
+    void SaveGame(BGSSaveFormBuffer *);
+    void LoadGame(BGSLoadFormBuffer *);
+    void Revert(BGSLoadFormBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetTalkingToPlayer() const;
+    bool GetHeadTracking() const;
+    bool IsDrawingWeapon() const;
+    bool GetAllowedToFly() const;
+    bool SetSprinting(bool);
+    bool GetRunning() const;
+    bool IsCrouching() const;
+    bool IsInCover() const;
+    bool IsInEdgeCover() const;
+    void SetReloading(bool);
+    bool QGunLowered() const;
+    void SetInteractingState(int);
 };

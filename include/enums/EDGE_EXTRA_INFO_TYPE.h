@@ -1,0 +1,12 @@
+// EDGE_EXTRA_INFO_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+enum EDGE_EXTRA_INFO_TYPE
+{
+    EIT_INVALID = -1,
+    EIT_PORTAL,
+    EIT_LEDGE_UP,
+    EIT_LEDGE_DOWN,
+    EIT_ENABLE_DISABLE_PORTAL,
+};

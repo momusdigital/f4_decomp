@@ -1,0 +1,10 @@
+// RAYCAST_REQUEST_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+enum RAYCAST_REQUEST_TYPE
+{
+    RCRT_START,
+    RCRT_GOAL,
+    RCRT_NOMESH,
+};

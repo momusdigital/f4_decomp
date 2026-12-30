@@ -1,7 +1,7 @@
 #pragma once
 // Havok 2014.1 planar geometry and hkSimdInt shared header (hk2014_1_0_r1 SDK text, allowed since 21 Nov 2026).
 // Contributed by DovaSinS (f4decomp.com), kit 2026-11-24.2. Units whose float comparison mask table sits elsewhere
-// define HK_MASKTOCMP_F (e.g. DAT_142ea18f0 or DAT_142eab980) before including it.
+// define HK_MASKTOCMP_F (e.g. hkVector4fComparison_maskToComparison_hkcdPlanarGeometry or hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D) before including it.
 // Extracted from shipped Havok 2014.1 SDK source; real MSVC intrinsics headers.
 // hkVector4f keeps the SDK's user copy constructor by default (units verified with it rely on it). The game's Havok was
 // built with HK_DISABLE_MATH_CONSTRUCTORS: a unit that needs that form writes #define HK_DISABLE_MATH_CONSTRUCTORS first
@@ -24159,14 +24159,14 @@ __forceinline void hkVector4f::store(hkFloat16* p) const
 
 
 #ifndef HK_MASKTOCMP_F
-#define HK_MASKTOCMP_F DAT_142eac0c0   // float mask table: per unit (DAT_142ea18f0, DAT_142eab980, ...); define it before including
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometryPredicates   // float mask table: per unit (hkVector4fComparison_maskToComparison_hkcdPlanarGeometry, hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D, ...); define it before including
 #endif
 #if defined(HKMASKALIGN_SPECIAL_MEMBERS)   // opt-in (8 Dec 2026): the SDK declares the mask table HK_ALIGN16 (hkSseVector4Comparison.inl)
 extern "C" { extern __declspec(align(16)) const hkInt32 HK_MASKTOCMP_F[16*4]; }
 #else
 extern "C" { extern const hkInt32 HK_MASKTOCMP_F[16*4]; }
 #endif
-extern "C" { extern const __m128i DAT_142c49190; extern const __m128i DAT_142ea1b10; extern const hkInt32 HK_MASKTOCMP_F[16*4]; }
+extern "C" { extern const __m128i xmm_80000000800000008000000080000000; extern const __m128i xmm_ffffffffffffffffffffffffffffffff; extern const hkInt32 HK_MASKTOCMP_F[16*4]; }
 
 __forceinline  const hkVector4fComparison __cdecl hkVector4fComparison::convert(const hkVector4fMask& x)
 {
@@ -28874,11 +28874,11 @@ __forceinline void hkVector4d::store(hkFloat16* p) const
 
 
 // 14 Dec 2026 (RedWatchWanderer): the double mask table is a per-object copy too (hkVector4dComparison, like the float
-// table above): define HK_MASKTOCMP_D to this unit's copy (e.g. DAT_142e06b80, DAT_142df1200) before including.
-// The default is DAT_142ea18b0, as before. A unit that sets it declares that table 16-byte aligned (the SDK's HK_ALIGN16).
+// table above): define HK_MASKTOCMP_D to this unit's copy (e.g. hkVector4dComparison_maskToComparison_hkQuaterniond, hkVector4dComparison_maskToComparison_hkMatrix4Util) before including.
+// The default is hkVector4dComparison_maskToComparison_hkcdPlanarGeometry, as before. A unit that sets it declares that table 16-byte aligned (the SDK's HK_ALIGN16).
 #ifndef HK_MASKTOCMP_D
-#define HK_MASKTOCMP_D DAT_142ea18b0
-extern "C" const hkInt64 DAT_142ea18b0[4*2];
+#define HK_MASKTOCMP_D hkVector4dComparison_maskToComparison_hkcdPlanarGeometry
+extern "C" const hkInt64 hkVector4dComparison_maskToComparison_hkcdPlanarGeometry[4*2];
 #else
 extern "C" { extern __declspec(align(16)) const hkInt64 HK_MASKTOCMP_D[4*2]; }
 #endif

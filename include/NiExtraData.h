@@ -11,6 +11,9 @@
 #include "NiObject.h"
 
 // gamebryo/corelibs/nimain/niextradata.h  (size 0x18)
+class BSFixedString;
+class NiCloningProcess;
+class NiObject;
 class NiExtraData : public NiObject
 {
 public:
@@ -31,4 +34,15 @@ public:
     virtual bool IsCloneable() const;          // slot 43 (+0x158)
 
     BSFixedString m_kName;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiExtraData *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    const BSFixedString &GetName() const;
+    void SetName(const BSFixedString &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearName();
 };

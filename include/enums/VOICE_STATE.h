@@ -1,0 +1,14 @@
+// VOICE_STATE
+// src: PC_PDB_2019
+#pragma once
+
+enum VOICE_STATE
+{
+    VOICE_NONE,
+    VOICE_REQUEST,
+    VOICE_START,
+    VOICE_CONTINUE,
+    VOICE_PRECAST,
+    VOICE_POSTCAST,
+    VOICE_FAIL,
+};

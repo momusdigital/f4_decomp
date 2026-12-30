@@ -13,6 +13,13 @@ class BSNavmeshInfo;
 class BSTArrayHeapAllocator;
 template<class T0, class T1> class BSTArray;
 
+struct BSFastNavmeshTriLocation;
+class BSNavmesh;
+class BSPathingStreamRead;
+class BSPathingStreamWrite;
+struct FindTriangleForLocationFilter;
+class NiPoint2;
+class NiPoint3;
 class BSPathingLocation
 {
 public:
@@ -23,4 +30,46 @@ public:
     unsigned short usTriangle;   // 0x28
     unsigned char uiFlags;   // 0x2a
     unsigned char uiClientData;   // 0x2b
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetNavMeshInfo(const BSNavmeshInfo *);
+    void SetLocation(const NiPoint3 &);
+    void SetTriangleIndex(unsigned short);
+    bool GetNavMeshZRange(NiPoint2 &) const;
+    const NiPoint3 &GetLocation() const;
+    const BSNavmeshInfo *GetBestNavMeshInfo() const;
+    BSNavmesh *GetNavMesh() const;
+    bool GetNavMeshAndTriangle(BSNavmesh *&, unsigned short &) const;
+    bool GetFastNavMeshTriLocation(BSFastNavmeshTriLocation &) const;
+    bool HasNavMeshData() const;
+    bool ResolveNavMeshInfo(FindTriangleForLocationFilter &);
+    bool ResolveNavMeshInfo();
+    bool ForceResolveNavMeshInfo(FindTriangleForLocationFilter &);
+    bool ForceResolveNavMeshInfo();
+    bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter &);
+    bool ResolveToClosestNavmeshAndTriangle();
+    bool ResolveNavMeshInfoOnly();
+    bool ResolveNavMeshLocation(FindTriangleForLocationFilter &);
+    bool ResolveNavMeshLocation();
+    void SetUnused();
+    bool GetIsValid() const;
+    bool IsLoaded() const;
+    void ClearTriangleData();
+    bool IsValidLocation(float);
+    float GetNavMeshHeightOffset();
+    bool IsCloseTo(const BSPathingLocation &, float) const;
+    bool IsWaterLocation(bool);
+    void SetClientByteMasked(unsigned char, unsigned char);
+    void Read(BSPathingStreamRead &);
+    void Write(BSPathingStreamWrite &) const;
+    void SetupData(const BSPathingLocation &, FindTriangleForLocationFilter &);
+    bool AreAllMeshesReachable() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QUnused() const;
+    bool QValid() const;
+    bool IsAttached() const;
+    bool IsTraversable(const unsigned char);
 };

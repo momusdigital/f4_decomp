@@ -15,9 +15,21 @@ class NiExtraDataContainer;
 class NiTimeController;
 
 // gamebryo/corelibs/nimain/niobjectnet.h  (size 0x28)
+class BSFixedString;
+class NiCloningProcess;
+class NiExtraData;
+class NiRTTI;
 class NiObjectNET : public NiObject
 {
 public:
+    // src: PC_PDB_2019
+    enum CopyType
+    {
+        COPY_NONE,
+        COPY_EXACT,
+        COPY_UNIQUE,
+    };
+
     // the slots of NiObject this class overrides: the same slots, so the table does not change. They are declared so
     // that a qualified call, NiObjectNET::LoadBinary(...), reaches this class and not NiObject.
     virtual ~NiObjectNET();                                  // slot 0  (+0x0)
@@ -33,6 +45,28 @@ public:
     BSFixedString m_kName;                          // 0x10
     NiPointer<NiTimeController> m_spControllers;    // 0x18
     NiExtraDataContainer* pExtra;                   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiObjectNET *, NiCloningProcess &);
+    void SetName(BSFixedString &&);
+    void SetName(const BSFixedString &);
+    const BSFixedString &GetName() const;
+    unsigned short GetExtraDataSize() const;
+    bool AddExtraData(NiExtraData *);
+    bool AddExtraData(const BSFixedString &, NiExtraData *);
+    NiExtraData *GetExtraData(const BSFixedString &) const;
+    NiExtraData *GetExtraDataAt(unsigned short) const;
+    bool RemoveExtraData(const BSFixedString &);
+    void RemoveAllExtraData();
+    void PrependController(NiTimeController *);
+    void SetControllers(NiTimeController *);
+    NiTimeController *GetControllers() const;
+    void RemoveController(NiTimeController *);
+    void RemoveAllControllers();
+    bool InsertExtraData(NiExtraData *);
+    NiTimeController *GetController(const NiRTTI *) const;
+    void MoveExtraDataFrom(NiObjectNET &);
 };
 
 // Layout verification (4 PC_PDB_2019 sizeof/offsetof static_asserts; offsetof comes from f4_common.h)

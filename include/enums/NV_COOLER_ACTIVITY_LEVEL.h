@@ -1,0 +1,9 @@
+// NV_COOLER_ACTIVITY_LEVEL
+// src: PC_PDB_2019
+#pragma once
+
+enum NV_COOLER_ACTIVITY_LEVEL
+{
+    NVAPI_INACTIVE,
+    NVAPI_ACTIVE,
+};

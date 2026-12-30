@@ -33,6 +33,11 @@ template<class T0, class T1> struct BSTDefaultScatterTable;
 template<class T0, class T1, template<class, class> class T2> class BSTHashMap;
 
 // shared/formcomponents/tesform.h:263  (size 0x20)
+class Actor;
+class BGSLoadGameBuffer;
+class BSFixedStringCS;
+class BaseFormComponent;
+class BGSSaveGameBuffer;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -116,4 +121,112 @@ public:
     unsigned short sInGameFormFlags;   // 0x18
     unsigned char cFormType;   // 0x1a
     unsigned char pad_001b[0x5];
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitializeDataAllComponents();
+    void ClearDataAllComponents();
+    void LoadData(TESFile *, void *, unsigned short);
+    static void MakeUniqueEditorID(char *, unsigned int, bool, const char *, unsigned int);
+    void ForceChange(int);
+    void InitItem();
+    static ENUM_FORM_ID GetFormTypeByNumericID(unsigned int);
+    static TESForm *GetFormByNumericID(unsigned int);
+    static TESForm *GetFormByEditorID(const char *);
+    static TESForm *GetFormByEditorID(const BSFixedStringCS &);
+    static TESForm *GetFormByEditorID(const BSFixedString &);
+    static void ReserveUnloadedFormID(unsigned int);
+    static void LoadGameUnloadedFormData(BGSLoadGameBuffer *);
+    TESFile *GetFile(int) const;
+    void SetFile(TESFile *);
+    unsigned int GetFileCount();
+    static const char *GetFormTypeString(ENUM_FORM_ID);
+    const char *GetFormTypeString() const;
+    static ENUM_FORM_ID GetFormTypeFromFormString(unsigned int);
+    static void ChunkIDToString(CHUNK_ID, char *, unsigned int);
+    void RemoveFromDataStructures();
+    bool GetDelete() const;
+    bool GetInitialized() const;
+    void SetNeedToChangeProcess(bool);
+    void SetHasSpokenFlag(bool);
+    void SetHavokDeath(bool);
+    bool GetBorderRegion() const;
+    bool GetTemporary() const;
+    bool GetPersistentFlag() const;
+    void SetInPlaceableWater(bool);
+    bool IsLooseMod() const;
+    void SetFormRetainsID(bool);
+    bool IsCreated() const;
+    bool GetDeleted() const;
+    void SetInitialized(bool);
+    void SetKnownFlag(bool);
+    void SetFireOff(bool);
+    void SetTemporary();
+    bool GetDisabled() const;
+    void SetDisabled(bool);
+    bool GetDisabledOrDeleted() const;
+    void SetDestroyed(bool);
+    void SetDestructible(bool);
+    const Actor *IsActor() const;
+    Actor *IsActor();
+    bool IsDefaultForm() const;
+    static bool IsDefaultForm(unsigned int);
+    void LoadVMData(TESFile *) const;
+    void LoadSoundTagComponent(TESFile *);
+    void LoadForm(TESFile *);
+    void CopyAllComponents(TESForm *);
+    void SetFormFlags(unsigned int, bool);
+    bool CheckInGameFormFlags(unsigned short) const;
+    void SetInGameFormFlags(unsigned short, bool);
+    static void AddCompileIndex(unsigned int &, TESFile *);
+    static void ReleaseFormDataStructures();
+    BaseFormComponent *GetFormComponent(unsigned int);
+    const BaseFormComponent *GetFormComponent(unsigned int) const;
+    static void InitializeFormDataStructures();
+    void FreeFormBuffer();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *GetFormTypeName() const;
+    static const char *GetFormTypeName(unsigned char);
+    static BaseFormComponent *GetFormComponentFromForm(TESForm *, unsigned int, unsigned int);
+    unsigned int GetDataSizeAdded();
+    static bool IsUnloadedFormID(unsigned int);
+    static void SaveGameUnloadedFormData(BGSSaveGameBuffer *);
+    static void RevertUnloadedFormData(BGSLoadGameBuffer *);
+    static TESForm *GetFormByString(const char *, char);
+    TESFile *GetOwnerMaster() const;
+    bool IsInFile(TESFile *);
+    ENUM_FORM_ID GetFormType() const;
+    void SetFormType(ENUM_FORM_ID);
+    static ENUM_FORM_ID GetFormTypeFromString(const char *);
+    bool GetUnlocked() const;
+    bool QUsedAsMovingPlatform() const;
+    bool GetNonOccluder() const;
+    bool GetNoAIAcquire() const;
+    bool GetReflectedByAutoWater() const;
+    bool GetChildCanUse() const;
+    bool GetInPlaceableWater();
+    bool GetHiResFirstPerson() const;
+    static bool CanBeOnLocalMap(ENUM_FORM_ID);
+    bool GetMustBeVisibleDistant() const;
+    bool GetResetDestruct() const;
+    bool GetVATSTargetOverride() const;
+    void SetIgnore(bool);
+    void SetUnlockedFlag(bool);
+    void SetTreatAsPowerFlag(bool);
+    void SetRandomAnim(bool);
+    void SetIgnoreFriendlyHits(bool);
+    void SetObstacle(bool);
+    void SetNoAIAcquire(bool);
+    void SetReflectedByAutoWater(bool);
+    void SetLockMultiBound(bool);
+    void SetChildCanUse(bool);
+    void SetPersistentFlag(bool);
+    void SetEmpty(bool);
+    void SetResetDestruct(bool);
+    void SetVATSTargetOverride(bool);
+    void SetHasResults(bool);
+    void InitAllComponents();
+    bool FormIDMatchesWithoutIndex(unsigned int) const;
 };

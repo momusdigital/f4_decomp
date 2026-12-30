@@ -17,6 +17,7 @@
 #pragma once
 #include "f4_common.h"
 #include "NiRefObject.h"
+template<class T> class NiPointer;
 
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
@@ -89,4 +90,24 @@ public:
     virtual NiObjectGroup* GetGroup() const;                           // slot 37 (+0x128)
     virtual void SetGroup(NiObjectGroup* apGroup);                     // slot 38 (+0x130)
     virtual NiControllerManager* IsNiControllerManager();              // slot 39 (+0x138)
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsExactKindOf(const NiRTTI *) const;
+    static bool IsExactKindOf(const NiRTTI *, const NiObject *);
+    bool IsKindOf(const NiRTTI *) const;
+    static bool IsKindOf(const NiRTTI *, const NiObject *);
+    NiObject *DynamicCast(const NiRTTI *) const;
+    static NiObject *DynamicCast(const NiRTTI *, const NiObject *);
+    void CopyMembers(NiObject *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    NiObject *Clone(NiCloningProcess &);
+    NiObject *Clone();
+    NiObject *CreateSharedClone(NiCloningProcess &);
+    void CreateDeepCopy(NiPointer<NiObject> &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsFinalKindOf(const NiRTTI *) const;
+    static bool IsFinalKindOf(const NiRTTI *, const NiObject *);
 };

@@ -8,6 +8,8 @@
 #pragma once
 #include "f4_common.h"
 
+class hkQsTransformf;
+class hkbGeneratorPartitionInfo;
 class hkbGeneratorOutput
 {
 public:
@@ -15,4 +17,33 @@ public:
 
     Tracks* m_tracks;   // 0x0
     bool m_deleteTracks;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void clearTracks();
+    void setValid(int);
+    bool isValid(int) const;
+    bool trackExists(int) const;
+    const float *getTrackDataReal(int) const;
+    const hkQsTransformf *getTrackDataQsTransform(int) const;
+    const hkQsTransformf &getWorldFromModel() const;
+    const hkQsTransformf &getExtractedMotion() const;
+    const hkQsTransformf *getPoseLocal() const;
+    const float *getBoneWeights() const;
+    const hkbGeneratorPartitionInfo &getPartitionInfo() const;
+    int getNumTracks() const;
+    int getNumPoseLocal() const;
+    int getNumBoneWeights() const;
+    int getNumData(int) const;
+    int getCapacity(int) const;
+    float *accessTrackDataReal(int);
+    hkQsTransformf *accessTrackDataQsTransform(int);
+    hkQsTransformf &accessWorldFromModel();
+    hkQsTransformf &accessExtractedMotion();
+    hkQsTransformf *accessPoseLocal();
+    float *accessBoneWeights();
+    hkbGeneratorPartitionInfo &accessPartitionInfo();
+    bool isPoseAdditive() const;
+    void setPoseLocalDense();
+    void clearPoseData();
 };

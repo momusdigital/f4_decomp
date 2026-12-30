@@ -16,7 +16,7 @@ The project was run on [f4decomp.com](https://f4decomp.com), after the same work
 
 - Functions matched: 273,058 of 273,101.
 - Bytes matched: 39,782,651 of 39,784,765.
-- Listed in this repository: 269,826 functions in 27,037 files. The others in the count are small pieces the compiler makes from their parent
+- Listed in this repository: 269,826 functions in 15,000 files. The others in the count are small pieces the compiler makes from their parent
   function (cleanup code and thunks) and have no source of their own.
 
 The 43 functions still missing are pieces nobody has been able to write as normal source, mostly linker stubs and code from Microsoft's runtime library.
@@ -27,9 +27,10 @@ exception-handling data and counts it apart: 112 functions (`tools/exception_dat
 **It runs.** [f4_decomp_exe](https://github.com/momusdigital/f4_decomp_exe) links all of this source into one image, checks each function again, and builds an
 executable from your own copy of the game that runs these functions in place of the game's code. The game's data stays your own copy's.
 
-**It does not read like the original source yet.** Most functions were matched on their own, so each sits in a namespace named after its address
-(`f4m_<address>`) with its own copy of the types it uses, and those copies can disagree. Many names are placeholders (`FUN_<address>`). Turning them into
-shared headers, real names and the original file layout is the largest piece of work left, and a good place to help.
+**It does not read like the original source yet.** Files, globals and most functions carry their original names where the 1.10.155 PDB (moved to
+1.10.163 addresses) has them. Some functions still have a made-up name, often inside a namespace with the original one. Most were matched on their own:
+each sits in a namespace named after it (`ns_<function>`) with its own copy of the types it uses, and those copies can disagree. Turning them into
+shared headers, with real member and parameter names, is the largest piece of work left, and a good place to help.
 
 ## What you need
 
@@ -81,15 +82,28 @@ The clone must have both commits. A large plan has more than one shard: run each
 
 | Path | What it holds |
 |---|---|
-| `src/f4staging/` | Functions grouped by address and compiler options, not yet in the file they came from. |
-| `src/f4global/` | Functions that compile as ordinary source, one per file. |
-| `src/vs2008/`, `src/vs2010/` | Library code the game's makers built with older compilers. |
+| `src/game/`, `src/shared/`, `src/bs*/`, `src/gamebryo/`, `src/facegen/` | The game and its engine, under the original source paths. |
+| `src/Havok/`, `src/Scaleform/`, `src/Umbra/`, `src/bnet/`, `src/nvapi/`, `src/jsoncpp/`, `src/crt/`, `src/directx/`, `src/CryptLibrary/` | Libraries linked into the game. |
+| `src/lib/` | libpng, PCRE and expat, and code whose object file is known but not its source path. |
 | `include/` | Shared headers. |
 | `third_party/` | zlib 1.2.7, unmodified, under its own licence. |
 | `build/units/` | The build recipe: for each file its compiler, options, functions (address, name, size) and the address of every name it refers to. |
 | `build/image_check.json` | SHA-256 fingerprints of a few functions. |
 | `tools/` | The compiler wrapper, the scripts that fetch the compilers, the comparison with the game and the check on pull requests. |
 | `.github/` | The automatic check on pull requests. |
+
+### Names and files
+
+- A function is in the file of the object it was linked from, as the PDB lists it. `TES.cpp` holds the functions built with that file's usual options;
+  `TES.f4.cpp`, `TES.o2_2.cpp` and so on hold those matched with other options or headers. `TES/TES_SetWorldSpace.cpp` is one function that
+  compiles as ordinary source.
+- `Class_Method` stands for `Class::Method`; `_ctor`, `_dtor` and `_operator_...` for the special members; `init_X` and `atexit_X` for the code that
+  builds and destroys a global. Overloads, template instances and per-file copies are told apart by parameters, by file, or by a number.
+- `vftable_X`, `typeinfo_X`, `str_...`, `flt_...`, `dbl_...`, `vec_...` and `imp_X` are compiler-made data. `X_part`, `X_helper`, `X_caller` and
+  `X_data` are descriptions, not original names: the PDB has none for them.
+- `include/shared/` holds types that many functions had identical copies of, one per file. A function that keeps a type of the same name in its own
+  namespace needs a different version of it. Names there that the PDB does not have are descriptions.
+- The address of a function is in the `// @f4` comment above it and in `build/units/`.
 
 A comment `// src:` says where a name came from.
 

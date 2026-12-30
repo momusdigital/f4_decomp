@@ -1,0 +1,31 @@
+// CreationClub
+// src: PC_PDB_2019
+#pragma once
+
+namespace CreationClub
+{
+    enum ASYNC_REQUEST_TYPE : unsigned int
+    {
+        ART_NONE,
+        ART_DEV_LOGIN,
+        ART_LINKED_LOGIN,
+        ART_STANDARD_LOGIN,
+        ART_LINK_1ST_PARTY_TO_BNET,
+        ART_GET_LEGAL_DOCS,
+        ART_CREATE_QUICK_ACCT,
+        ART_GET_CREATION_CATEGORIES,
+        ART_UPDATE_WALLET,
+        ART_CATEGORY_REFRESH,
+        ART_PURCHASE_MOD,
+        ART_UPDATE_MOD_AFTER_PURCHASE,
+        ART_GET_CREATION,
+        ART_GET_BUNDLE_CHILDREN,
+        ART_DOWNLOAD_THUMBNAIL,
+        ART_DOWNLOAD_DETAILED_IMAGE,
+        ART_ACCEPT_LEGAL_DOC,
+        ART_GET_EMAIL,
+        ART_DOWNLOAD_CREATION,
+        ART_GET_DOWNLOADED_CREATION_INFO,
+        ART_CLOSE_CREDIT_SCREEN,
+    };
+}

@@ -1,0 +1,10 @@
+// PDIAL_TRIGGER_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+enum PDIAL_TRIGGER_TYPE
+{
+    PDTT_NONE,
+    PDTT_DISTANCE_CHECK,
+    PDTT_AT_LOCATION,
+};

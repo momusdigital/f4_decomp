@@ -1,0 +1,10 @@
+// UI_MESSAGE_RESULTS
+// src: PC_PDB_2019
+#pragma once
+
+enum UI_MESSAGE_RESULTS
+{
+    UIMR_HANDLED,
+    UIMR_IGNORE,
+    UIMR_PASS_ON,
+};

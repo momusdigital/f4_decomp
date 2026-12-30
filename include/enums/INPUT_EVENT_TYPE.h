@@ -1,0 +1,15 @@
+// INPUT_EVENT_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+enum INPUT_EVENT_TYPE
+{
+    IET_BUTTON,
+    IET_MOUSE_MOVE,
+    IET_CURSOR_MOVE,
+    IET_CHAR,
+    IET_THUMBSTICK,
+    IET_DEVICE_CONNECT,
+    IET_KINECT,
+    IET_NONE,
+};

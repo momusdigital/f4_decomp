@@ -22,6 +22,11 @@ class hkbPhysicsInterface;
 class hkbSharedEventQueue;
 struct hkbSyncVariableSetup;
 
+class hkVector4f;
+class hkbEvent;
+class hkbSymbolIdMap;
+class hkClass;
+class hkbRagdollInterface;
 class hkbContext
 {
 public:
@@ -37,4 +42,25 @@ public:
     hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>* m_nodeIdToInternalState;   // 0x48
     hkRefPtr<hkbPhysicsInterface> m_physicsInterface;   // 0x50
     hkbAttachmentManager* m_attachmentManager;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkbCharacter *getCharacter() const;
+    hkbPhysicsInterface *getPhysicsInterface() const;
+    const hkVector4f &getWorldUpWS() const;
+    hkbAttachmentManager *getAttachmentManager() const;
+    hkbBehaviorGraph *getRootBehavior() const;
+    hkbBehaviorGraph *getBehavior() const;
+    hkbEventQueue *getEventQueue() const;
+    bool isActive(hkbNode *) const;
+    void sendEventToCharacter(hkbEvent, hkbCharacter *, hkbSymbolIdMap *) const;
+    void unmarkPhysicsForWrite() const;
+    void assertNotMultithreading() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    hkbRagdollInterface *getRagdollInterface() const;
+    void setPhysicsInterface(hkbPhysicsInterface *);
+    void markPhysicsForWrite() const;
 };

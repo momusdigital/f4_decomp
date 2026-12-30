@@ -1,0 +1,25 @@
+#pragma once
+// The members of NiPSysFieldModifier by offset, its base classes' and nested members' included (src: PDB 1.10.155). For code that only has the address
+// of an object: it says which member is meant, and leaves the class itself to the headers that define it.
+namespace fields {
+struct NiPSysFieldModifier
+{
+    char pad00[0x8];
+    unsigned int m_uiRefCount;   // 0x08
+    char pad0c[0x4];
+    void *m_kName_pData;   // 0x10
+    unsigned int m_uiOrder;   // 0x18
+    char pad1c[0x4];
+    void *m_pkTarget;   // 0x20
+    bool m_bActive;   // 0x28
+    char pad29[0x7];
+    void *m_pkFieldObj;   // 0x30
+    float m_fMagnitude;   // 0x38
+    float m_fAttenuation;   // 0x3c
+    bool m_bUseMaxDistance;   // 0x40
+    char pad41[0x3];
+    float m_fMaxDistance;   // 0x44
+    float m_fMaxDistanceSqr;   // 0x48
+    char pad4c[0x4];
+};
+}

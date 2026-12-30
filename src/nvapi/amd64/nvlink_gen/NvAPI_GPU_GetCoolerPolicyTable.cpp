@@ -1,0 +1,44 @@
+// Written from the game's code with the shared map's names; NVIDIA's NVAPI source was not used.
+
+enum _NvAPI_Status { };
+enum _NVAPI_MODULE_ID { };
+
+struct NvPhysicalGpuHandle__;
+struct NV_GPU_COOLER_POLICY_TABLE;
+
+_NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID nvapiModuleId);
+
+extern int g_module_numApiInUse[];
+extern void* nvapi_vtbl_80;
+extern void* (*g_nvapi_lpNvAPI_gpuQueryInterface)(unsigned int id);
+extern void (*g_nvapi_callStart)(unsigned int id, unsigned __int64* callStart);
+extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 callStart, _NvAPI_Status retCode);
+
+// src: PC_PDB_2019 0x14293f660
+extern "C" _NvAPI_Status NvAPI_GPU_GetCoolerPolicyTable(NvPhysicalGpuHandle__* hPhysicalGpu, unsigned long coolerIndex, NV_GPU_COOLER_POLICY_TABLE* pCoolerTable, unsigned long* count)
+{
+    _NVAPI_MODULE_ID nvapiModuleId = (_NVAPI_MODULE_ID)0;
+    g_module_numApiInUse[nvapiModuleId]++;
+    _NvAPI_Status retCode = ValidateModuleHandle(nvapiModuleId);
+    if (retCode != 0)
+    {
+        g_module_numApiInUse[nvapiModuleId]--;
+        return retCode;
+    }
+    if (nvapi_vtbl_80 == 0 && g_nvapi_lpNvAPI_gpuQueryInterface != 0)
+        nvapi_vtbl_80 = g_nvapi_lpNvAPI_gpuQueryInterface(0x518A32C);
+    if (nvapi_vtbl_80 == 0)
+    {
+        g_module_numApiInUse[nvapiModuleId]--;
+        return (_NvAPI_Status)-3;
+    }
+    _NvAPI_Status (*cast)(NvPhysicalGpuHandle__*, unsigned long, NV_GPU_COOLER_POLICY_TABLE*, unsigned long*) = (_NvAPI_Status (*)(NvPhysicalGpuHandle__*, unsigned long, NV_GPU_COOLER_POLICY_TABLE*, unsigned long*))nvapi_vtbl_80;
+    unsigned __int64 callStart = 0;
+    if (g_nvapi_callStart != 0)
+        g_nvapi_callStart(0x518A32C, &callStart);
+    retCode = cast(hPhysicalGpu, coolerIndex, pCoolerTable, count);
+    if (g_nvapi_callReturn != 0)
+        g_nvapi_callReturn(0x518A32C, callStart, retCode);
+    g_module_numApiInUse[nvapiModuleId]--;
+    return retCode;
+}

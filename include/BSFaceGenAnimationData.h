@@ -2,7 +2,7 @@
 // the blinking and the emotional idle (header of 23 Dec 2026; standards Q5: use it, do not redefine it).
 // src: PC_PDB_2019 0x140667e50 (class layout, field and method names, as the matched copy of UpdateMorphsFromLip carries them);
 // the offsets agree with the raw offsets of the matched constructor 0x140668430, of SetDead 0x140668840 and of the other
-// functions of the class in src/f4staging/f4blk_140660000_8_o2.cpp and f4blk_140660000_8_f2.cpp. Method names and parameter
+// functions of the class in src/shared/facegen/ (the BSFaceGenAnimationData files). Method names and parameter
 // names: the PDB-tagged copies of the tree (SetDead, Update, ResetCurrentMorphs, CopyDataForCharGen, SetLidsToFollowEyes,
 // SetLipSynchAnimResource, InitSDM, KillSDM, BlinkEyes, ReleaseLipHandleIfFinished, UpdateMorphsFromLip).
 // Fields are at their PDB offsets; size 0x2e8.
@@ -28,6 +28,7 @@ namespace LipSynchAnimDB {
 typedef BSResource::RHandleType<BSResource::Entry<LipSynchAnim*, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > LipResourceHandle;
 
 // shared/bsfacegen/bsfacegenanimationdata.h  (size 0x2e8)
+class BSFixedString;
 class BSFaceGenAnimationData
 {
 public:
@@ -79,4 +80,15 @@ protected:
     bool UpdateMorphsFromLip(float afDeltaTime);   // 0x140667e50
     void ReleaseLipHandleIfFinished();   // 0x140668040
     void BlinkEyes(float afAmount);   // 0x1406683c0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateBlinking(float);
+    static const BSFixedString &Tag();
+    static float GetSpeechDelay();
+    float GetMorphValue(unsigned int) const;
+    void ResetCurrentMorphsForDeath(float);
+    bool TransitionToExpression(const BSFixedString &);
+    const BSFixedString &GetEmotionalExpression() const;
+    const char *GetBlinkStateString();
 };

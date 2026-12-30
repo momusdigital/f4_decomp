@@ -1,0 +1,15 @@
+// LOGIC_OPERATION_VALUE
+// src: PC_PDB_2019
+#pragma once
+
+enum LOGIC_OPERATION_VALUE
+{
+    LOGIC_NOOP,
+    LOGIC_AND,
+    LOGIC_OR,
+    LOGIC_XOR,
+    LOGIC_NAND,
+    LOGIC_NOR,
+    LOGIC_XNOR,
+    LOGIC_COUNT,
+};

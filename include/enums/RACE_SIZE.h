@@ -1,0 +1,12 @@
+// RACE_SIZE
+// src: PC_PDB_2019
+#pragma once
+
+enum RACE_SIZE
+{
+    RACE_SIZE_SMALL,
+    RACE_SIZE_MEDIUM,
+    RACE_SIZE_LARGE,
+    RACE_SIZE_EXTRA_LARGE,
+    RACE_SIZE_COUNT,
+};

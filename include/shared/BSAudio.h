@@ -1,0 +1,5 @@
+#pragma once
+#include "f4_common.h"
+#include "shared/BSAudioManager.h"
+
+class BSAudio : public BSAudioManager {};

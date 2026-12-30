@@ -11,7 +11,7 @@ Every package's installer database (.msi) gives each file its real name and fold
 f3_decomp's get_vs2005.py). OUT gets the Program Files layout: "Microsoft Visual Studio 11.0/VC/..." and
 "Windows Kits/8.0/...", plus a summary of what came out. Then the compilers' runtime (the x86 VC110 CRT, mspdb110)
 is copied next to VC/bin/cl.exe and VC/bin/x86_amd64/cl.exe, as an installed Visual Studio has them on PATH."""
-import os, shutil, subprocess, sys, tempfile
+import os, shutil, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from msi_read import msi_paths, run7
 

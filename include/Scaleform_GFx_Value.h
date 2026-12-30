@@ -6,7 +6,7 @@
 // are in its bytes: VT_Number 5, VT_String 6, VTC_ManagedBit 0x40, VTC_TypeMask 0x8f with VT_DisplayObject 10.
 // Layout only. In the game Value's constructors, destructor and accessors are inline SDK code: write what they do the way
 // the verified 0x1412bc7a0 does (a managed value, Type & VTC_ManagedBit, is released through
-// pObjectInterface->ObjectRelease, FUN_1420b9c80). Movie is declared only: its bases (RefCountBase<Movie,327> and the
+// pObjectInterface->ObjectRelease, Scaleform_GFx_Value_ObjectInterface_ObjectRelease). Movie is declared only: its bases (RefCountBase<Movie,327> and the
 // polymorphic StateBag) are not shared yet.
 // Flag-only under Q5: a private copy stays accepted (counted as Q5 debt); including this header is preferred.
 #pragma once

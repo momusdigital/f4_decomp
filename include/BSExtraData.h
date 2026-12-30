@@ -28,4 +28,8 @@ public:
     BSExtraData* pNext;   // 0x8
     unsigned short usFlags;   // 0x10
     unsigned char cEtype;   // 0x12
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned char GetExtraType() const;
 };

@@ -1,0 +1,17 @@
+// PACK_TARG_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+enum PACK_TARG_TYPE
+{
+    PTT_NONE = -1,
+    PTT_REFERENCE,
+    PTT_OBJECT,
+    PTT_TYPE,
+    PTT_LINKEDREF,
+    PTT_REF_ALIAS,
+    PTT_INTERRUPT_DATA,
+    PTT_SELF,
+    PTT_KEYWORD,
+    PTT_REF_COLLECTION,
+};

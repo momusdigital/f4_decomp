@@ -19,6 +19,11 @@ template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<int V0, int V1> class BSUntypedPointerHandle;
 
 // game/magic/magictarget.h:127  (size 0x18)
+class ActorValueInfo;
+class AlchemyItem;
+class BGSKeyword;
+class EffectSetting;
+class ExtraDataList;
 class MagicTarget
 {
 public:
@@ -51,4 +56,50 @@ public:
     MagicTarget::SpellDispelData* pPostUpdateDispelList;   // 0x8
     unsigned char ucFlags;   // 0x10
     unsigned char pad_0011[0x7];
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Dispel(bool);
+    void Dispel(const int, Actor *);
+    void Dispel(const EffectSetting *, MagicItem *);
+    void Dispel(const EffectSetting *, Actor *);
+    void Dispel(int);
+    void Dispel(EffectItem *, MagicItem *, Actor *, bool);
+    void Dispel(TESBoundObject *, bool);
+    void DispelAllSpells(bool);
+    bool IsSpellTarget(MagicItem *);
+    bool IsSpellTypeTarget(int);
+    bool IsLastEffect(MagicItem *, ActiveEffect *);
+    bool HasEffect(const EffectSetting *);
+    bool HasEffectWithKeyword(const BGSKeyword *, MagicItem **);
+    bool IsTakingHealthDamageFromActiveEffect();
+    bool IsTakingRadDamageFromActiveEffect();
+    float GetEffectMagnitude(const EffectSetting *);
+    float GetUsageMonitorEffectMagnitude(MagicItem *);
+    void UpdateTarget(float);
+    void StartSpell(MagicItem *);
+    Actor *GetTargetAsActor();
+    void EvaluateSpellConditions();
+    bool CheckAddiction(AlchemyItem *);
+    void SetDisplacementSpell(MagicItem *, MagicItem *);
+    bool IsAddicted(AlchemyItem *);
+    void TransferEffect(ActiveEffect *, MagicTarget *);
+    ActiveEffect *FindEffect(int, bool);
+    ActiveEffect *FindEffect(MagicItem *, EffectItem *);
+    ActiveEffect *FindActiveEffectByID(unsigned short);
+    void SetFlag(int, bool);
+    void AdjustResistedEffects(const ActorValueInfo &);
+    bool ResetEffectElapsedTime(MagicItem *, Actor *, ActiveEffect *);
+    void QueueRemoveEffect(ActiveEffect &);
+    void QueueTransferEffect(ActiveEffect &, MagicTarget &);
+    void DispelQueuedSpells();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsEffectTarget(int, bool);
+    bool IsEnchantmentTarget(TESBoundObject *, ExtraDataList *);
+    unsigned int GetMagicTargetFormID();
+    static MagicTarget *GetMagicTargetByNumericID(unsigned int);
+    void QueueAddEffect(ActiveEffect &);
+    void RemoveEffect(ActiveEffect *, bool);
 };

@@ -9,7 +9,7 @@
 // Including this header before hkPlanarPrelude.h is a redefinition error (C2011).
 //
 // The router's thread-local slot (hkMemoryRouter::s_memoryRouter in the SDK) is read through its placeholder
-// DAT_145b02960, because the static member's own name is not in the symbol map. Do not declare DAT_145b02960 or
+// hkMemoryRouter_s_memoryRouter, because the static member's own name is not in the symbol map. Do not declare hkMemoryRouter_s_memoryRouter or
 // TlsGetValue again in the unit.
 #pragma once
 #ifndef F4_HAVOK_BASE_H
@@ -25,7 +25,7 @@ typedef signed __int64 hkLong;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-extern unsigned long DAT_145b02960;   // hkMemoryRouter::s_memoryRouter: the TLS slot holding the thread's router
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter: the TLS slot holding the thread's router
 
 #ifndef HK_MASKTOCMP_F   // hkPlanarPrelude.h (or a unit about to include it) already provides the classes below
 
@@ -61,6 +61,7 @@ public:
     virtual ExtendedInterface* getExtendedInterface() { return 0; }                           // 58
 };
 
+class hkMemoryAllocator;
 class hkLifoAllocator : public hkMemoryAllocator
 {
 public:
@@ -83,6 +84,20 @@ protected:
     hkMemoryAllocator* m_slabAllocator;        // 38
     hkMemoryAllocator* m_largeAllocator;       // 40
     hkMemoryAllocator* m_internalAllocator;    // 48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void quit(hkMemoryAllocator **);
+    void *fastBlockAlloc(int);
+    void fastBlockFree(void *, int);
+    void *allocateFromNewSlab(int);
+    void slowBlockFree(void *, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void init(hkMemoryAllocator *, hkMemoryAllocator *, hkMemoryAllocator *);
+    void popNonLifoFrees();
+    void insertNonLifoFree(void *, int);
 };
 
 class hkMemoryRouter
@@ -108,10 +123,30 @@ protected:
     Allocator* m_solver;           // 68
     void* m_userData;              // 70
     hkUint32 m_refObjLocalStore;   // 78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void *alignedAlloc(hkMemoryAllocator &, int, int);
+    static void alignedFree(hkMemoryAllocator &, void *);
+    static void *easyAlloc(hkMemoryAllocator &, int);
+    static void easyFree(hkMemoryAllocator &, void *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void replaceInstance(hkMemoryRouter *);
+    void resetPeakMemoryStatistics();
+    void setTemp(hkMemoryAllocator *);
+    void setHeap(hkMemoryAllocator *);
+    void setDebug(hkMemoryAllocator *);
+    void setSolver(hkMemoryAllocator *);
+    void *getUserData() const;
+    void setUserData(void *);
+    static unsigned __int64 getEasyAllocSize(hkMemoryAllocator &, const void *);
+    static const void *getEasyAllocStartAddress(hkMemoryAllocator &, const void *);
 };
 
 // The container heap allocator. Its static instance (s_alloc in the SDK) is not in the symbol map; units declare it by
-// its placeholder: extern hkContainerHeapAllocator::Allocator DAT_14382a4d0;
+// its placeholder: extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator
 {
     struct Allocator : public hkMemoryAllocator
@@ -124,16 +159,20 @@ struct hkContainerHeapAllocator
         virtual void getMemoryStatistics(MemoryStatistics& u) const;
         virtual int getAllocatedSize(const void* obj, int nbytes) const;
     };
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkMemoryAllocator &get(const void *);
 };
 
 inline hkMemoryRouter& __cdecl hkMemoryRouter::getInstance()
 {
-    return *static_cast<hkMemoryRouter*>(TlsGetValue(DAT_145b02960));
+    return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
 inline hkMemoryRouter* __cdecl hkMemoryRouter::getInstancePtr()
 {
-    return static_cast<hkMemoryRouter*>(TlsGetValue(DAT_145b02960));
+    return static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
 class hkBaseObject
@@ -144,11 +183,23 @@ public:
 
 protected:
     __forceinline hkBaseObject() {}
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };
 
 class hkReferencedObject : public hkBaseObject
 {
 public:
+    // src: PC_PDB_2019
+    enum LockMode
+    {
+        LOCK_MODE_NONE,
+        LOCK_MODE_AUTO,
+        LOCK_MODE_MANUAL,
+    };
+
     // HK_DECLARE_CLASS_ALLOCATOR: a size of 0xffff means "use the size the caller passes"
     __forceinline void* __cdecl operator new(hk_size_t nbytes)
     {
@@ -183,6 +234,20 @@ protected:
 
 private:
     hkUint32 m_memSizeAndRefCount;   // 08: reference count in the low 16 bits, memory size and flags in the high 16
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    void setMemorySizeAndFlags(int);
+    static void removeReferences(const hkReferencedObject **, int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void setLockMode(int);
+    static int getLockMode();
+    static void lockAll();
+    static void unlockAll();
+    static void lockInit(int);
 };
 
 // Atomically increments the reference count (objects with a memory size of 0 are not reference counted).

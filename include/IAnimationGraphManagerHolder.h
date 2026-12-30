@@ -13,6 +13,12 @@ template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
 // shared/animation/ianimationgraphmanagerholder.h:40  (size 0x8)
+struct BSAnimationUpdateData;
+class IAnimationStreamRead;
+class IAnimationStreamWrite;
+class NiAVObject;
+class NiPoint3;
+class NiQuaternion;
 class IAnimationGraphManagerHolder
 {
 public:
@@ -57,4 +63,33 @@ private:
     virtual void PreLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const & __formal);   // slot 24 (+0xc0)
 public:
     virtual void unresolved_vfunc_25();   // unresolved: slot 25 (+0xc8) holds IAnimationGraphManagerHolder::PostLoadAnimationGra (folded code or pure; name and signature are not in the facts)
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool HasAnimationGraphManager() const;
+    void GetAnimationGraphProjectName(BSFixedString &) const;
+    bool UpdateAnimationGraphManager(const BSAnimationUpdateData &);
+    bool UpdateAnimationGraphManager(float);
+    bool NotifyAnimationGraph(const BSFixedString &);
+    bool SaveAnimationGraphManager(IAnimationStreamWrite &, bool) const;
+    bool LoadAnimationGraphManager(IAnimationStreamRead &);
+    bool RevertAnimationGraphManager(const bool);
+    bool GetGraphVariable(const BSFixedString &, NiPoint3 &) const;
+    bool GetGraphVariable(unsigned int, float &) const;
+    bool GetGraphVariable(unsigned int, int &) const;
+    bool GetGraphVariable(unsigned int, bool &) const;
+    bool GetGraphVariable(const BSFixedString &, float &) const;
+    bool GetGraphVariable(const BSFixedString &, int &) const;
+    bool GetGraphVariable(const BSFixedString &, bool &) const;
+    bool SetGraphVariable(const BSFixedString &, const NiQuaternion &);
+    bool SetGraphVariable(const BSFixedString &, const NiPoint3 &);
+    bool SetGraphVariable(const BSFixedString &, float);
+    bool SetGraphVariable(const BSFixedString &, int);
+    bool SetGraphVariable(const BSFixedString &, bool);
+    bool Retarget3D(bool);
+    bool CreateAnimationGraphManager(const char *);
+    bool SetAnimationGraphTargets(NiAVObject &, const bool);
+    bool SetAnimationGraphTargets(const bool);
+    void ClearAnimationGraphManager();
+    void ModifyInitialAnimationState();
 };

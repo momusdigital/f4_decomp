@@ -1,0 +1,10 @@
+// RAYCASTPATH_RESULT
+// src: PC_PDB_2019
+#pragma once
+
+enum RAYCASTPATH_RESULT
+{
+    RCP_NONE,
+    RCP_SUCCESS,
+    RCP_FAILED,
+};

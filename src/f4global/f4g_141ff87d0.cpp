@@ -1,3 +1,0 @@
-extern "C" { extern __declspec(align(16)) const int DAT_142eac0c0[16*4]; }
-#include "hkPlanarPrelude.h"
-int (__cdecl *force_emit)(const hkSimdInt<256>&, const hkSimdInt<256>&, const hkSimdInt<256>&, const hkSimdInt<256>&) = &hkSimdInt<256>::compareFractions;

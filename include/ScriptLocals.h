@@ -13,6 +13,9 @@ struct SCRIPT_EFFECT_DATA;
 struct SCRIPT_LOCAL;
 class Script;
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class TESForm;
 class ScriptLocals
 {
 public:
@@ -21,4 +24,20 @@ public:
     BSSimpleList<ACTION_OBJECT*>* m_pActionList;   // 0x10
     BSSimpleList<SCRIPT_LOCAL*>* m_pLocalList;   // 0x18
     SCRIPT_EFFECT_DATA* m_pScriptEffectData;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool SetActionFlag(TESForm *, unsigned int);
+    void AddActionObject(TESForm *);
+    bool CheckActionFlag(TESForm *, unsigned int);
+    ACTION_OBJECT *GetActionObject(TESForm *, bool);
+    void ClearActionList();
+    void ClearVariableList();
+    void CopyActionList(ScriptLocals *);
+    void SetVariable(unsigned int, float);
+    float GetVariable(unsigned int, const Script *) const;
+    bool IsReferenceVariable(unsigned int) const;
+    void SaveGame(BGSSaveFormBuffer *);
+    void LoadGame(BGSLoadFormBuffer *);
+    void Revert(BGSLoadFormBuffer *);
 };

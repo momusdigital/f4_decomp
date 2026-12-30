@@ -1,0 +1,13 @@
+// MELEE_ATTACK_SPEED
+// src: PC_PDB_2019
+#pragma once
+
+enum MELEE_ATTACK_SPEED
+{
+    MAS_VERY_SLOW,
+    MAS_SLOW,
+    MAS_MEDIUM,
+    MAS_FAST,
+    MAS_VERY_FAST,
+    MAS_COUNT,
+};

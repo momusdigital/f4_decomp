@@ -10,9 +10,21 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
+class hkSimdFloat32;
+class hkVector4f;
 struct hkcdRay
 {
     hkVector4f m_origin;   // 0x0
     hkVector4f m_direction;   // 0x10
     hkVector4f m_invDirection;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setEndPoints(const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &);
+    void setOriginDirection(const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &);
+    void getEndPoint(hkVector4f &) const;
+    const hkVector4f &getDirection() const;
+    const hkVector4f &getInverseDirection() const;
+    hkSimdFloat32 getFraction() const;
+    void setFraction(const hkSimdFloat32 &);
 };

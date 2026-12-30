@@ -1,6 +1,6 @@
 """MSI and 7-Zip helpers, from f3_decomp's tools/get_vs2005.py (unchanged): read an .msi's File, Component and
 Directory tables (as unpacked by 7-Zip) to give every packaged file its real name and folder."""
-import os, shutil, struct, subprocess, sys, tempfile
+import os, shutil, struct, subprocess, sys
 
 def sevenzip():
     for n in ('7z', '7zz', '7za', r'C:\Program Files\7-Zip\7z.exe'):

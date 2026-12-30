@@ -1,0 +1,44 @@
+#pragma once
+#include "f4_common.h"
+
+struct DetectionFormulaData {
+  int eLOSLocation;
+  float fTimeStamp;
+  int iAmbush;
+  int iTargetRaceSize;
+  int iTargetActionSound;
+  float fLightLevel;
+  float fModifiedLightLevel;
+  float fVisualDetectionDistance;
+  float fSoundDetectionDistance;
+  float fPerception;
+  float fBasePerception;
+  float fBlindness;
+  float fDeafness;
+  float fTargetDistance;
+  float fTargetAngle;
+  float fTargetVerticalAngle;
+  float fTargetAgility;
+  float fTargetSneakSkill;
+  float fTargetBaseStealth;
+  float fTargetEquippedWeight;
+  float fTargetMovementNoiseMult;
+  float fTargetStealth;
+  float fTargetVisibility;
+  float fVisualDetectionLevel;
+  float fSoundDetectionLevel;
+  bool bLOS;
+  bool b360LOS;
+  bool bExterior;
+  bool bAlert;
+  bool bSleeping;
+  bool bNightEye;
+  bool bTargetMoving;
+  bool bTargetRunning;
+  bool bTargetSneaking;
+  bool bTargetInvisible;
+  bool bTargetInCover;
+  bool bTargetObserved;
+  bool bCombatTarget;
+  bool bFlying;
+};

@@ -5,7 +5,20 @@
 #include "f4_common.h"
 
 // game/ai/actorvaluestorage.h:34  (size 0xc)
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 struct Modifiers
 {
     float fModifiers[3];   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetSum() const;
+    bool GetAllZero() const;
+    void LoadGame(BGSLoadFormBuffer *);
+    void Revert();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *);
 };

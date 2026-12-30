@@ -1,0 +1,9 @@
+// _NVAPI_MODULE_ID
+// src: PC_PDB_2019
+#pragma once
+
+enum _NVAPI_MODULE_ID
+{
+    NVAPI_MODULE_GPU,
+    NVAPI_MODULE_PEP,
+};

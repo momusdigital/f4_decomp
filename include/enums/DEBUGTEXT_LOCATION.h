@@ -1,0 +1,11 @@
+// DEBUGTEXT_LOCATION
+// src: PC_PDB_2019
+#pragma once
+
+enum DEBUGTEXT_LOCATION
+{
+    DTL_LEFT,
+    DTL_RIGHT,
+    DTL_CENTER,
+    DTL_COUNT,
+};

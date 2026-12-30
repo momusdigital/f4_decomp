@@ -12,10 +12,31 @@ template<class T0, class T1> class BSTArray;
 template<class T0, class T1> struct BSTTuple;
 
 // game/ai/actorvaluestorage.h:50  (size 0x38)
+class ActorValueInfo;
+class BGSSaveFormBuffer;
+class BGSLoadFormBuffer;
 class ActorValueStorage
 {
 public:
     BSTArray<BSTTuple<unsigned int,float>,BSTArrayHeapAllocator> BaseValuesA;   // 0x0
     BSTArray<BSTTuple<unsigned int,Modifiers>,BSTArrayHeapAllocator> ModifiersA;   // 0x18
     BSReadWriteLock AVLock;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsEmpty() const;
+    float GetBaseActorValue(const ActorValueInfo &) const;
+    bool GetBaseValueAt(const ActorValueInfo &, float &) const;
+    void SetBaseActorValue(const ActorValueInfo &, float);
+    void RemoveBaseActorValue(const ActorValueInfo &);
+    const Modifiers *GetModifiers(const ActorValueInfo &) const;
+    Modifiers *AddModifiers(const ActorValueInfo &);
+    void DeleteModifiers(const ActorValueInfo &);
+    void SaveGame(BGSSaveFormBuffer *);
+    void Revert();
+    bool Compare(const ActorValueStorage &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadFormBuffer *);
 };
