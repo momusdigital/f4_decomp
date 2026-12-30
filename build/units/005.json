@@ -87629,11 +87629,11 @@
 "?DAT_1438cce00@f4m_14073e3f0@@3IA":"0x1438cce00",
 "?DAT_145aa4288@f4m_14073e3f0@@3PEAVTES@1@EA":"0x145aa4288",
 "?GetDoorPortalArrayIndex@BSNavmesh@f4m_14073e2b0@@QEBAHG@Z":"0x1424af7d0",
-"?GetExtraData@TESObjectREFR@f4m_14073e2b0@@QEBAPEAVBSExtraData@2@E@Z":"0x140045ee0",
+"?GetExtraData@TESObjectREFR@f4m_14073e2b0@@QEBAPEAVBSExtraData@@E@Z":"0x140045ee0",
 "?GetNavMeshInfoMap@TES@f4m_14073e3f0@@QEAAPEAVNavMeshInfoMap@2@XZ":"0x1400fde70",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_14073e2b0@@VHandleManager@2@@f4m_14073e2b0@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_14073e2b0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_14073e2b0@@@2@@Z":"0x14000ac90",
 "?QDoor@PathingDoor@f4m_14073e2b0@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@f4m_14073e2b0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@XZ":"0x1407789b0",
-"?RemoveExtra@ExtraDataList@f4m_14073e2b0@@QEAAXPEAVBSExtraData@2@_N@Z":"0x140046150",
+"?RemoveExtra@ExtraDataList@f4m_14073e2b0@@QEAAXPEAVBSExtraData@@_N@Z":"0x140046150",
 "?RemoveFast@?$BSTArray@UBSNavmeshTriangleDoorPortal@f4m_14073e2b0@@VBSTArrayHeapAllocator@@@f4m_14073e2b0@@QEAAXII@Z":"0x140748100",
 "?SetNavMesh@NavMeshInfo@f4m_14073e3f0@@QEAAXPEAVNavMesh@2@@Z":"0x14074cd50",
 "?UpdateInitState@MemoryManager@f4m_14073e3f0@@KAXPEADPEAI@Z":"0x141b0f450"
@@ -96634,7 +96634,7 @@
 "?FUN_141b114b0@f4m_140772d40@@YAXPEAUAllocatorArray@1@@Z":"0x141b114b0",
 "?FUN_141b114b0@f4m_140772df0@@YAXPEAUAllocatorArray@1@@Z":"0x141b114b0",
 "?FUN_141b114b0@f4m_140772e20@@YAXPEAUAllocatorArray@1@@Z":"0x141b114b0",
-"?FUN_142488de0@f4m_140772ad0@@YAXPEAUBSPathingLocation@1@PEBU21@@Z":"0x142488de0",
+"?FUN_142488de0@f4m_140772ad0@@YAXPEAVBSPathingLocation@@PEBV2@@Z":"0x142488de0",
 "?FUN_1424891c0@f4m_140772bf0@@YAXPEAX@Z":"0x1424891c0",
 "DAT_142c49db8":"0x142c49db8",
 "DAT_142cff6d8":"0x142cff6d8",
@@ -102140,7 +102140,7 @@
 "functions":[
 {
 "address":"0x14078c250",
-"symbol":"?BuildNodePath@NavMeshSearchMaxCost@f4m_14078c250@@QEAA_NAEBUBSFastNavmeshTriLocation@2@AEAVBSPathingLocation@2@AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@f4m_14078c250@@@2@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@f4m_14078c250@@@2@@Z",
+"symbol":"?BuildNodePath@NavMeshSearchMaxCost@f4m_14078c250@@QEAA_NAEBUBSFastNavmeshTriLocation@2@AEAVBSPathingLocation@@AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@f4m_14078c250@@@2@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@f4m_14078c250@@@2@@Z",
 "size":853
 }
 ],
@@ -102156,8 +102156,8 @@
 "?FUN_14078cca0@f4m_14078c250@@YAXPEAX@Z":"0x14078cca0",
 "?FUN_141b10fc0@f4m_14078c250@@YAXPEAUBSTArrayBase@@@Z":"0x141b10fc0",
 "?FUN_141b11be0@f4m_14078c250@@YAXPEAVBSTSmallArrayHeapAllocatorCore@1@@Z":"0x141b11be0",
-"?FUN_1424898f0@f4m_14078c250@@YA_NPEBVBSPathingLocation@1@PEAPEAVBSNavmesh@1@AEAG@Z":"0x1424898f0",
-"?FUN_142489ab0@f4m_14078c250@@YA_NPEAVBSPathingLocation@1@AEAUFindTriangleForLocationTraversableFilter@1@@Z":"0x142489ab0",
+"?FUN_1424898f0@f4m_14078c250@@YA_NPEBVBSPathingLocation@@PEAPEAVBSNavmesh@1@AEAG@Z":"0x1424898f0",
+"?FUN_142489ab0@f4m_14078c250@@YA_NPEAVBSPathingLocation@@AEAUFindTriangleForLocationTraversableFilter@1@@Z":"0x142489ab0",
 "__real@3eaaaa9f":"0x142c4b19c",
 "__real@42800000":"0x142c4b1c4"
 }

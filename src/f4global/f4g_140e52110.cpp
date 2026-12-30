@@ -624,7 +624,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-// src: PDB 1.10.155 (the scene graph object: world transform and flags)
 class NiNode : public NiAVObject
 {
 };

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bd0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -135,15 +136,6 @@ public:
     uint64_t uiUnknown108;   // flag bits, meaning unknown
 
     bool IsFlag42Set() const { return (uiUnknown108 >> 42) & 1; }   // name is a guess
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // +0x08
-    uint32_t uiUnknown10;    // meaning unknown
 };
 
 class ExtraRefractionProperty : public BSExtraData

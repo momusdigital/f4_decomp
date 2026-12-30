@@ -2,6 +2,7 @@
 // potential power connections around it and makes them.
 
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESObjectREFR.h"
 
 namespace Workshop
@@ -23,19 +24,6 @@ enum ForEachResult
     SkipChildren = 2
 };
 }
-
-// src: PDB 1.10.155 (class and members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arOther) const;
-    virtual bool CompareForUI(const BSExtraData* apOther) const;
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class ActorValueInfo;
 

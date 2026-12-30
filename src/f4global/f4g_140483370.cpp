@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 
 void* operator new(size_t) throw();
@@ -10,15 +11,6 @@ class TBO_InstanceData;
 class TESObjectCELL;
 
 template <class T> class BSScrapArray;
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    unsigned short flags;
-    unsigned char type;
-    unsigned char pad13[5];
-};
 
 class ExtraRefWeaponSounds : public BSExtraData {
 public:

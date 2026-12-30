@@ -229,7 +229,6 @@ public:
     unsigned char unknown110[0x380];
 };
 
-// src: PDB 1.10.155 (class, members; the size 0x120)
 // src: PDB 1.10.155 (class, bases, members; the size 0x218)
 class LooksMenu
 {

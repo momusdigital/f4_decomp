@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413f0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -173,15 +174,6 @@ public:
     }
 
     BSReadWriteLock* pLock;
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned char ucType;
 };
 
 // The extra data (type 0xb3) that lists the form IDs of further parents: a small array of 8-byte entries.

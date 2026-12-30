@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140590000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -978,13 +979,6 @@ public:
 class TESTopic;
 class BGSSoundOutput;
 class BGSSoundCategory;
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short uiFlags; // inferred
-    unsigned char cType; // inferred
-};
 class ExtraSayToTopicInfo : public BSExtraData {
 public:
     TESTopic* pTopic; // inferred

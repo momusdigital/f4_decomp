@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140850000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <math.h>
@@ -26,11 +27,6 @@ struct BSFastNavmeshTriLocation
 {
     char unk00[0x10];
     NiPoint3 Location;
-};
-
-struct BSPathingLocation
-{
-    char unk00[0x18];
 };
 
 struct CombatPathBuilder

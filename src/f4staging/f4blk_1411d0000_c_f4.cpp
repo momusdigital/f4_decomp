@@ -1,7 +1,7 @@
 // src/f4staging/f4blk_1411d0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
-#include "AITimer.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 #include "BSTArray.h"
 
@@ -231,6 +231,13 @@ public:
 
     NiPointer<T> spObject;  // +00
     T* pObject;             // +08
+};
+
+class AITimer
+{
+public:
+    float fStartTime;   // name is a guess
+    float fDuration;    // name is a guess
 };
 
 template <class T>
@@ -534,12 +541,6 @@ public:
     }
     T* operator->() const { return pPtr; }
     T* pPtr;
-};
-
-class BSPathingLocation
-{
-public:
-    uint64_t uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28;   // meaning unknown
 };
 
 class BSPathingStart : public BSPathingLocation

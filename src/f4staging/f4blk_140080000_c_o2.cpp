@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 
@@ -344,16 +345,6 @@ public:
     float m_fScale;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
-
 // Extra data type 0xAD: the initial transform of an attach node. Its class name is not known; it holds one transform.
 class ExtraAttachNodeTransform : public BSExtraData
 {
@@ -487,15 +478,6 @@ template <class T>
 struct BSSimpleList {
     T m_item;
     BSSimpleList<T>* m_pkNext;
-};
-
-// Shared header of every extra-data record: vtable, padding, then the type byte.
-struct BSExtraData {
-    void* m_pVtbl;
-    void* m_pPad08;
-    uint16_t m_usPad10;
-    uint8_t m_ucType;
-    uint8_t m_ucPad13[5];
 };
 
 // Extra data record 0x39: the list of items this reference has dropped.  // src: PDB 1.10.155

@@ -353,7 +353,6 @@ struct DismemberGeometryPair {
     void* skinPart;  // 8
 };
 
-// src: PDB 1.10.155
 // BSDismember::BSShaderDismembermentExtraData: the hit blades of a severed shape.
 // src: PDB 1.10.155
 struct BSShaderDismembermentExtraData : NiExtraData {

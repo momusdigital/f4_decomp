@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -128,7 +129,6 @@ struct BSReadLocker {
     BSReadWriteLock* lock;
 };
 
-class BSExtraData;
 
 struct ExtraDataList14003c8f0 {
     void* unk00;
@@ -414,15 +414,6 @@ public:
     const BGSInstanceNamingRules* GetRules() const { return pNamingRules; }
 
     const BGSInstanceNamingRules* pNamingRules;
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cType;
 };
 
 class BGSObjectInstanceExtra : public BSExtraData {

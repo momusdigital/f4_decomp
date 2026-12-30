@@ -213,7 +213,6 @@ void Object::FUN_140fa4f60()
 
 // @f4 0x140fa4f90
 namespace f4m_140fa4f90 {
-// Only the slot this function calls is named; the earlier slots keep the layout.
 // src: RTTI (BeamProjectile vtable, slot 206)
 class BeamProjectile
 {

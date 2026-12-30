@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
@@ -15,14 +16,6 @@
 
 // @f4 0x1400c9030
 namespace f4m_1400c9030 {
-// src: PDB 1.10.155
-struct BSExtraData {
-    virtual void CompareImpl(const BSExtraData* other) = 0;
-    void* next;
-    unsigned short flags;
-    unsigned char type;
-};
-
 // src: PDB 1.10.155
 struct AnimGraphManagerPtr;
 

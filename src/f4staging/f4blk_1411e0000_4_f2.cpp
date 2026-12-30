@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411e0000_4_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -8,16 +9,6 @@
 
 // @f4 0x1411e4540
 namespace f4m_1411e4540 {
-struct BSPathingLocation {
-    NiPoint3 Location;
-    char pad0C[4];
-    const void* pNavMesh;
-    const void* pNavMeshes;
-    void* spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 struct BSPathingGoal {
     NiPoint3 TargetPoint;
     float fTargetAngleTolerance;

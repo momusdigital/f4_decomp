@@ -1,20 +1,13 @@
 // src/f4staging/f4blk_1424a0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <atomic>
 
 // @f4 0x1424a1270
 namespace f4m_1424a1270 {
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    uint32_t unk0C;
-    void* pNavMesh;
-    uint8_t unk18[0x18];
-};
-
 class BSPathingNode {
 public:
     BSPathingLocation Location;
@@ -223,14 +216,6 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
 
 // @f4 0x1424a16b0
 namespace f4m_1424a16b0 {
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    uint32_t unk0C;
-    void* pNavMesh;
-    uint8_t unk18[0x18];
-};
-
 class BSPathingNode {
 public:
     BSPathingLocation Location;

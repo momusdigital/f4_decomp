@@ -76,7 +76,6 @@ struct ParticleTransform : NiTransform {
     ParticleTransform() { m_fScale = 1.0f; }
 };
 
-// The modifier reads the target and field objects only through their world transforms.
 class NiColorA;
 
 class NiPSysModifier {

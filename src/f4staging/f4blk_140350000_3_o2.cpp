@@ -361,7 +361,6 @@ enum BSVisitControl
 };
 }
 
-// NiExtraData: a named, reference-counted object attached to a scene node  // src: PC_PDB_2019
 // NiObjectNET: base class of scene-graph objects holding extra data  // src: PC_PDB_2019
 class NiObjectNET
 {

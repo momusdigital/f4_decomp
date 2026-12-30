@@ -1,5 +1,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -131,14 +132,6 @@ class BGSMaterialSwap : public TESForm {};
 class TESWorldSpace : public TESForm {};
 class BGSGodRays : public TESForm {};
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 // Extra data that holds one form: the form's ID until this function has run.
 template <class T> class ExtraForm : public BSExtraData
 {

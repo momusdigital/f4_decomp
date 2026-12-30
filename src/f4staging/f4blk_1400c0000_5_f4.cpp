@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
@@ -39,15 +40,6 @@ public:
     }
 
     BSReadWriteLock* pLock;
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
 };
 
 typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;
@@ -272,14 +264,6 @@ struct BSTTuple {
 
 class BGSKeyword;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
-
 class ExtraKeywords : public BSExtraData {
 public:
     BSTArray<BSTTuple<const BGSKeyword*, bool>, BSTArrayHeapAllocator> Overrides;
@@ -442,15 +426,6 @@ struct Unknown1400c58a0KeywordArray {
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk10;
 };
 
 // src: PC_PDB_2019 ExtraKeywords
@@ -703,16 +678,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 };
 
 class TESRace;
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x30)
 class ExtraPowerArmor : public BSExtraData

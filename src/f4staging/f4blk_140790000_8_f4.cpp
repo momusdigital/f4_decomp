@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140790000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -13,22 +14,10 @@ extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager*, unsigned*);
 extern void* FUN_141b0efd0(MemoryManager*, size_t, unsigned, bool);
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class IMovementParameters;
 class BSPathingAvoidNodeArray;
 class BSPathingStart;
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
-
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 struct BSPathingGoal {
     NiPoint3 TargetPoint;

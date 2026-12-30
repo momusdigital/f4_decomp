@@ -138,7 +138,6 @@ public:
     class NiExtraDataContainer* pExtra;
 };
 
-// src: PDB 1.10.155 (base NiExtraData, the size, 0x18)
 // src: PDB 1.10.155 (members, the size, 0x10)
 class NiBound
 {

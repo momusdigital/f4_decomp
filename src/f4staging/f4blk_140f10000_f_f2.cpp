@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 
 // @f4 0x140f1f0d0
@@ -45,11 +46,6 @@ struct BSPathingRequest
     float field54;
     uint8_t pad58[0x2b];
     uint8_t flags83;
-};
-
-struct BSPathingLocation
-{
-    uint8_t data[0x30];
 };
 
 extern int DAT_1438cce00;

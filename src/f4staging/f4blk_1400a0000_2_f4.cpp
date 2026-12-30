@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400a0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -219,14 +220,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR> RoomHandle;
 typedef BSSimpleList<RoomHandle> RoomList;
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
-
 class RoomRefData
 {
 public:
@@ -352,10 +345,6 @@ public:
     }
 };
 
-struct BSExtraData {
-    uint8_t pad00[0x18];
-};
-
 class ExtraRoomRefData : public BSExtraData {
 public:
     RoomRefData* data;
@@ -392,7 +381,6 @@ RoomRefData* FUN_1400a28f0(ExtraDataList* list) {
 // @f4 0x1400a2db0
 namespace f4m_1400a2db0 {
 class BGSKeyword;
-class BSExtraData;
 class ExtraDataList;
 class ExtraLinkedRef;
 struct SmartPtr_14000ac90;

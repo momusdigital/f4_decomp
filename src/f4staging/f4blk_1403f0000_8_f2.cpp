@@ -1,12 +1,12 @@
 // src/f4staging/f4blk_1403f0000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <math.h>
 #include "NiPoint3.h"
 
 // @f4 0x1403f8480
 namespace f4m_1403f8480 {
-class BSExtraData;
 class ExtraDataList;
 
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
@@ -58,13 +58,6 @@ void TESObjectREFR::FUN_1403f8480()
 
 // @f4 0x1403f84e0
 namespace f4m_1403f84e0 {
-// src: RTTI
-class BSExtraData
-{
-public:
-    uint8_t unk00[0x18];
-};
-
 class ExtraDataList;
 
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);

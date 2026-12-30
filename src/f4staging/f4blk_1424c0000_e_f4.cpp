@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424c0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -220,18 +221,6 @@ struct BSPathingActorAttributes {
     uint8_t ucTraversalFlags;
 };
 
-class BSPathingCell;
-
-// A place on a navmesh.  src: PC_PDB_2019 BSPathingLocation
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const void* pNavMeshes;
-    BSPathingCell* spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
 struct BSPathingStart {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -42,13 +43,6 @@ class ExtraFactionChanges;
 class ExtraDataList {
 public:
   ExtraFactionChanges *GetFactionChangesExtra() const throw();
-};
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  BSExtraData *pNext;
-  unsigned short usFlags;
-  unsigned char cEtype;
 };
 class ExtraFactionChanges : public BSExtraData {
 public:

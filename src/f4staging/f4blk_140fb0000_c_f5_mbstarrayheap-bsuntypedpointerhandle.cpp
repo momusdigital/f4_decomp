@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -392,20 +393,6 @@ public:
     virtual void CastSpellImmediate(class MagicItem* apItem, bool abForce, class TESObjectREFR* apTarget, float afMagnitude, bool abSomething, float afSomething, class Actor* apCasterActor);
 
     unsigned char unknown008[0x40];
-};
-
-// src: PDB 1.10.155 (class BSExtraData and members, virtual slots 0 to 2, the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arData) const;
-    virtual bool CompareForUI(const BSExtraData* apData) const;
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-    unsigned char unknown013[0x5];
 };
 
 // src: PDB 1.10.155 (class ExtraMagicCaster, bases BSExtraData and MagicCaster, the default constructor, the

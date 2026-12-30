@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140050000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -1023,13 +1024,6 @@ int32_t FUN_140059b10(Owner* owner)
 
 // @f4 0x140059bb0
 namespace f4m_140059bb0 {
-class BSExtraData
-{
-public:
-    BSExtraData* pNext;
-    uint8_t eType;
-};
-
 class BSReadWriteLock
 {
 public:
@@ -1188,12 +1182,6 @@ struct BSAutoReadLock_140059d50
     }
 
     BSReadWriteLock* lock;
-};
-
-class BSExtraData
-{
-public:
-    char pad00[0x18];
 };
 
 class InitActionI

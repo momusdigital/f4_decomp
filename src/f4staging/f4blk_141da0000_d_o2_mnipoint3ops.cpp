@@ -184,7 +184,6 @@ public:
     float m_fZ;
 };
 
-// src: REASONED, scene object prefix through the world transform at 0x70.
 hkQsTransformf& NI2HKNS(hkQsTransformf& hkTransform, const NiTransform& niTransform);
 
 // src: PC_PDB_2019 (BoneMap is a BSTArray of intrusive pointers).

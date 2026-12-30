@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410f0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -17,15 +18,6 @@ public:
     NiPointer() : ptr(0) {}
     ~NiPointer() { if (ptr) ptr->DecRefCount(); }
     T* operator->() const { return ptr; }
-};
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const void* pNavMesh;
-    const void* pNavMeshes;
-    void* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
 };
 class BGSWorldLocation {
 public:

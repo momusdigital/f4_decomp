@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
@@ -669,15 +670,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
     uint8_t pad18[0x30 - 0x18];
-};
-
-// src: PC_PDB_2019
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    uint8_t pad08[0x18 - 0x08];
 };
 
 // src: PC_PDB_2019 (MagicCaster; vtable slots from the code)

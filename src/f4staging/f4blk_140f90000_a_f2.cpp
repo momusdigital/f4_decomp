@@ -8,7 +8,6 @@
 namespace f4m_140f9a9d0 {
 class hkbGeneratorOutput;
 
-// src: RTTI. Only the application culling slot is identified here.
 class BSShaderUtil
 {
 public:

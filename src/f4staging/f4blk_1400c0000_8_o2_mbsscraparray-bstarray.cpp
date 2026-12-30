@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -120,12 +121,6 @@ public:
   virtual void BackgroundTaskFinishedLoading() throw();
   BSAnimationGraphManager *spAnimationGraphManager;
   void *spLoadingTask;
-};
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  BSExtraData *pNext;
-  unsigned long long extraFlags;
 };
 struct SubgraphHandle;
 struct SubgraphIdentifier;

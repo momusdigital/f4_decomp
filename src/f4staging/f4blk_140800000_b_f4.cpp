@@ -306,8 +306,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-// src: PC_PDB_2019 (class name)
-// src: PC_PDB_2019 (class name)
 class NiTextKeyExtraData : public NiExtraData
 {
 public:

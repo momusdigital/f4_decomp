@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 
 // @f4 0x1400960c0
@@ -82,7 +83,6 @@ extern int DAT_1438cce00;
 extern char DAT_1438cc980[];
 
 class TESForm;
-struct BSExtraData;
 class ExtraStartingWorldOrCell;
 
 extern bool FUN_140043ea0(void* list, uint8_t type) throw();
@@ -96,10 +96,6 @@ struct ScopedMemoryContext {
     ScopedMemoryContext(uint32_t context) : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
     ~ScopedMemoryContext() { DAT_146a8c9c0 = saved; }
     uint32_t saved;
-};
-
-struct BSExtraData {
-    uint8_t pad08[0x18];
 };
 
 class ExtraStartingWorldOrCell : public BSExtraData {
@@ -471,15 +467,6 @@ class BSTArray : public A, public BSTArrayBase
 {
 };
 
-struct BSExtraData
-{
-    void* vtable;
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-    uint8_t pad13[5];
-};
-
 struct FACTION_RANK
 {
     void* faction;
@@ -536,7 +523,6 @@ void ExtraDataList::AddFactionChangesExtra(const ExtraFactionChanges& arCopyFrom
 // @f4 0x140096db0
 namespace f4m_140096db0 {
 class ExtraDataList;
-class BSExtraData;
 
 BSExtraData* FUN_1400436a0(const ExtraDataList* list, unsigned char type);
 

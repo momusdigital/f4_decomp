@@ -595,11 +595,18 @@ void FUN_1428e0b70(Visitor_1428e0b70* visitor, Node_1428e0b70* node, void* arg)
 
 // @f4 0x1428e0c40
 namespace f4m_1428e0c40 {
-extern void FUN_1427c4470(void* value);
+// src: PC_PDB_2019 void BSShaderResourceManager::ApplyMaterials(NiAVObject*) (bsshaderresourcemanager.cpp:134, vtable slot 13)
+struct BSShaderData {
+    static void ApplyMaterials(void* object);
+};
 
-void FUN_1428e0c40(void*, void* value)
+struct BSShaderResourceManager {
+    void ApplyMaterials(void* object);
+};
+
+void BSShaderResourceManager::ApplyMaterials(void* object)
 {
-    FUN_1427c4470(value);
+    BSShaderData::ApplyMaterials(object);
 }
 }   // namespace f4m_1428e0c40
 

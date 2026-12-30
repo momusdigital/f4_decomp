@@ -1,18 +1,9 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 
 // src: PC_PDB_2019 0x1400880c0
 
 class TrespassPackage;
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData*    pNext;        // +0x08
-    uint16_t        usFlags;      // +0x10
-    uint8_t         ucType;       // +0x12
-};
 
 class TESPackage
 {

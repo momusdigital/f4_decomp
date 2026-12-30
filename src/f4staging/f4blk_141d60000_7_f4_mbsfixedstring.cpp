@@ -73,7 +73,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 NiExtraData
 // src: PC_PDB_2019 NiObjectNET
 class NiObjectNET
 {

@@ -34,7 +34,6 @@ class HandleManager;
 class bhkCharacterController;
 class hknpBSWorld;
 
-// stand-in for the scene graph object: the world transform at its offset
 class NiNode : public NiAVObject
 {
 };

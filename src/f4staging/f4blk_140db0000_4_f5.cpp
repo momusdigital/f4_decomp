@@ -17,7 +17,6 @@ class TESObjectCELL;
 class bhkWorld;
 class hknpBSWorld;
 
-// The engine's scene-graph node: only the virtual that culls it is modelled.
 class NiNode : public NiAVObject {};
 
 // Actor values are kept in a singleton table of ActorValueInfo pointers.

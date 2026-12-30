@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSSpinLock.h"
 
 // @f4 0x14040f080
@@ -52,11 +53,6 @@ private:
     unsigned short sCellFlags;
     char beforeWorldSpace[0xc8 - 0x42];
     TESWorldSpace* pWorldSpace;
-};
-
-class BSExtraData {
-protected:
-    char extraDataHeader[0x18];
 };
 
 class ExtraStartingPosition : public BSExtraData {

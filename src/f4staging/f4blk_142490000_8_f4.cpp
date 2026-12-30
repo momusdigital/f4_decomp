@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142490000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <intrin.h>
@@ -68,10 +69,6 @@ struct MeshRef {
 };
 struct MeshQueue : ChunkQueue<MeshRef> {
   void FUN_14001fe60();
-};
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
 };
 struct MeshWorld {
   struct Methods {

@@ -61,8 +61,6 @@ public:
     hknpBSWorld* spWorldNP;   // 0x60
 };
 
-// src: PC_PDB_2019 (NiObject, size 0x10, vptr only for this use)
-// src: PC_PDB_2019 (NiExtraData, size 0x18)
 // src: PC_PDB_2019 (NiObjectNET, size 0x28)
 class NiObjectNET : public NiObject
 {

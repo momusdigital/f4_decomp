@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiObject.h"
 #include "Setting.h"
 #include "NiPoint3.h"
@@ -132,16 +133,6 @@ struct FollowerInfo
 {
     BSPointerHandle<Actor> hFollower;   // 0x0
     unsigned int uiUnknown04;           // 0x4
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;          // 0x08
-    unsigned int uiUnknown10;    // 0x10
-    unsigned int uiUnknown14;    // 0x14
 };
 
 class ExtraFollower : public BSExtraData

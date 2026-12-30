@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d90000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -151,12 +152,6 @@ public:
 extern TES* DAT_145aa4288;   // TES singleton
 
 class ExtraDataList;
-
-class BSExtraData
-{
-public:
-    uint8_t pad00[0x18];
-};
 
 // stand-in: one dismembered limb record
 struct DismemberedLimb_140d9e6b0

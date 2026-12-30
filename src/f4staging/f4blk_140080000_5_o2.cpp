@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -26,7 +27,6 @@ struct ContextSave {
     uint32_t old;
 };
 
-struct BSExtraData;
 
 class ExtraDataList {
 public:
@@ -115,17 +115,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle() throw();
 };
 
-// src: PC_PDB_2019 (BSExtraData, reduced)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint16_t usFlags;       // 10
-    uint8_t ucType;         // 12
-};
-
 // src: PC_PDB_2019 (ExtraScriptedAnimDependence, extra data type 0xAF, 0x30 bytes)
 class ExtraScriptedAnimDependence : public BSExtraData
 {
@@ -192,7 +181,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct BSExtraData;
 
 class ExtraDataList
 {

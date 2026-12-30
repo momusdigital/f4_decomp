@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141010000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <float.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -117,12 +118,6 @@ struct BSTArray
     uint32_t pad0c;
     uint32_t size;
     uint32_t pad14;
-};
-
-struct BSPathingLocation
-{
-    NiPoint3 Location;
-    unsigned char pad10[0x20];
 };
 
 extern "C" bool FUN_1410b4720(BSPathingLocation& arLocation, const NiPoint3& arTarget);

@@ -95,7 +95,6 @@ public:
     unsigned int uiIndex;   // 0x0
 };
 
-// src: PC_PDB_2019 (NiAVObject: the reference count only)
 // The handle manager, as the game's handle look-ups use it.
 class HandleManager
 {

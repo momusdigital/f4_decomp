@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 
@@ -58,18 +59,6 @@ struct SharedPtr_140699d50
 };
 
 class TESObjectREFR;
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;  // 08
-    uint16_t unk10;     // 10
-    uint8_t type;       // 12
-    uint8_t unk13;      // 13
-    uint32_t unk14;     // 14
-};
 
 class MagicCaster
 {

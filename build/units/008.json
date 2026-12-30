@@ -58803,7 +58803,7 @@
 "symbols":{
 "??0BGSObjectInstance@f4m_140facf90@@QEAA@AEBV01@@Z":"0x1402f7bf0",
 "??0ExtraMagicCaster@f4m_140faca20@@QEAA@XZ":"0x1400c4b50",
-"??_7NonActorMagicCaster@f4m_140faca20@@6BBSExtraData@1@@":"0x142c52b68",
+"??_7NonActorMagicCaster@f4m_140faca20@@6BBSExtraData@@@":"0x142c52b68",
 "??_7NonActorMagicCaster@f4m_140faca20@@6BMagicCaster@1@@":"0x142c52b88",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?DAT_1438cc980@f4m_140faca20@@3VMemoryManager@@A":"0x1438cc980",
@@ -61525,7 +61525,7 @@
 "symbols":{
 "??0ExtraMagicCaster@f4m_140fbcf20@@QEAA@XZ":"0x1400c4b50",
 "??1NonActorMagicCaster@f4m_140fbcf20@@UEAA@XZ":"0x140c77350",
-"??_7NonActorMagicCaster@f4m_140fbcf20@@6BBSExtraData@1@@":"0x142c52b68",
+"??_7NonActorMagicCaster@f4m_140fbcf20@@6BBSExtraData@@@":"0x142c52b68",
 "??_7NonActorMagicCaster@f4m_140fbcf20@@6BMagicCaster@1@@":"0x142c52b88",
 "?CalcActiveEffectMagnitude@MagicFormulas@f4m_140fbcf20@@SAMMMMMM@Z":"0x140666060",
 "?GetData@BGSHazard@f4m_140fbcf20@@QEAAPEAUBGSHazardData@2@XZ":"0x1402eea60",
@@ -61798,7 +61798,7 @@
 "symbols":{
 "??0ExtraMagicCaster@f4m_140fbd510@@QEAA@XZ":"0x1400c4b50",
 "??1NonActorMagicCaster@f4m_140fbd510@@UEAA@XZ":"0x140c77350",
-"??_7NonActorMagicCaster@f4m_140fbd510@@6BBSExtraData@1@@":"0x142c52b68",
+"??_7NonActorMagicCaster@f4m_140fbd510@@6BBSExtraData@@@":"0x142c52b68",
 "??_7NonActorMagicCaster@f4m_140fbd510@@6BMagicCaster@1@@":"0x142c52b88",
 "?CalcActiveEffectMagnitude@MagicFormulas@f4m_140fbd510@@SAMMMMMM@Z":"0x140666060",
 "?GetData@BGSHazard@f4m_140fbd510@@QEAAPEAUBGSHazardData@2@XZ":"0x1402eea60",
@@ -77247,7 +77247,7 @@
 },
 {
 "address":"0x141010c20",
-"symbol":"?CheckThreatLOS@CombatCoverUtilities@f4m_141010c20@@SA_NAEAUBSPathingLocation@2@AEBU?$BSTArray@VNiPoint3@@@2@@Z",
+"symbol":"?CheckThreatLOS@CombatCoverUtilities@f4m_141010c20@@SA_NAEAVBSPathingLocation@@AEBU?$BSTArray@VNiPoint3@@@2@@Z",
 "size":176
 }
 ],
@@ -137639,7 +137639,7 @@
 }
 ],
 "symbols":{
-"??0BGSWorldLocation@f4m_1410f8180@@QEAA@AEBVBSPathingLocation@1@@Z":"0x140390c00",
+"??0BGSWorldLocation@f4m_1410f8180@@QEAA@AEBVBSPathingLocation@@@Z":"0x140390c00",
 "?Ascend@CombatBehaviorThread@f4m_1410f8180@@QEAAXXZ":"0x1410c7be0",
 "?CheckShouldStop@CombatBehaviorContextCloseMovement@f4m_1410f8180@@QEAA_NM@Z":"0x1410f7830",
 "?CheckTargetChanged@CombatBehavior@f4m_1410f8180@@IEAA_NXZ":"0x1410bf000",

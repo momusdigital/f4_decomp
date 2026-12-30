@@ -1218,7 +1218,6 @@ EyeCenterExtraData* FUN_1428a2960()
 
 // @f4 0x1428a2a20
 namespace f4m_1428a2a20 {
-// src: RTTI NiExtraData
 // src: RTTI NiFloatsExtraData
 class NiFloatsExtraData : public NiExtraData {
 public:

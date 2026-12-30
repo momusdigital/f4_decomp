@@ -360,7 +360,6 @@ void FUN_140054170(Obj);  // MakeUnique@BSShaderProperty
 Obj FUN_140d64fa0(Obj, Obj);  // 4?$NiPointer@VBSTextureSet
 void FUN_1427cd200(Obj, U32);  // LoadTextureSet@BSLightingShaderProperty
 void FUN_1427ccb70(Obj, Obj);  // MakeValidForRendering@BSLightingShaderProperty
-// Only the primary reference-counting base is used here.
 // src: PC_PDB_2019 VatsEffectControl members, destructor at 0x1401ec4d0.
 // Only the target owner, not the target, is one pointer.
 class VatsEffectTarget;

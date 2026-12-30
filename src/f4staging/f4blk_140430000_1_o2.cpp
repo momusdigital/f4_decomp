@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140430000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -565,12 +566,6 @@ private:
 
 class NiNode : public NiAVObject {};
 class BSFadeNode : public NiNode {};
-
-struct BSExtraData {
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    uint8_t type;
-};
 
 class BSAnimationGraphManager;
 struct BSTSmartPointerIntrusiveRefCount;

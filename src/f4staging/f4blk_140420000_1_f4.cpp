@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140420000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 
@@ -13,7 +14,6 @@ struct ReadGuard {
     explicit ReadGuard(BSReadWriteLock& l) : lock(&l) { l.LockForRead(); }
     ~ReadGuard() { if (lock) lock->UnlockRead(); }
 };
-class BSExtraData { public: char recordState[24]; };
 class BaseExtraList { public: char listState[24]; BSExtraData* GetExtraData(unsigned char) const; };
 class LinkedRefs : public BSExtraData { public: char refs; };
 struct Callback;
