@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_4_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <new>
 
 // @f4 0x1409c4630
@@ -14,14 +15,6 @@ public:
     BSFixedString(const BSFixedString&);
     ~BSFixedString() throw();
     BSStringPool::Entry* pData;
-};
-
-class BSSoundHandle
-{
-public:
-    unsigned iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
 };
 
 class LipSynchAnim

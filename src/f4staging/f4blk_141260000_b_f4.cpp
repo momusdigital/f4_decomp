@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141260000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <memory>
@@ -748,13 +749,6 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     const char* data;
-};
-
-// A handle to a playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    int8_t state;
 };
 
 // What the HUD's perk Vault Boy is asked to show.  src: PC_PDB_2019 (class name); layout src: reasoned (the copy the

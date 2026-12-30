@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b30000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSFixedString.h"
 #include <stddef.h>
 #include <type_traits>
@@ -217,10 +218,6 @@ const HUDModeType &QSpecialMode();
 }
 extern void FUN_140ae2030(const HUDModeType &);
 extern void FUN_140ae1ff0(const HUDModeType &);
-class BSSoundHandle {
-public:
-  unsigned soundID, state;
-};
 extern bool FUN_141ac8110(BSSoundHandle *);
 class PipboyManager {
 public:

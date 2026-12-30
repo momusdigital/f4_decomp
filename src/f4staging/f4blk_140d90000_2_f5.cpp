@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d90000_2_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPointer.h"
 #include "Actor.h"
 #include "BSExtraData.h"
@@ -152,12 +153,6 @@ extern DialogueItem* FUN_140094080(ExtraDataList* self);              // GetExtr
 extern void FUN_140094c80(ExtraDataList* self);                       // RemoveSayToInfoExtra
 extern ExtraSayToTopicInfo* FUN_14008f5c0(const ExtraDataList* self); // GetSayToExtra
 
-class BSSoundHandle {
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 extern unsigned int DAT_143841aa8; // BSSoundHandle's invalid id
 // Both GetSoundType tests read only the low byte of the result.
 extern unsigned int FUN_141ac81f0(const BSSoundHandle* self);               // GetSoundType

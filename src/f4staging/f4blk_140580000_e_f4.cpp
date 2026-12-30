@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140580000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -682,7 +683,6 @@ struct PLAYER_TARGET_LOC
     uint64_t uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28;   // meaning unknown
     uint64_t uiUnknown30, uiUnknown38, uiUnknown40, uiUnknown48, uiUnknown50, uiUnknown58;   // meaning unknown
 };
-struct BSSoundHandle { uint64_t uiUnknown00; };   // layout not modelled
 enum PLAYER_ACTION {};
 enum DEFAULT_OBJECT {};
 class MenuModeChangeEvent; class UserEventEnabledEvent; class OtherEventEnabledEvent; class TESHitEvent;

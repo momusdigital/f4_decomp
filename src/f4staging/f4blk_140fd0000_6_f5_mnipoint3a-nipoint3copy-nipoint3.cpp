@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "Setting.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
@@ -146,7 +147,6 @@ struct GlobalState {
 };
 
 extern bool FUN_140fd6c90(class Projectile *self);
-struct BSSoundHandle { unsigned id, state; };
 extern bool FUN_141ac8110(BSSoundHandle *self);
 extern NiAVObject *FUN_141c93980(NiAVObject *apScene, const BSFixedString &aName, bool bTest, bool abDefer);
 extern void FUN_140d5f820(TaskQueueInterface *self, TESObjectREFR &arRef, bool abValue);

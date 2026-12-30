@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -449,14 +450,6 @@ class LipSynchAnim;
 typedef BSResource::EntryDB<LipSynchAnimDB::DBTraits> LipDB;
 typedef BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, LipDB>::CArgs LipArgs;
 typedef BSResource::RHandleType<BSResource::Entry<LipSynchAnim*, LipArgs>, LipDB> LipHandle;
-
-class BSSoundHandle
-{
-public:
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
-};
 
 class BSAnimationGraphManager;
 class BSFixedString;

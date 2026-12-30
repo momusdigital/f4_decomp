@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c90000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
@@ -1177,10 +1178,6 @@ class BGSSoundCategory {
 public:
   char formHeader[0x30];
   BSISoundCategory category;
-};
-class BSSoundHandle {
-  unsigned soundID;
-  unsigned state;
 };
 class Foo;
 class Bar;

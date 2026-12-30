@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140510000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "Actor.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -120,14 +121,6 @@ namespace f4m_14051e1a0 {
 class SCRIPT_PARAMETER;
 class TESObjectREFR;
 class ScriptLocals;
-
-// src: PDB 1.10.155
-struct BSSoundHandle
-{
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 // src: PDB 1.10.155
 struct FixedStringBuffer260

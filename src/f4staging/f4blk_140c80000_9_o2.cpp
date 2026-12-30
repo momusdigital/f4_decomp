@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c80000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <type_traits>
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -388,14 +389,6 @@ class NiMatrix3
 public:
     void FromEulerAnglesZXY(float afZ, float afX, float afY);
     float entry[3][4];
-};
-
-class BSSoundHandle
-{
-public:
-    unsigned int uiID;
-    bool bAssumeSuccess;
-    unsigned short usState;
 };
 
 class Actor

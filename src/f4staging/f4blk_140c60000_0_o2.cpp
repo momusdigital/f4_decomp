@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c60000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -589,12 +590,6 @@ namespace JetpackUtils {
 BGSAction* GetActionPostJetpack() throw();
 }
 
-class BSSoundHandle {
-public:
-    unsigned uiID;
-    bool bAssumeSuccess;
-    char eState;
-};
 extern bool FUN_141ac8110(BSSoundHandle* self) throw();  // BSSoundHandle::Stop (not in the symbol map)
 extern BSSoundHandle DAT_143841aa8;
 

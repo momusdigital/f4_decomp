@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <stdint.h>
 #include <atomic>
 #include <intrin.h>
@@ -74,13 +75,6 @@ namespace f4m_140e791e0 {
 struct BGSEquipIndex
 {
     uint32_t uiIndex;
-};
-
-struct BSSoundHandle
-{
-    uint32_t iSoundID;
-    bool bAssumeSuccess;
-    uint8_t eState;
 };
 
 struct EquippedWeaponData

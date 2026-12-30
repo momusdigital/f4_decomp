@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "BSScaleformExternalTexture.h"
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include <intrin.h>
@@ -137,13 +138,6 @@ public:
     bool GetMenuOpen(const BSFixedString& aMenuName);
     char pad00[0x120];
     char tutorialSource;
-};
-
-class BSSoundHandle {
-public:
-    unsigned int uiSoundID;
-    unsigned char bAssumeSuccess;
-    unsigned char eState;
 };
 
 class NiAVObject : public NiRefObject {

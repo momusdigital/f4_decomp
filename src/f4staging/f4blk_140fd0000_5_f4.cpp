@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fd0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -400,14 +401,6 @@ class TESTrapListener
 {
 public:
     static bool CheckTargetValid(TESObjectREFR* apTarget, TESObjectREFR* apTrap);
-};
-
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
 };
 
 namespace MagicSystem { enum CastingSource { CS_LEFT_HAND = 0 }; }      // enumerator name is a guess

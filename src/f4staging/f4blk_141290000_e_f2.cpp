@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141290000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -91,10 +92,6 @@ struct NiPoint4 {
 struct NiMatrix3 {
   NiPoint4 row[3];
 };
-class BSSoundHandle {
-public:
-  unsigned id, state;
-};
 
 extern float DAT_1438087a8, DAT_143808724;
 extern float DAT_145adbf8c;
@@ -162,14 +159,6 @@ namespace f4m_14129eae0 {
 extern SettingT<INISettingCollection> fLockRotationSpeed;   // "fLockRotationSpeed:Interface"
 extern float DAT_145b5b6d4;          // frame time in seconds
 extern unsigned int DAT_14380872c;   // the lockpicking rumble handle
-
-// src: PC_PDB_2019 (BSSoundHandle)
-class BSSoundHandle
-{
-public:
-    unsigned int uiID;          // 00
-    bool         bAssumeSuccess;  // 04
-};
 
 // BSSoundHandle::Stop
 bool FUN_141ac8110(BSSoundHandle* apHandle);

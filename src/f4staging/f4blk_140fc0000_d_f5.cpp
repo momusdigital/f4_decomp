@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fc0000_d_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -346,14 +347,6 @@ public:
         }
         return aspObject != 0;
     }
-};
-
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;       // +00
-    bool bAssumeSuccess;         // +04
-    unsigned char eState;        // +05
 };
 
 class BGSObjectInstance

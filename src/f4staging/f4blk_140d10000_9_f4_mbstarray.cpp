@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <float.h>
@@ -28,13 +29,6 @@ public:
     ~AutoMemContext() { DAT_146a8c9c0 = eOldContext; }
 
     MEM_CONTEXT eOldContext;
-};
-
-class BSSoundHandle {
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
 };
 
 template<class T, class Allocator>

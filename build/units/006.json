@@ -45972,7 +45972,7 @@
 "??$ForEachAnimationGraph@U?$SetGraphVariableFunctor@M@AnimationSystemUtils@f4m_1409c4630@@@BSAnimationGraphManager@f4m_1409c4630@@QEAAXAEAU?$SetGraphVariableFunctor@M@AnimationSystemUtils@1@@Z":"0x14081edf0",
 "??0BSFixedString@f4m_1409c4630@@QEAA@AEBV01@@Z":"0x141b41d70",
 "??0InstanceData@FaceEmotionalIdles@f4m_1409c4630@@QEAA@XZ":"0x1409c1030",
-"??0UpdateChannelsFromLipFile@BSFaceGenAnimationUtils@f4m_1409c4630@@QEAA@AEBV?$RHandleType@V?$Entry@PEAVLipSynchAnim@f4m_1409c4630@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@f4m_1409c4630@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c4630@@@BSResource@3@@BSResource@2@@BSResource@f4m_1409c4630@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c4630@@@23@@BSResource@2@VBSSoundHandle@2@PEAMIM@Z":"0x140668fa0",
+"??0UpdateChannelsFromLipFile@BSFaceGenAnimationUtils@f4m_1409c4630@@QEAA@AEBV?$RHandleType@V?$Entry@PEAVLipSynchAnim@f4m_1409c4630@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@f4m_1409c4630@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c4630@@@BSResource@3@@BSResource@2@@BSResource@f4m_1409c4630@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c4630@@@23@@BSResource@2@VBSSoundHandle@@PEAMIM@Z":"0x140668fa0",
 "??1BSFixedString@f4m_1409c4630@@QEAA@XZ":"0x141b41e60",
 "??1InstanceData@FaceEmotionalIdles@f4m_1409c4630@@QEAA@XZ":"0x1409c1040",
 "?DAT_145a5e410@f4m_1409c4630@@3PEAUNMFM_InternalInstanceData@?A0x@1@EA":"0x145a5e410",
@@ -46079,7 +46079,7 @@
 },
 {
 "address":"0x1409c45e0",
-"symbol":"?SpeakSound@NonMorphFaceManagement@f4m_1409c45e0@@YAXAEAUInstanceData@12@AEBV?$RHandleType@V?$Entry@PEAVLipSynchAnim@f4m_1409c45e0@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@f4m_1409c45e0@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c45e0@@@BSResource@3@@BSResource@2@@BSResource@f4m_1409c45e0@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c45e0@@@23@@BSResource@2@VBSSoundHandle@2@@Z",
+"symbol":"?SpeakSound@NonMorphFaceManagement@f4m_1409c45e0@@YAXAEAUInstanceData@12@AEBV?$RHandleType@V?$Entry@PEAVLipSynchAnim@f4m_1409c45e0@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@f4m_1409c45e0@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c45e0@@@BSResource@3@@BSResource@2@@BSResource@f4m_1409c45e0@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_1409c45e0@@@23@@BSResource@2@VBSSoundHandle@@@Z",
 "size":66
 },
 {
@@ -128341,7 +128341,7 @@
 "?FUN_140b397a0@f4m_140b38c70@@YAXPEAUInputController@1@M@Z":"0x140b397a0",
 "?FUN_140cf1220@f4m_140b38350@@YAPEAXPEAXH@Z":"0x140cf1220",
 "?FUN_140eb06b0@f4m_140b38350@@YAHPEAX@Z":"0x140eb06b0",
-"?FUN_141ac8110@f4m_140b384e0@@YA_NPEAVBSSoundHandle@1@@Z":"0x141ac8110",
+"?FUN_141ac8110@f4m_140b384e0@@YA_NPEAVBSSoundHandle@@@Z":"0x141ac8110",
 "?FUN_1420b1d20@f4m_140b38730@@YAXPEAD0IPEBD00E@Z":"0x1420b1d20",
 "?FUN_1420b1d20@f4m_140b38f50@@YAXPEAD0IPEBD00E@Z":"0x1420b1d20",
 "?FUN_1420b9c80@f4m_140b38350@@YAPEAXPEAXPEAUObject6@1@0@Z":"0x1420b9c80",

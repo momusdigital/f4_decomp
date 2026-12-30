@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fc0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -206,10 +207,6 @@ public:
 };
 template <class T> struct NiPointer {
   T *ptr;
-};
-struct BSSoundHandle {
-  unsigned soundID;
-  unsigned char assumeSuccess, state;
 };
 class BGSObjectInstance {
   void *object, *instanceData;

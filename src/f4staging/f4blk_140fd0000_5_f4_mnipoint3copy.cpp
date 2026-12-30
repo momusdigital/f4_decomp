@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -437,13 +438,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
-};
-
-struct BSSoundHandle
-{
-    unsigned int uiSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
 };
 
 template <class T>

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -164,12 +165,6 @@ class hknpUniqueBodyIdHitCollector {
 public:
   virtual ~hknpUniqueBodyIdHitCollector();
   char hitBuffer[0x408];
-};
-class BSSoundHandle {
-public:
-  unsigned iSoundID;
-  bool bAssumeSuccess;
-  unsigned char eState;
 };
 class ActorCause {
 public:

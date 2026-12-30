@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142d2f9d0
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
@@ -85,12 +86,6 @@ public:
         : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BSSoundHandle {
-public:
-    unsigned uiID;
-    bool bAssumeSuccess;
-    char eState;
-};
 extern bool FUN_141ac8110(BSSoundHandle* self);
 extern BSSoundHandle DAT_143841aa8;
 

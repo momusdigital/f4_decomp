@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140470000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 
@@ -99,15 +100,6 @@ public:
 class BSExtraData;
 class NiAVObject;
 class BGSSoundKeywordMapping;
-
-// src: PC_PDB_2019 (BSSoundHandle, 8 bytes)
-class BSSoundHandle
-{
-public:
-    unsigned int uiSoundID;
-    bool bAssumeSuccess;
-    unsigned char ucState;
-};
 
 // src: PC_PDB_2019 (BaseExtraList)
 class BaseExtraList

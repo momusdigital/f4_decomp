@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -834,16 +835,6 @@ class MagicItem : public TESForm
 class TESAmmo : public TESForm
 {
     uint8_t unknown020[0x190];
-};
-
-// src: PDB 1.10.155 (class, members, the size, 0x8)
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-    unsigned char unknown006[2];
 };
 
 // src: PDB 1.10.155 (enumeration, the enumerator the code sets)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c80000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -184,9 +185,6 @@ void fn_140c8d260(Obj* self) {
 namespace f4m_140c8d3f0 {
 class BSIReverbType {};
 class BSISoundCategory {};
-struct BSSoundHandle {
-    uint8_t opaque;
-};
 struct BGSReverbParameters { uint8_t pad00[0x20]; BSIReverbType reverbType; };
 struct UIPanel { uint8_t unk00[0x1e0]; uint32_t itemCount; };
 

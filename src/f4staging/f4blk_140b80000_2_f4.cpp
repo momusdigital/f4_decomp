@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b80000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
@@ -518,13 +519,6 @@ public:
 extern MenuCursor* DAT_145a67210;
 // The holotape menu's name.  src: reasoned
 extern BSFixedString DAT_145a67e20;
-
-// A playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    int8_t state;
-};
 
 // The menu that plays a holotape program.  src: PC_PDB_2019 (class name, bases and field names)
 class HolotapeMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {

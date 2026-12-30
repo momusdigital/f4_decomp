@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c50000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -236,14 +237,6 @@ public:
     ActiveEffect* pEffect;
     NiPoint3 WindPoint;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
-};
-
-// A playing sound.  src: PC_PDB_2019 BSSoundHandle
-class BSSoundHandle {
-public:
-    uint32_t iSoundID;
-    bool bAssumeSuccess;
-    uint8_t eState;
 };
 
 class NiNode;

@@ -1,6 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -280,14 +281,6 @@ public:
 };
 
 extern BGSEquipIndex DAT_1458e2998;
-
-class BSSoundHandle {
-public:
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
-    BSSoundHandle() : soundID(0), assumeSuccess(false), state(0) {}
-};
 
 class AIProcess {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -34,7 +35,6 @@ class TESObjectREFR; class NiNode;
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
 public: ActiveEffect* pEffect; NiPoint3 WindPoint; BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hTarget;
 };
-class BSSoundHandle {public: unsigned int iSoundID; bool bAssumeSuccess; unsigned char eState;};
 template<class T> class NiPointer { public: T* pObject; };
 class ActiveEffect : public BSIntrusiveRefCounted {
 public:

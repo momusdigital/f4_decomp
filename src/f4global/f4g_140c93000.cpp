@@ -1,5 +1,6 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -105,17 +106,6 @@ public:
     }
 
     T* pPtr;
-};
-
-// src: PDB 1.10.155 (class BSSoundHandle: members and the default constructor)
-class BSSoundHandle
-{
-public:
-    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
 };
 
 namespace TESAudio

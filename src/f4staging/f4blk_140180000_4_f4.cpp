@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140180000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
@@ -580,12 +581,6 @@ public:
     NiMatrix3 Rotate;
     NiPoint3 Translate;
     float fScale;
-};
-
-class BSSoundHandle {
-public:
-    uint32_t uiID;
-    bool bAssumeSuccess;
 };
 
 // src: PC_PDB_2019 BSTempEffect

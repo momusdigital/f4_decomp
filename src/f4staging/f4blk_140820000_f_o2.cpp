@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140820000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include <windows.h>
 #include <intrin.h>
@@ -504,14 +505,6 @@ extern "C" BSResourceID* FUN_141b6f0e0(BSResourceID* apID, const char* apName);
 
 // BSAudioManager::QInstance: returns the audio manager singleton. // src: PDB 1.10.155
 extern "C" void* FUN_141ac9a70();
-
-// BSSoundHandle: id, assumed-success flag and state. // src: PDB 1.10.155
-struct BSSoundHandle
-{
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 // BSAudioManager::GetSoundHandleByFile: resolves a sound handle by resource ID. // src: PDB 1.10.155
 extern "C" void FUN_141aca3d0(void* apManager, BSSoundHandle* apSound, BSResourceID* apID, int aOtherFlags, unsigned char aUnk, const char* apFilename);

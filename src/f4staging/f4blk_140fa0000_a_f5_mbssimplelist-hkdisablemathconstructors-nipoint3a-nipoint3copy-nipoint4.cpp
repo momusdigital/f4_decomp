@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -139,13 +140,6 @@ class BSTArray<T, BSTSmallArrayHeapAllocator<Bytes>> : public BSTSmallArrayHeapA
 };
 template <class T, unsigned int N> class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N>>
 {
-};
-class BSSoundHandle
-{
-  public:
-    unsigned int soundID;
-    bool assumeSuccess;
-    signed char state;
 };
 template <class T> class __declspec(novtable) BSTEventSink
 {

@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include <float.h>
 #include "NiPoint3.h"
@@ -15,13 +16,6 @@ class SubtitleManager;
 class TESIdleForm;
 class TESPackage;
 class TESTopic;
-class BSSoundHandle
-{
-  public:
-    unsigned iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 class LipSynchAnim
 {

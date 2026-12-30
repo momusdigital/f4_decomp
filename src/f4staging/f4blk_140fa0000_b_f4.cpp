@@ -111,12 +111,6 @@ struct hknpClosestUniqueBodyIdHitCollector {
     unsigned char data[1040];
 };
 
-struct BSSoundHandle {
-    uint32_t uiSoundID;
-    bool bAssumeSuccess;
-    uint32_t uiState;
-};
-
 template <class T>
 class BGSObjectInstanceT {
 public:

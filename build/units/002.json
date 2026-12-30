@@ -2538,7 +2538,7 @@
 "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@":"0x142c49db8",
 "?FUN_1402cedc0@@YA_NPEBURequestArray@@PEAU1@@Z":"0x1402cedc0",
 "?FUN_141ac9a70@@YAAEAVBSAudio@@XZ":"0x141ac9a70",
-"?FUN_141aca790@@YA_NPEAVBSAudio@@AEAUBSSoundHandle@@AEBUResolution@BSISoundDescriptor@@I@Z":"0x141aca790",
+"?FUN_141aca790@@YA_NPEAVBSAudio@@AEAVBSSoundHandle@@AEBUResolution@BSISoundDescriptor@@I@Z":"0x141aca790",
 "?FUN_141af0870@@YAXPEAV?$BSTArray@UAttenIndexPair@?A0x@@VBSScrapArrayAllocator@@@@PEBUAttenSort@@II@Z":"0x141af0870",
 "?FUN_141af0e20@@YA_NPEAV?$BSTArray@UBSMultisoundComponent@@VBSTArrayHeapAllocator@@@@II@Z":"0x141af0e20",
 "?FUN_141b10d00@@YAXPEAX@Z":"0x141b10d00",

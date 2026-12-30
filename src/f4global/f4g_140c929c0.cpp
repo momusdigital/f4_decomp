@@ -1,10 +1,10 @@
 #include "BSPointerHandle.h"
+#include "BSSoundHandle.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 class BSAudio;
 class BSAudioManager;
 class BSISoundDescriptor;
-class BSSoundHandle;
 class MemoryManager;
 class NiPoint3;
 class NiPoint3A;
@@ -24,12 +24,6 @@ extern bool FUN_141ac8040(BSSoundHandle *self);
 extern float FUN_141b12e50(float aMin, float aMax);
 extern bool FUN_141ac8a60(BSSoundHandle *self, unsigned short ausMilliseconds);
 
-class BSSoundHandle {
-public:
-  unsigned iSoundID;
-  bool bAssumeSuccess;
-  unsigned char eState;
-};
 class BSISoundDescriptor {
 public:
   virtual ~BSISoundDescriptor();

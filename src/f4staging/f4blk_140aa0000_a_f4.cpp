@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140aa0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -155,14 +156,6 @@ struct CountdownTimer
     float fStart;       // 00
     float fRemaining;   // 04
     char unk08[0x18 - 0x08];
-};
-
-// src: PC_PDB_2019 (BSSoundHandle)
-struct BSSoundHandle
-{
-    unsigned int uiID;       // 00
-    bool bAssumeSuccess;     // 04
-    unsigned char eState;    // 05
 };
 
 // src: PC_PDB_2019

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -424,15 +425,6 @@ class AIProcess
 public:
     void SetTracerCounter(unsigned char aucCount);
     void SetCurrentAmmo(BGSEquipIndex aEquipIndex, TESAmmo* apAmmo);
-};
-
-// src: PC_PDB_2019 (BSSoundHandle, 8 bytes)
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;   // 0x0
-    bool bAssumeSuccess;   // 0x4
-    unsigned char eState;   // 0x5
 };
 
 // src: PC_PDB_2019 (ObjectEquipParams layout)

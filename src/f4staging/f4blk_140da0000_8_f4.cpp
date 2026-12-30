@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140da0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include <float.h>
 #include "hkPlanarPrelude.h"
@@ -591,13 +592,6 @@ enum ACTOR_SOUND_HANDLE
 enum TOPIC_INFO_RESULT_SCRIPT
 {
     kEndResult = 1
-};
-
-class BSSoundHandle
-{
-public:
-    uint32_t soundID;
-    uint32_t playbackState;
 };
 
 extern "C" bool FUN_141ac81f0(const BSSoundHandle* sound); // Sound handle validity.

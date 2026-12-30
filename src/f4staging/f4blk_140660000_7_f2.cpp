@@ -1,18 +1,13 @@
 // src/f4staging/f4blk_140660000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSFixedString.h"
 #include <math.h>
 
 // @f4 0x140667e50
 namespace f4m_140667e50 {
 enum SEX { Male, Female };
-class BSSoundHandle {
-public:
-  unsigned iSoundID;
-  bool bAssumeSuccess;
-  unsigned char eState;
-};
 class LipSynchAnim {
 public:
   bool IsOldVersion() const throw();

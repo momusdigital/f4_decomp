@@ -1,6 +1,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "Actor.h"
+#include "BSSoundHandle.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "Scaleform_GFx_Value.h"
@@ -41,7 +42,6 @@ public:
   virtual ~BSISoundDescriptor();
 };
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
-class BSSoundHandle;
 class NiAVObject;
 class PipboyManager;
 class TESContainer;
@@ -106,9 +106,6 @@ public:
 class TESFormUIData : public IUIMessageData {
 public:
   TESForm *form;
-};
-class BSSoundHandle {
-  unsigned id, state;
 };
 // The keyword query is the second virtual on the keyword base.
 class KeywordSource {
