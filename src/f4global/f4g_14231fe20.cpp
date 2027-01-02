@@ -145,7 +145,7 @@ template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
 public:
-       void* operator new(UPInt sz, Scaleform::MemAddressPtr adr) { void *p = Scaleform::Memory::AllocAutoHeap(adr, sz, Scaleform::AllocInfo(StatType,"C:\\Users\\CHAOSEN3\\f4decomp\\ready\\sflayout\\shadow_kept\\Src\\Kernel/SF_RefCount.h",219)); return p; }              void operator delete(void *p, Scaleform::MemAddressPtr) ;
+       void* operator new(UPInt sz, Scaleform::MemAddressPtr adr) { void *p = Scaleform::Memory::AllocAutoHeap(adr, sz, Scaleform::AllocInfo(StatType,"Src/Kernel/SF_RefCount.h",219)); return p; }              void operator delete(void *p, Scaleform::MemAddressPtr) ;
 };
 template<class C, int Stat>
 class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, Stat>

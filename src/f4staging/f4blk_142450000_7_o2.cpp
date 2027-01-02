@@ -585,7 +585,7 @@ private:
             Allocator::Alloc(
                 pheapAddr,
                 sizeof(TableType) + sizeof(Entry) * newSize,
-                "c:\\users\\chaosen3\\f4decomp\\ready\\sflayout\\shadow_kept\\src\\kernel\\SF_Hash.h", 850);
+                "Src/Kernel/SF_Hash.h", 850);
         newHash.pTable->EntryCount = 0;
         newHash.pTable->SizeMask = newSize - 1;
         UPInt i, n;
